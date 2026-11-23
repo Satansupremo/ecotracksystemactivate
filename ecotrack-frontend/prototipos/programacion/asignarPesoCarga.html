@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipo | Registro de carga - Ecotrack</title>
+<link rel="stylesheet" href="../prototype.css">
+</head>
+<body>
+<main id="contenido-principal" class="flex-grow-1 d-flex align-items-center py-5 opacity-0">
+        <section class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="badge text-bg-success mb-2">Gestión de salidas</span>
+                <h1 class="h2 fw-bold mb-1">Registro de carga</h1>
+                <p class="text-secondary mb-0">
+                    Registra el peso y los artículos recuperados de la salida.
+                </p>
+            </div>
+
+            <a id="btnVolver"
+               href="#"
+               class="btn btn-light border rounded-pill px-3">
+                <i class="bi bi-arrow-left me-1"></i>
+                Volver a salidas
+            </a>
+        </div>
+
+        <div id="mensaje" class="alert d-none" role="alert"></div>
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="bg-light rounded-3 p-3 h-100">
+                            <span class="text-secondary small d-block">Programación</span>
+                            <span class="fw-bold" id="codigoProgramacion">PRG-2026-014</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="bg-light rounded-3 p-3 h-100">
+                            <span class="text-secondary small d-block">Código de salida</span>
+                            <span class="fw-bold" id="codigoSalida">SAL-2026-061</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="bg-danger-subtle rounded-3 p-3 h-100">
+                            <span class="text-danger-emphasis small d-block">Estado de carga</span>
+                            <span class="fw-bold text-danger-emphasis" id="estadoCarga">Peso registrado; artículos pendientes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ETAPA 1: REGISTRAR PESO -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4" id="seccionPeso">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle"
+                        style="width: 3.25rem; height: 3.25rem;">
+                        <i class="bi bi-speedometer2 fs-4"></i>
+                    </span>
+                    <div>
+                        <span class="text-danger small fw-bold text-uppercase">Paso 1</span>
+                        <h2 class="h4 fw-bold mb-0">Registro del peso</h2>
+                    </div>
+                </div>
+
+                <p class="text-secondary mb-4">
+                    Ingresa el peso total de la carga recibida. Al guardar, la salida quedará recepcionada
+                    y podrás completar el registro con los artículos recuperados.
+                </p>
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-7">
+                        <label for="pesoLibras" class="form-label fw-semibold">Peso total (libras)</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="pesoLibras"
+                                step="0.01" min="0.01" placeholder="Ej. 850.50" value="780.50">
+                            <span class="input-group-text">lb</span>
+                        </div>
+                    </div>
+                    <div class="col-md-5 d-grid">
+                        <button type="button" class="btn btn-danger btn-lg rounded-pill shadow-sm"
+                            id="btnGuardarPeso" onclick="guardarPeso()">
+                            <i class="bi bi-save me-1"></i>
+                            Guardar peso y continuar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ETAPA 2: REGISTRAR ARTÍCULOS -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4" id="seccionArticulos">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle"
+                            style="width: 3.25rem; height: 3.25rem;">
+                            <i class="bi bi-box-seam fs-4"></i>
+                        </span>
+                        <div>
+                            <span class="text-danger small fw-bold text-uppercase">Paso 2</span>
+                            <h2 class="h4 fw-bold mb-0">Artículos recuperados</h2>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill"
+                        onclick="editarPeso()">
+                        <i class="bi bi-pencil-square me-1"></i>
+                        Editar peso
+                    </button>
+                </div>
+
+                <div class="bg-light rounded-3 p-3 mb-4">
+                    <span class="text-secondary small d-block">Peso registrado</span>
+                    <span class="fs-4 fw-bold text-dark">
+                        <span id="pesoRegistrado">780.50</span> lb
+                    </span>
+                </div>
+
+                <p class="text-secondary mb-3">
+                    Agrega los artículos recuperados y sus respectivas cantidades.
+                </p>
+
+                <div id="contenedorArticulos"><div class="card-body"><strong>Carton</strong><p class="mb-0">Cantidad recuperada: 28 unidades</p><p class="mb-0">Peso estimado: 420 lb</p></div><div class="card-body"><strong>Plastico</strong><p class="mb-0">Cantidad recuperada: 16 unidades</p><p class="mb-0">Peso estimado: 360.50 lb</p></div></div>
+
+                <button type="button" class="btn btn-outline-danger rounded-pill mt-2"
+                    onclick="agregarArticulo()">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Agregar artículo
+                </button>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-success btn-lg rounded-pill shadow-sm px-4"
+                        id="btnFinalizarCarga" onclick="finalizarCarga()">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Finalizar registro
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecotrack | Registrar pago total</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+
+<body class="min-vh-100 d-flex flex-column">
+
+    <div id="pantalla-carga">
+        <div class="spinner-border text-danger" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+
+        <p class="mt-3 text-secondary fw-semibold">
+            Cargando...
+        </p>
+    </div>
+
+    <div id="site-header"></div>
+
+    <main class="flex-grow-1 d-flex align-items-center py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+
+                    <div class="mb-4">
+                        <a href="/pages/solicitud/gestionarMisSolicitudes.html"
+                            class="btn btn-outline-secondary btn-sm mb-3">
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Volver
+                        </a>
+
+                        <h2 class="fw-bold">Registrar pago total</h2>
+                        <p class="text-secondary mb-0">
+                            Ingresa la información de la operación realizada para completar el pago de tu solicitud.
+                        </p>
+                    </div>
+
+                    <div id="mensaje-container"></div>
+
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-4">
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Solicitud</label>
+                                <p class="mb-0" id="codigo-solicitud">Cargando...</p>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <div class="bg-info-subtle border border-info-subtle rounded-3 p-3 h-100">
+                                        <label class="form-label fw-semibold text-info-emphasis mb-2">
+                                            Costo total del servicio
+                                        </label>
+                                        <p class="fs-5 fw-semibold text-info-emphasis mb-2" id="monto-total-asignado">
+                                            Cargando...
+                                        </p>
+                                        <p class="small text-info-emphasis mb-0">
+                                            Es el importe total asignado para cubrir el servicio completo.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-success-subtle border border-success-subtle rounded-3 p-3 h-100">
+                                        <label class="form-label fw-semibold text-success-emphasis mb-2">
+                                            Pago inicial realizado
+                                        </label>
+                                        <p class="fs-5 fw-semibold text-success-emphasis mb-2" id="pago-inicial">
+                                            Cargando...
+                                        </p>
+                                        <p class="small text-success-emphasis mb-0">
+                                            Es el importe que abonaste al inicio de la solicitud.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-4">
+                                        <label class="form-label fw-bold text-primary-emphasis mb-2">
+                                            <i class="bi bi-cash-stack me-2"></i>
+                                            MONTO A PAGAR
+                                        </label>
+                                        <p class="fs-2 fw-bold text-primary-emphasis mb-0" id="monto-a-pagar">
+                                            Cargando...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="razon" class="form-label fw-semibold">
+                                    Motivo de la asignación
+                                </label>
+                                <textarea id="razon" class="form-control" rows="3" readonly
+                                    placeholder="Cargando motivo..."></textarea>
+                            </div>
+
+                            <hr>
+
+                            <form id="formulario-pago" novalidate>
+
+                                <div class="mb-3">
+                                    <label for="medio-pago" class="form-label">
+                                        Medio de pago
+                                    </label>
+                                    <select id="medio-pago" class="form-select">
+                                        <option value="">Selecciona un medio de pago</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="numero-cuenta" class="form-label fw-bold">
+                                        <i class="bi bi-bank me-1"></i>
+                                        Número de cuenta para realizar el pago
+                                    </label>
+
+                                    <input type="text"
+                                        class="form-control form-control-lg bg-primary-subtle text-primary-emphasis border-primary border-2 fw-bold fs-4 font-monospace"
+                                        id="numero-cuenta" readonly placeholder="Selecciona un medio de pago">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="monto" class="form-label">
+                                        Monto pagado
+                                    </label>
+                                    <input type="number" id="monto" class="form-control" min="0.01" step="0.01"
+                                        placeholder="Ingrese el monto" disabled>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="fecha-operacion" class="form-label">
+                                        Fecha de operación
+                                    </label>
+                                    <input type="date" id="fecha-operacion" class="form-control" disabled>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="hora-operacion" class="form-label">
+                                        Hora de operación
+                                    </label>
+                                    <input type="time" id="hora-operacion" class="form-control" disabled>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="numero-operacion" class="form-label">
+                                        Número de operación
+                                    </label>
+                                    <input type="text" id="numero-operacion" class="form-control" maxlength="100"
+                                        placeholder="Ingrese el número de operación" disabled>
+                                </div>
+
+                                <div class="d-flex justify-content-end flex-wrap gap-2">
+                                    <a href="/pages/solicitud/gestionarMisSolicitudes.html"
+                                        class="btn btn-outline-secondary btn-accion-cancelar">
+                                        Volver
+                                    </a>
+
+                                    <button type="button" id="boton-cancelar-solicitud" class="btn btn-outline-danger">
+                                        <i class="bi bi-x-circle me-1"></i>
+                                        Cancelar solicitud
+                                    </button>
+
+                                    <button type="submit" id="boton-registrar" class="btn btn-primary btn-accion-registrar">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Registrar pago total
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="modal-cancelar-solicitud" tabindex="-1"
+        aria-labelledby="titulo-modal-cancelar-solicitud" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5 fw-bold" id="titulo-modal-cancelar-solicitud">
+                        Cancelar solicitud
+                    </h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-2">
+                        ¿Estás seguro de que deseas cancelar la solicitud
+                        <strong id="codigo-solicitud-cancelar"></strong>?
+                    </p>
+                    <p class="text-secondary small mb-3">
+                        Esta opción solo aplica mientras la solicitud esté pendiente del pago total.
+                    </p>
+                    <div id="mensaje-error-cancelacion" aria-live="polite"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light border" data-bs-dismiss="modal">
+                        Volver
+                    </button>
+                    <button type="button" id="boton-confirmar-cancelacion" class="btn btn-danger">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Sí, cancelar solicitud
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/solicitud/registrarPagoTotal.js"></script>
+</body>
+
+</html>

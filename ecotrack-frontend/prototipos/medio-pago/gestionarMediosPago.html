@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipo | Mantener medios de pago - Ecotrack</title>
+<link rel="stylesheet" href="../prototype.css">
+</head>
+<body>
+<main class="flex-grow-1 d-flex align-items-center py-5">
+        <section class="container">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <span class="badge text-bg-success mb-2">Mantenimiento de medios de pago</span>
+                    <h1 class="h2 fw-bold mb-1">Mantener medios de pago</h1>
+                    <p class="text-secondary mb-0">
+                        Registra, edita y administra los medios de pago disponibles.
+                    </p>
+                </div>
+                <a class="btn btn-danger" id="btnNuevoMedioPago" href="registrarMedioPago.html">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Añadir medio de pago
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">Listado de medios de pago</h2>
+                            <p class="text-secondary small mb-0">
+                                Busca por nombre, descripción o número de cuenta; los números buscan el código exacto.
+                            </p>
+                        </div>
+                        <span class="badge text-bg-light border text-dark fs-6" id="totalMediosPago">Medios de pago en p&aacute;gina: 2</span>
+                    </div>
+
+                    <div class="row align-items-end g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="buscarMedioPago" class="form-label">Buscar medio de pago</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="search" class="form-control" id="buscarMedioPago"
+                                    placeholder="Nombre, descripción, cuenta o código exacto">
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                                id="btnLimpiarBusqueda">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Limpiar búsqueda
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="mensaje" class="mb-3"></div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle tabla-gestion-catalogo">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="columna-codigo">Código</th>
+                                    <th class="columna-medio-descripcion">Medio de pago</th>
+                                    <th class="columna-cuenta">Número de cuenta</th>
+                                    <th class="columna-medio-estado">Estado</th>
+                                    <th class="columna-medio-acciones text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaMediosPago" class="tabla-gestion-catalogo-body"><tr><td class="fw-semibold catalogo-codigo">101</td><td class="medio-descripcion"><span class="fw-semibold medio-nombre">Transferencia bancaria</span><span class="text-secondary medio-detalle d-block small">Transferencia a cuenta corriente</span></td><td class="medio-cuenta">001-234567890</td><td><span class="badge">Activo</span></td><td class="text-center"><a class="btn btn-sm btn-outline-secondary" href="editarMedioPago.html">Editar</a> <span class="badge">Desactivar</span></td></tr><tr><td class="fw-semibold catalogo-codigo">102</td><td class="medio-descripcion"><span class="fw-semibold medio-nombre">Dep&oacute;sito bancario</span><span class="text-secondary medio-detalle d-block small">Pago en ventanilla bancaria</span></td><td class="medio-cuenta">001-876543210</td><td><span class="badge">Inactivo</span></td><td class="text-center"><a class="btn btn-sm btn-outline-secondary" href="editarMedioPago.html">Editar</a> <span class="badge">Activar</span></td></tr></tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+                        <span class="text-secondary small" id="informacionPagina">P&aacute;gina 1 de 1</span>
+                        <nav aria-label="Paginación de medios de pago">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item" id="item-anterior">
+                                    <button type="button" class="page-link" id="pagina-anterior">Anterior</button>
+                                </li>
+                                <li class="page-item" id="item-siguiente">
+                                    <button type="button" class="page-link" id="pagina-siguiente">Siguiente</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+</body>
+</html>

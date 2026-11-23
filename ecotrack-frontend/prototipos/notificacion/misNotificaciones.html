@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipo | Mis notificaciones - Ecotrack</title>
+<link rel="stylesheet" href="../prototype.css">
+</head>
+<body>
+<main class="flex-grow-1 d-flex align-items-center py-5">
+
+        <section class="container">
+
+            <div class="mx-auto" style="max-width: 850px;">
+
+                <div class="mb-4 text-center">
+                    <h2 class="fw-bold mb-1">
+                        <i class="bi bi-bell me-2"></i>
+                        Mis notificaciones
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Consulta las notificaciones de tu cuenta.
+                    </p>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+
+                        <div id="lista-notificaciones"><article class="prototype-notification unread"><div class="d-flex justify-content-between gap-3"><strong>Nueva asignaci&oacute;n de pago</strong><span class="badge">No le&iacute;da</span></div><p class="mb-2">Se registr&oacute; una asignaci&oacute;n de pago total para la solicitud SOL-2026-093.</p><span class="text-secondary small">Hoy, 10:35 a. m. - Pagos</span></article><article class="prototype-notification"><div class="d-flex justify-content-between gap-3"><strong>Programaci&oacute;n confirmada</strong><span class="badge">Le&iacute;da</span></div><p class="mb-2">El recojo de materiales reciclables est&aacute; programado para el 21/11/2026.</p><span class="text-secondary small">Ayer, 4:20 p. m. - Programaci&oacute;n</span></article><article class="prototype-notification"><div class="d-flex justify-content-between gap-3"><strong>Pago inicial confirmado</strong><span class="badge">Le&iacute;da</span></div><p class="mb-2">El comprobante de pago inicial de la solicitud SOL-2026-087 fue confirmado.</p><span class="text-secondary small">18/11/2026, 9:05 a. m. - Solicitudes</span></article></div>
+
+                    </div>
+                </div>
+
+                <nav class="mt-4" aria-label="Paginación de notificaciones">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <span id="informacion-paginacion-notificaciones" class="text-secondary small">Mostrando 3 de 12 notificaciones - P&aacute;gina 1 de 4</span>
+
+                        <ul id="paginacion-notificaciones" class="pagination pagination-sm mb-0"><li><span class="page-link">Anterior</span></li><li><span class="page-link"><strong>1</strong></span></li><li><span class="page-link">2</span></li><li><span class="page-link">3</span></li><li><span class="page-link">Siguiente</span></li></ul>
+                    </div>
+                </nav>
+
+            </div>
+
+        </section>
+
+    </main>
+</body>
+</html>

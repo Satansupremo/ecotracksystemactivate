@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo | Confirmar PTE - Ecotrack</title>
+    <link rel="stylesheet" href="prototype.css">
+</head>
+<body class="min-vh-100 d-flex flex-column">
+<main class="container py-5">
+
+        <div class="mb-4">
+            <span class="badge bg-danger-subtle text-danger mb-2">
+                Gestión de pagos totales
+            </span>
+
+            <h2 class="fw-bold text-dark">Confirmar pago total</h2>
+
+            <p class="text-secondary">
+                Revisa la información de la solicitud y verifica el pago total efectuado.
+            </p>
+        </div>
+
+        <div id="mensaje-container"></div>
+
+        <!-- Información de la solicitud -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-semibold mb-0">
+                    <i class="bi bi-clipboard-check text-danger me-2"></i>
+                    Información de la solicitud
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Código de solicitud</label>
+                        <p class="fw-semibold mb-0" id="id-solicitud">#1042</p>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="text-secondary small">Título</label>
+                        <p class="fw-semibold mb-0" id="titulo-solicitud">Recoleccion de materiales reciclables</p>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="text-secondary small">Fecha de registro</label>
+                        <p class="mb-0" id="fecha-solicitud">15/11/2026</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de la asignación total -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-semibold mb-0">
+                    <i class="bi bi-cash-stack text-danger me-2"></i>
+                    Información de la asignación total
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Código de asignación</label>
+                        <p class="fw-semibold mb-0" id="id-asignacion">ASG-1042</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Monto asignado</label>
+                        <p class="fw-semibold mb-0" id="monto-asignado">S/ 650.00</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Monto descontado</label>
+                        <p class="fw-semibold mb-0" id="monto-descontado">S/ 120.00</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-3 h-100">
+                            <label class="text-primary-emphasis small fw-semibold">Monto por cobrar</label>
+                            <p class="fw-bold fs-4 text-primary-emphasis mb-0" id="monto-por-cobrar">S/ 530.00</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="text-secondary small">Fecha de asignación</label>
+                        <p class="mb-0" id="fecha-asignacion">17/11/2026</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Información del pago -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-semibold mb-0">
+                    <i class="bi bi-receipt text-danger me-2"></i>
+                    Información del pago total
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Código de pago</label>
+                        <p class="fw-semibold mb-0" id="id-pago">PAG-2087</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-3 h-100">
+                            <label class="text-primary-emphasis small fw-semibold">Monto pagado</label>
+                            <p class="fw-bold fs-4 text-primary-emphasis mb-0" id="monto-pago">S/ 530.00</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Estado del pago</label>
+                        <p class="mb-0">
+                            <span class="badge estado-badge" id="estado-pago">PENDIENTE DE VALIDACION</span>
+                        </p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-light border rounded-3 p-3 h-100">
+                            <label class="text-secondary small fw-semibold">Medio de pago</label>
+                            <p class="fw-semibold mb-0" id="medio-pago">Transferencia bancaria</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-light border rounded-3 p-3 h-100">
+                            <label class="text-secondary small fw-semibold">Fecha de operación</label>
+                            <p class="fw-semibold mb-0" id="fecha-operacion">18/11/2026</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-light border rounded-3 p-3 h-100">
+                            <label class="text-secondary small fw-semibold">Hora de operación</label>
+                            <p class="fw-semibold mb-0" id="hora-operacion">10:35</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="bg-light border rounded-3 p-3 h-100">
+                            <label class="text-secondary small fw-semibold">Número de operación</label>
+                            <p class="fw-semibold font-monospace mb-0" id="numero-operacion">OP-87451236</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+
+            <button type="button" class="btn btn-outline-secondary btn-accion-cancelar" id="cancelar">
+                <i class="bi bi-arrow-left me-1"></i>
+                Cancelar
+            </button>
+
+            <a href="#" class="btn btn-danger btn-accion-rechazar" id="rechazar-pt">
+                <i class="bi bi-x-circle me-1"></i>
+                Rechazar pago total efectuado
+            </a>
+
+            <button type="button" class="btn btn-success btn-accion-confirmar" id="confirmar-pago">
+                <i class="bi bi-check-circle me-1"></i>
+                Confirmar pago
+            </button>
+
+        </div>
+
+    </main>
+</body>
+</html>

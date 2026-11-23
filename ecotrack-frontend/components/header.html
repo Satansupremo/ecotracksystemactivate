@@ -1,0 +1,229 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3 ecotrack-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 gap-sm-3 me-lg-4" href="/index.html"
+            aria-label="Ecotrack, inicio">
+            <span class="ecotrack-navbar-logo text-danger lh-1" aria-hidden="true">♻</span>
+
+            <span class="d-flex flex-column ecotrack-navbar-brand-text">
+                <span class="ecotrack-navbar-brand-name fw-bold text-dark lh-sm">Ecotrack</span>
+                <span class="small text-secondary ecotrack-navbar-tagline">
+                    Logística de recuperación de recursos recuperados
+                </span>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarEcotrack"
+            aria-controls="navbarEcotrack" aria-expanded="false" aria-label="Mostrar navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarEcotrack">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link fs-5 fw-medium text-dark" href="/index.html">
+                        <i class="bi bi-house-door text-danger me-1"></i>
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown" id="access-menu">
+                    <a class="nav-link fs-5 fw-medium text-dark dropdown-toggle" href="#" id="access-menu-toggle"
+                        role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle text-danger me-1"></i>
+                        Acceder
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                        <li>
+                            <a class="dropdown-item fs-6 py-2" href="/pages/auth/login.html">
+                                <i class="bi bi-box-arrow-in-right text-danger me-2"></i>
+                                Iniciar sesión
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item fs-6 py-2" href="/pages/auth/register.html">
+                                <i class="bi bi-person-plus text-danger me-2"></i>
+                                Crear cuenta
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item d-none" id="notification-menu">
+                    <a href="/pages/notificacion/misNotificaciones.html"
+                        class="nav-link text-dark position-relative d-flex align-items-center justify-content-center"
+                        title="Mis notificaciones">
+
+                        <i class="bi bi-bell fs-4"></i>
+
+                        <span id="contador-notificaciones"
+                            class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle d-none">
+                        </span>
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown d-none" id="user-menu">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark" href="#"
+                        id="user-menu-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+
+                        <span class="fs-2 lh-1 text-danger">
+                            <i class="bi bi-person-circle"></i>
+                        </span>
+
+                        <span class="d-flex flex-column">
+                            <span id="header-username" class="fs-5 fw-semibold">
+                                Usuario
+                            </span>
+                            <span id="header-role" class="small text-secondary">
+                                USUARIO
+                            </span>
+                        </span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                        <li>
+                            <a class="dropdown-item fs-6 py-2" href="/index.html">
+                                <i class="bi bi-house-door text-danger me-2"></i>
+                                Ir al inicio
+                            </a>
+                        </li>
+
+                        <li id="menu-mis-solicitudes">
+                            <a class="dropdown-item fs-6 py-2 menu-gestion-link" href="/pages/solicitud/gestionarMisSolicitudes.html">
+                                <i class="bi bi-clipboard-check text-danger me-2"></i>
+                                Gestionar mis solicitudes
+                            </a>
+                        </li>
+
+                        <li id="menu-solicitudes-pendientes" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 d-flex align-items-center justify-content-between menu-gestion-link"
+                                href="/pages/solicitud/gestionarSolicitudesPendientes.html">
+
+                                <span>
+                                    <i class="bi bi-clipboard-data text-danger me-2"></i>
+                                    Gestionar solicitudes pendientes
+                                </span>
+
+                                <span id="contador-solicitudes-pendientes"
+                                    class="badge rounded-pill bg-danger d-none ms-3">
+                                </span>
+                            </a>
+                        </li>
+
+                        <li id="menu-solicitudes-pie" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 d-flex align-items-center justify-content-between menu-gestion-link"
+                                href="/pages/solicitud/gestionarSolicitudesPIE.html">
+
+                                <span>
+                                    <i class="bi bi-cash-coin text-danger me-2"></i>
+                                    Gestionar solicitudes PI efectuadas
+                                </span>
+
+                                <span id="contador-solicitudes-pie" class="badge rounded-pill bg-danger d-none ms-3">
+                                </span>
+                            </a>
+                        </li>
+
+
+                        <li id="menu-solicitudes-pi-confirmadas" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 d-flex align-items-center justify-content-between menu-gestion-link"
+                                href="/pages/solicitud/gestionarSolicitudesPIConfirmadas.html">
+
+                                <span>
+                                    <i class="bi bi-cash-stack text-danger me-2"></i>
+                                    Gestionar solicitudes PI confirmadas
+                                </span>
+
+                                <span id="contador-solicitudes-pi-confirmadas"
+                                    class="badge rounded-pill bg-danger d-none ms-3">
+                                </span>
+                            </a>
+                        </li>
+                        <li id="menu-solicitudes-pago-total" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 d-flex align-items-center justify-content-between menu-gestion-link"
+                                href="/pages/solicitud/gestionarSolicitudesPagoTotal.html">
+
+                                <span>
+                                    <i class="bi bi-cash-stack text-danger me-2"></i>
+                                    Gestionar solicitudes PT efectuadas y confirmadas
+                                </span>
+
+                                <span id="contador-solicitudes-pago-total"
+                                    class="badge rounded-pill bg-danger d-none ms-3">
+                                </span>
+                            </a>
+                        </li>
+
+                        <li id="menu-mis-programaciones" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 d-flex align-items-center justify-content-between menu-gestion-link"
+                                href="/pages/programacion/gestionarMisProgramaciones.html">
+
+                                <span>
+                                    <i class="bi bi-calendar-check text-danger me-2"></i>
+                                    Gestionar mis programaciones
+                                </span>
+
+                                <span id="contador-mis-programaciones" class="badge rounded-pill bg-danger d-none ms-3">
+                                </span>
+                            </a>
+                        </li>
+
+                        <li id="menu-programaciones-ejecutadas" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 menu-gestion-link"
+                                href="/pages/programacion/gestionarProgramacionesEjecutadas.html">
+
+                                <i class="bi bi-truck text-danger me-2"></i>
+                                Gestionar programaciones ejecutadas
+                            </a>
+                        </li>
+
+                        <li id="menu-vehiculos" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 menu-gestion-link"
+                                href="/pages/vehiculo/gestionarVehiculos.html">
+                                <i class="bi bi-truck-front text-danger me-2"></i>
+                                Mantener vehículos
+                            </a>
+                        </li>
+
+                        <li id="menu-medios-pago" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 menu-gestion-link"
+                                href="/pages/medio-pago/gestionarMediosPago.html">
+                                <i class="bi bi-credit-card text-danger me-2"></i>
+                                Mantener medios de pago
+                            </a>
+                        </li>
+
+                        <li id="menu-usuarios" class="d-none">
+                            <a class="dropdown-item fs-6 py-2 menu-gestion-link"
+                                href="/pages/usuario/gestionarUsuarios.html">
+                                <i class="bi bi-people text-danger me-2"></i>
+                                Mantener empleados
+                            </a>
+                        </li>
+
+                        <li id="menu-rendimiento-cargas" class="d-none">
+                            <a class="dropdown-item fs-6 py-2"
+                                href="/pages/carga/rendimientoCargas.html">
+                                <i class="bi bi-bar-chart-line text-danger me-2"></i>
+                                Rendimiento de cargas
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <button class="dropdown-item fs-6 py-2 text-danger" type="button" id="logout-button">
+                                <i class="bi bi-box-arrow-right me-2"></i>
+                                Cerrar sesión
+                            </button>
+                        </li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>

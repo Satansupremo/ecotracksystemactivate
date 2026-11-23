@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecotrack | Asignar pago inicial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+
+<body class="min-vh-100 d-flex flex-column">
+
+    <div id="pantalla-carga">
+        <div class="spinner-border text-danger" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+
+        <p class="mt-3 text-secondary fw-semibold">
+            Cargando...
+        </p>
+    </div>
+
+    <div id="site-header"></div>
+
+    <main class="flex-grow-1 d-flex align-items-center py-5">
+        <div class="container">
+
+            <div class="mb-4">
+                <span class="badge text-bg-success mb-2">Gestión de solicitudes</span>
+                <h2 class="fw-bold">Asignar pago inicial</h2>
+                <p class="text-muted mb-0">
+                    Registra la asignación inicial correspondiente a la solicitud seleccionada.
+                </p>
+            </div>
+
+            <div id="mensaje-container"></div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">Información de la asignación</h5>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                        <h5 class="fw-bold mb-0">Información de la solicitud</h5>
+                        <span id="estado-solicitud" class="badge rounded-pill estado-badge"
+                            data-estado="">
+                            Cargando...
+                        </span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Código de solicitud</label>
+                            <p id="codigo-solicitud" class="fw-semibold mb-0">Cargando...</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Fecha de registro</label>
+                            <p id="fecha-registro" class="fw-semibold mb-0">Cargando...</p>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-muted">Título</label>
+                            <p id="titulo-solicitud" class="fw-semibold mb-0">Cargando...</p>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-muted">Descripción</label>
+                            <p id="descripcion-solicitud" class="mb-0">Cargando...</p>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-muted">Ubicación</label>
+                            <p id="ubicacion-solicitud" class="mb-0">Cargando...</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <form id="form-asignacion" novalidate>
+
+                        <div class="card border-warning-subtle bg-warning-subtle rounded-3 mb-4">
+                            <div class="card-body p-3 p-md-4">
+                                <h6 class="fw-bold text-warning-emphasis mb-3">
+                                    <i class="bi bi-cash-stack me-2"></i>
+                                    Monto y razón de la asignación inicial
+                                </h6>
+
+                                <div class="mb-4">
+                                    <label for="monto-inicial" class="form-label fw-bold text-warning-emphasis">
+                                        Monto inicial asignado
+                                    </label>
+
+                                    <div class="input-group">
+                                        <span class="input-group-text">S/</span>
+                                        <input type="number"
+                                            class="form-control"
+                                            id="monto-inicial"
+                                            name="montoAsignadoInicial"
+                                            min="0.01"
+                                            step="0.01"
+                                            placeholder="Ingrese el monto inicial">
+                                    </div>
+
+                                    <div class="form-text">
+                                        El monto debe ser mayor a cero.
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="razon" class="form-label fw-bold text-warning-emphasis">
+                                        Razón de la asignación
+                                    </label>
+
+                                    <textarea
+                                        id="razon"
+                                        name="razon"
+                                        class="form-control"
+                                        rows="3"
+                                        maxlength="500"
+                                        placeholder="Explique el motivo de la asignación inicial"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/pages/solicitud/gestionarSolicitudesPendientes.html"
+                                class="btn btn-outline-secondary btn-accion-cancelar">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                id="btn-confirmar-asignacion"
+                                class="btn btn-success btn-accion-registrar"
+                                disabled>
+                                <i class="bi bi-check-circle me-1"></i>
+                                Registrar asignación inicial
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal fade"
+        id="modal-confirmacion"
+        tabindex="-1"
+        aria-labelledby="titulo-confirmacion"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="titulo-confirmacion">
+                        Confirmar asignación inicial
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    ¿Estás seguro de que deseas registrar la asignación inicial
+                    para esta solicitud?
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                        class="btn btn-outline-secondary btn-accion-cancelar"
+                        data-bs-dismiss="modal">
+                        No, cancelar
+                    </button>
+
+                    <button type="button"
+                        id="btn-aceptar-registro"
+                        class="btn btn-success btn-accion-registrar">
+                        Sí, registrar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/solicitud/asignarPagoInicial.js"></script>
+
+</body>
+</html>

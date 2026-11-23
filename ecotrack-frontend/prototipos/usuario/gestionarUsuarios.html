@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipo | Mantener empleados - Ecotrack</title>
+<link rel="stylesheet" href="../prototype.css">
+</head>
+<body>
+<main class="flex-grow-1 d-flex align-items-center py-5">
+        <section class="container">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <span class="badge text-bg-success mb-2">Administración</span>
+                    <h1 class="h2 fw-bold mb-1">Mantener empleados</h1>
+                    <p class="text-secondary mb-0">
+                        Crea cuentas de empleados y administra sus roles y estados.
+                    </p>
+                </div>
+                <a class="btn btn-danger" id="btnNuevoUsuario" href="registrarUsuario.html">
+                    <i class="bi bi-person-plus me-2"></i>
+                    Crear empleado
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">Listado de empleados</h2>
+                            <p class="text-secondary small mb-0">
+                                Busca por nombre, cuenta, correo, DNI o rol; los números buscan el código exacto.
+                            </p>
+                        </div>
+                        <span class="badge text-bg-light border text-dark fs-6" id="totalUsuarios">Empleados en p&aacute;gina: 2</span>
+                    </div>
+
+                    <div class="row align-items-end g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="buscarUsuario" class="form-label">Buscar empleado</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="search" class="form-control" id="buscarUsuario"
+                                    placeholder="Nombre, cuenta, correo, DNI o código exacto">
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                                id="btnLimpiarBusqueda">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Limpiar búsqueda
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="mensaje" class="mb-3"></div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle tabla-gestion-catalogo">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="columna-usuario-codigo">Código</th>
+                                    <th class="columna-usuario-nombre">Nombre</th>
+                                    <th class="columna-usuario-contacto">Cuenta / correo</th>
+                                    <th class="columna-usuario-dni">DNI</th>
+                                    <th class="columna-usuario-rol">Rol</th>
+                                    <th class="columna-usuario-situacion">Situación</th>
+                                    <th class="columna-usuario-estado">Estado</th>
+                                    <th class="columna-usuario-acciones text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaUsuarios" class="tabla-gestion-catalogo-body"><tr><td class="fw-semibold catalogo-codigo">1001</td><td class="usuario-identificador"><span class="fw-semibold usuario-nombre">Mar&iacute;a Fernanda L&oacute;pez</span><span class="text-secondary small d-block usuario-celular">987 456 123</span></td><td class="usuario-identificador"><span class="fw-semibold usuario-username">mflopez</span><span class="text-secondary small d-block usuario-correo">mlopez@example.com</span></td><td class="usuario-dni">12345678</td><td class="usuario-rol">Coordinador</td><td><span class="badge">Asignado</span></td><td><span class="badge">Activo</span></td><td class="text-center"><a class="btn btn-sm btn-outline-secondary" href="editarUsuario.html">Editar</a> <span class="badge">Desactivar</span></td></tr><tr><td class="fw-semibold catalogo-codigo">1002</td><td class="usuario-identificador"><span class="fw-semibold usuario-nombre">Jorge Luis P&eacute;rez</span><span class="text-secondary small d-block usuario-celular">986 321 457</span></td><td class="usuario-identificador"><span class="fw-semibold usuario-username">jperez</span><span class="text-secondary small d-block usuario-correo">jperez@example.com</span></td><td class="usuario-dni">87654321</td><td class="usuario-rol">Transportista</td><td><span class="badge">Disponible</span></td><td><span class="badge">Activo</span></td><td class="text-center"><a class="btn btn-sm btn-outline-secondary" href="editarUsuario.html">Editar</a> <span class="badge">Desactivar</span></td></tr></tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+                        <span class="text-secondary small" id="informacionPagina">P&aacute;gina 1 de 1</span>
+                        <nav aria-label="Paginación de empleados">
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item" id="item-anterior">
+                                    <button type="button" class="page-link" id="pagina-anterior">Anterior</button>
+                                </li>
+                                <li class="page-item" id="item-siguiente">
+                                    <button type="button" class="page-link" id="pagina-siguiente">Siguiente</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+</body>
+</html>

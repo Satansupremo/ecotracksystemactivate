@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo | Ver solicitud PI confirmada - Ecotrack</title>
+    <link rel="stylesheet" href="prototype.css">
+</head>
+<body class="min-vh-100 d-flex flex-column">
+<main class="container py-5">
+
+        <div class="mb-4">
+            <span class="badge bg-danger-subtle text-danger mb-2">
+                Gestión de solicitudes
+            </span>
+
+            <h2 class="fw-bold text-dark">Ver solicitud PI confirmada</h2>
+
+            <p class="text-secondary">
+                Consulta la información del cliente y los detalles de la solicitud antes de realizar la asignación total.
+            </p>
+        </div>
+
+        <div id="mensaje-container"></div>
+
+        <!-- Información del cliente -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-semibold mb-0">
+                    <i class="bi bi-person text-danger me-2"></i>
+                    Información del cliente
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="text-secondary small">Nombre completo</label>
+                        <p class="fw-semibold mb-0" id="nombre-cliente">Alex Rivera</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-secondary small">Correo electrónico</label>
+                        <p class="mb-0" id="correo-cliente">alex.rivera@example.com</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-secondary small">Teléfono</label>
+                        <p class="mb-0" id="telefono-cliente">900 000 000</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de la solicitud -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-semibold mb-0">
+                    <i class="bi bi-clipboard-check text-danger me-2"></i>
+                    Información de la solicitud
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Código de solicitud</label>
+                        <p class="fw-semibold mb-0" id="id-solicitud">#1042</p>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="text-secondary small">Título</label>
+                        <p class="fw-semibold mb-0" id="titulo-solicitud">Recoleccion de materiales reciclables</p>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="text-secondary small">Descripción</label>
+                        <p class="mb-0" id="descripcion-solicitud">Recojo de papel, carton y envases limpios en el domicilio indicado.</p>
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="text-secondary small">Ubicación</label>
+                        <p class="mb-0" id="ubicacion-solicitud">Av. Los Alamos 245, Lima</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-secondary small">Fecha de registro</label>
+                        <p class="mb-0" id="fecha-solicitud">15/11/2026</p>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="text-secondary small">Estado</label>
+                        <p class="mb-0">
+                            <span class="badge estado-badge" id="estado-solicitud">PAGO_INICIAL_CONFIRMADO</span>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+
+            <button type="button" class="btn btn-outline-secondary btn-accion-cancelar" id="cancelar">
+                <i class="bi bi-arrow-left me-1"></i>
+                Regresar
+            </button>
+
+            <a href="#" class="btn btn-danger btn-accion-registrar" id="asignar-total">
+                <i class="bi bi-cash-stack me-1"></i>
+                Asignar pago total
+            </a>
+
+        </div>
+
+    </main>
+</body>
+</html>

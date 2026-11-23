@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4320" height="2820" viewBox="0 0 4320 2820" role="img" aria-labelledby="svg-title svg-desc">
+<title id="svg-title">Diagrama general de casos de uso de Ecotrack</title>
+<desc id="svg-desc">Trece casos de uso, sus funcionalidades incluidas, b?squedas necesarias, roles encargados y requisitos funcionales relacionados.</desc>
+<defs><marker id="include-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111}.title{font-size:48px;font-weight:700;letter-spacing:.5px}.subtitle{font-size:23px;fill:#444}.legend{font-size:18px}.boundary{fill:#fff;stroke:#111;stroke-width:3}.boundary-label{font-size:19px;font-weight:700;letter-spacing:1px}.separator{stroke:#ccc;stroke-width:1.5}.actor-line{stroke:#111;stroke-width:2}.include-line{stroke:#111;stroke-width:2;stroke-dasharray:8 7}.cus{fill:#fff;stroke:#111;stroke-width:2.5}.chip{fill:#fff;stroke:#111;stroke-width:1.8}.search{fill:#eee;stroke:#111;stroke-width:1.8}.extend{fill:#fff;stroke:#111;stroke-width:2;stroke-dasharray:7 5}.cus-id{font-size:16px;font-weight:700;letter-spacing:.6px}.cus-name{font-size:21px;font-weight:700}.rf{font-size:14px;fill:#444}.role{font-size:18px;font-weight:700}.chip-text{font-size:18px}.extend-label{font-size:13px;font-weight:700;fill:#444}.include-label{font-size:14px;font-weight:700;fill:#333}.small-note{font-size:17px;fill:#333}.legend-oval{fill:#fff;stroke:#111;stroke-width:2}.legend-chip{fill:#fff;stroke:#111;stroke-width:1.5}.legend-search{fill:#eee;stroke:#111;stroke-width:1.5}.legend-extend{fill:#fff;stroke:#111;stroke-width:1.5;stroke-dasharray:6 4}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text class="title" x="60" y="72">DIAGRAMA GENERAL DE CASOS DE USO</text>
+<text class="subtitle" x="62" y="112">Sistema Ecotrack · 13 CUS · funcionalidades, actores y requisitos funcionales</text>
+<g transform="translate(62 158)"><circle cx="16" cy="-7" r="8" fill="none" stroke="#111" stroke-width="2"/><path d="M16 1v25m-13-16h26m-13 16L5 42m11-16 11 16" fill="none" stroke="#111" stroke-width="2"/><text class="legend" x="43" y="12">Actor</text></g>
+<ellipse class="legend-oval" cx="215" cy="151" rx="54" ry="22"/><text class="legend" x="282" y="157">Caso de uso (CUS)</text>
+<rect class="legend-chip" x="495" y="133" width="150" height="36" rx="18"/><text class="legend" x="660" y="157">Funcionalidad incluida</text>
+<rect class="legend-search" x="925" y="133" width="188" height="36" rx="18"/><text class="legend" x="1127" y="157">Buscar entidad necesaria</text>
+<rect class="legend-extend" x="1435" y="133" width="205" height="36" rx="18"/><text class="legend" x="1451" y="157">Rechazar / editar</text><text class="legend" x="1655" y="157">«extend» opcional</text>
+<rect class="boundary" x="440" y="230" width="3830" height="2445" rx="24"/>
+<text class="boundary-label" x="468" y="265">LÍMITE DEL SISTEMA: ECOTRACK</text>
+<g><circle cx="59" cy="355" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 365v30 M43 376h32 M59 395l-15 22 M59 395l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="375">Usuario</text><text class="role" x="87" y="397">(Cliente)</text></g>
+<line class="actor-line" x1="415" y1="380" x2="500" y2="380"/>
+<ellipse class="cus" cx="835" cy="380" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="353">CUS001</text>
+<text class="cus-name" text-anchor="middle" x="835" y="381">Gestionar mis solicitudes</text>
+<text class="rf" text-anchor="middle" x="835" y="407">RF001 · RF004 · RF007 · RF008</text>
+<line class="include-line" x1="1170" y1="380" x2="1308" y2="380" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="354" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="370">«include»</text>
+<g><rect class="search" x="1320" y="314" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="350">Buscar solicitud</text></g>
+<g><rect class="chip" x="2028" y="314" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="350">Consultar mis solicitudes</text></g>
+<g><rect class="chip" x="2736" y="314" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="350">Registrar solicitud</text></g>
+<g><rect class="chip" x="3444" y="314" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="350">Cancelar solicitud</text></g>
+<g><rect class="chip" x="1320" y="387" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="423">Registrar información del pago inicial</text></g>
+<g><rect class="chip" x="2028" y="387" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="423">Registrar información del pago total</text></g>
+<g><rect class="chip" x="2736" y="387" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="423">Ver mi solicitud</text></g>
+<line class="separator" x1="452" y1="470" x2="4258" y2="470"/>
+<g><circle cx="59" cy="535" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 545v30 M43 556h32 M59 575l-15 22 M59 575l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="555">Operario de</text><text class="role" x="87" y="577">coordinación</text></g>
+<line class="actor-line" x1="415" y1="560" x2="500" y2="560"/>
+<ellipse class="cus" cx="835" cy="560" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="533">CUS002</text>
+<text class="cus-name" text-anchor="middle" x="835" y="561">Gestionar solicitudes pendientes</text>
+<text class="rf" text-anchor="middle" x="835" y="587">RF002 · RF003</text>
+<line class="include-line" x1="1170" y1="560" x2="1308" y2="560" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="534" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="550">«include»</text>
+<g><rect class="search" x="1320" y="530" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="566">Buscar solicitud pendiente</text></g>
+<g><rect class="chip" x="2028" y="530" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="566">Consultar solicitudes pendientes</text></g>
+<g><rect class="chip" x="2736" y="530" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="566">Ver solicitud pendiente</text></g>
+<g><rect class="chip" x="3444" y="530" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="566">Asignar pago inicial</text></g>
+<line class="separator" x1="452" y1="650" x2="4258" y2="650"/>
+<g><circle cx="59" cy="715" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 725v30 M43 736h32 M59 755l-15 22 M59 755l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="735">Operario de</text><text class="role" x="87" y="757">coordinación</text></g>
+<line class="actor-line" x1="415" y1="740" x2="500" y2="740"/>
+<ellipse class="cus" cx="835" cy="740" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="713">CUS003</text>
+<text class="cus-name" text-anchor="middle" x="835" y="741">Gestionar solicitudes PI efectuado</text>
+<text class="rf" text-anchor="middle" x="835" y="767">RF005</text>
+<line class="include-line" x1="1170" y1="740" x2="1308" y2="740" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="714" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="730">«include»</text>
+<g><rect class="search" x="1320" y="710" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="746">Buscar solicitud PIE</text></g>
+<g><rect class="chip" x="2028" y="710" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="746">Consultar solicitudes PIE</text></g>
+<g><rect class="chip" x="2736" y="710" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="746">Confirmar PIE</text></g>
+<g><rect class="extend" x="3444" y="710" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="735">Rechazar PIE</text><text class="extend-label" text-anchor="middle" x="3789" y="755">«extend»</text></g>
+<line class="separator" x1="452" y1="830" x2="4258" y2="830"/>
+<g><circle cx="59" cy="895" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 905v30 M43 916h32 M59 935l-15 22 M59 935l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="915">Operario de</text><text class="role" x="87" y="937">coordinación</text></g>
+<line class="actor-line" x1="415" y1="920" x2="500" y2="920"/>
+<ellipse class="cus" cx="835" cy="920" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="893">CUS004</text>
+<text class="cus-name" text-anchor="middle" x="835" y="921">Gestionar solicitudes PI confirmado</text>
+<text class="rf" text-anchor="middle" x="835" y="947">RF006</text>
+<line class="include-line" x1="1170" y1="920" x2="1308" y2="920" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="894" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="910">«include»</text>
+<g><rect class="search" x="1320" y="890" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="926">Buscar solicitud PI confirmada</text></g>
+<g><rect class="chip" x="2028" y="890" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="926">Consultar solicitudes confirmadas</text></g>
+<g><rect class="chip" x="2736" y="890" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="926">Ver solicitud confirmada</text></g>
+<g><rect class="chip" x="3444" y="890" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="926">Registrar pago total</text></g>
+<line class="separator" x1="452" y1="1010" x2="4258" y2="1010"/>
+<g><circle cx="59" cy="1075" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 1085v30 M43 1096h32 M59 1115l-15 22 M59 1115l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="1095">Operario de</text><text class="role" x="87" y="1117">coordinación</text></g>
+<line class="actor-line" x1="415" y1="1100" x2="500" y2="1100"/>
+<ellipse class="cus" cx="835" cy="1100" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="1073">CUS005</text>
+<text class="cus-name" text-anchor="middle" x="835" y="1101">Gestionar solicitudes PT efectuado y confirmado</text>
+<text class="rf" text-anchor="middle" x="835" y="1127">RF009 · RF010</text>
+<line class="include-line" x1="1170" y1="1100" x2="1308" y2="1100" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="1074" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="1090">«include»</text>
+<g><rect class="search" x="1320" y="1034" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1070">Buscar solicitud PTE</text></g>
+<g><rect class="search" x="2028" y="1034" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1070">Buscar pago total</text></g>
+<g><rect class="chip" x="2736" y="1034" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1070">Consultar solicitudes PTE</text></g>
+<g><rect class="chip" x="3444" y="1034" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="1070">Ver solicitud PTE</text></g>
+<g><rect class="chip" x="1320" y="1107" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1143">Confirmar pago total</text></g>
+<g><rect class="chip" x="2028" y="1107" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1143">Programar recojo</text></g>
+<g><rect class="extend" x="2736" y="1107" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1132">Rechazar PTE</text><text class="extend-label" text-anchor="middle" x="3081" y="1152">«extend»</text></g>
+<line class="separator" x1="452" y1="1190" x2="4258" y2="1190"/>
+<g><circle cx="59" cy="1255" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 1265v30 M43 1276h32 M59 1295l-15 22 M59 1295l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="1275">Jefe de unidad /</text><text class="role" x="87" y="1297">Transportista</text></g>
+<line class="actor-line" x1="415" y1="1280" x2="500" y2="1280"/>
+<ellipse class="cus" cx="835" cy="1280" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="1253">CUS006</text>
+<text class="cus-name" text-anchor="middle" x="835" y="1281">Gestionar mis programaciones</text>
+<text class="rf" text-anchor="middle" x="835" y="1307">RF011 · RF012</text>
+<line class="include-line" x1="1170" y1="1280" x2="1308" y2="1280" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="1254" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="1270">«include»</text>
+<g><rect class="search" x="1320" y="1214" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1250">Buscar programación</text></g>
+<g><rect class="search" x="2028" y="1214" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1250">Buscar solicitud</text></g>
+<g><rect class="search" x="2736" y="1214" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1250">Buscar vehículo</text></g>
+<g><rect class="chip" x="3444" y="1214" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="1250">Consultar mis programaciones</text></g>
+<g><rect class="chip" x="1320" y="1287" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1323">Ver programación</text></g>
+<g><rect class="chip" x="2028" y="1287" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1323">Ejecutar programación</text></g>
+<g><rect class="chip" x="2736" y="1287" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1323">Añadir unidades de emergencia</text></g>
+<line class="separator" x1="452" y1="1370" x2="4258" y2="1370"/>
+<g><circle cx="59" cy="1435" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 1445v30 M43 1456h32 M59 1475l-15 22 M59 1475l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="1455">Operario de</text><text class="role" x="87" y="1477">carga</text></g>
+<line class="actor-line" x1="415" y1="1460" x2="500" y2="1460"/>
+<ellipse class="cus" cx="835" cy="1460" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="1433">CUS007</text>
+<text class="cus-name" text-anchor="middle" x="835" y="1461">Gestionar programaciones ejecutadas</text>
+<text class="rf" text-anchor="middle" x="835" y="1487">RF013 · RF014</text>
+<line class="include-line" x1="1170" y1="1460" x2="1308" y2="1460" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="1434" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="1450">«include»</text>
+<g><rect class="search" x="1320" y="1394" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1430">Buscar programación ejecutada</text></g>
+<g><rect class="search" x="2028" y="1394" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1430">Buscar salida</text></g>
+<g><rect class="chip" x="2736" y="1394" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1430">Consultar programaciones ejecutadas</text></g>
+<g><rect class="chip" x="3444" y="1394" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="1430">Ver programación ejecutada</text></g>
+<g><rect class="chip" x="1320" y="1467" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1503">Registrar peso de carga</text></g>
+<g><rect class="extend" x="2028" y="1467" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1492">Editar peso de carga</text><text class="extend-label" text-anchor="middle" x="2373" y="1512">«extend»</text></g>
+<g><rect class="chip" x="2736" y="1467" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1503">Registrar carga</text></g>
+<g><rect class="chip" x="3444" y="1467" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="1503">Finalizar programación</text></g>
+<line class="separator" x1="452" y1="1550" x2="4258" y2="1550"/>
+<g><circle cx="59" cy="1615" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 1625v30 M43 1636h32 M59 1655l-15 22 M59 1655l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="1645">Usuario</text></g>
+<line class="actor-line" x1="415" y1="1640" x2="500" y2="1640"/>
+<ellipse class="cus" cx="835" cy="1640" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="1613">CUS008</text>
+<text class="cus-name" text-anchor="middle" x="835" y="1641">Acceder al sistema</text>
+<text class="rf" text-anchor="middle" x="835" y="1667">RF015</text>
+<line class="include-line" x1="1170" y1="1640" x2="1308" y2="1640" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="1614" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="1630">«include»</text>
+<g><rect class="chip" x="1320" y="1610" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1646">Registrar cuenta</text></g>
+<g><rect class="chip" x="2028" y="1610" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1646">Iniciar sesión</text></g>
+<line class="separator" x1="452" y1="1730" x2="4258" y2="1730"/>
+<g><circle cx="59" cy="1795" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 1805v30 M43 1816h32 M59 1835l-15 22 M59 1835l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="1825">Administrador</text></g>
+<line class="actor-line" x1="415" y1="1820" x2="500" y2="1820"/>
+<ellipse class="cus" cx="835" cy="1820" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="1793">CUS009</text>
+<text class="cus-name" text-anchor="middle" x="835" y="1821">Mantener vehículos</text>
+<text class="rf" text-anchor="middle" x="835" y="1847">RF016</text>
+<line class="include-line" x1="1170" y1="1820" x2="1308" y2="1820" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="1794" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="1810">«include»</text>
+<g><rect class="search" x="1320" y="1790" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="1826">Buscar vehículo</text></g>
+<g><rect class="chip" x="2028" y="1790" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="1826">Registrar vehículo</text></g>
+<g><rect class="chip" x="2736" y="1790" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="1826">Editar vehículo</text></g>
+<g><rect class="chip" x="3444" y="1790" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="1826">Activar / desactivar vehículo</text></g>
+<line class="separator" x1="452" y1="1910" x2="4258" y2="1910"/>
+<g><circle cx="59" cy="1975" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 1985v30 M43 1996h32 M59 2015l-15 22 M59 2015l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="2005">Administrador</text></g>
+<line class="actor-line" x1="415" y1="2000" x2="500" y2="2000"/>
+<ellipse class="cus" cx="835" cy="2000" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="1973">CUS010</text>
+<text class="cus-name" text-anchor="middle" x="835" y="2001">Mantener empleados</text>
+<text class="rf" text-anchor="middle" x="835" y="2027">RF017</text>
+<line class="include-line" x1="1170" y1="2000" x2="1308" y2="2000" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="1974" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="1990">«include»</text>
+<g><rect class="search" x="1320" y="1970" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="2006">Buscar empleado</text></g>
+<g><rect class="chip" x="2028" y="1970" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="2006">Crear empleado</text></g>
+<g><rect class="chip" x="2736" y="1970" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="2006">Editar empleado</text></g>
+<g><rect class="chip" x="3444" y="1970" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="2006">Activar / desactivar empleado</text></g>
+<line class="separator" x1="452" y1="2090" x2="4258" y2="2090"/>
+<g><circle cx="59" cy="2155" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 2165v30 M43 2176h32 M59 2195l-15 22 M59 2195l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="2185">Administrador</text></g>
+<line class="actor-line" x1="415" y1="2180" x2="500" y2="2180"/>
+<ellipse class="cus" cx="835" cy="2180" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="2153">CUS011</text>
+<text class="cus-name" text-anchor="middle" x="835" y="2181">Mantener medio de pago</text>
+<text class="rf" text-anchor="middle" x="835" y="2207">RF018</text>
+<line class="include-line" x1="1170" y1="2180" x2="1308" y2="2180" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="2154" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="2170">«include»</text>
+<g><rect class="search" x="1320" y="2150" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="2186">Buscar medio de pago</text></g>
+<g><rect class="chip" x="2028" y="2150" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="2186">Registrar medio de pago</text></g>
+<g><rect class="chip" x="2736" y="2150" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3081" y="2186">Editar medio de pago</text></g>
+<g><rect class="chip" x="3444" y="2150" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="3789" y="2186">Activar / desactivar medio de pago</text></g>
+<line class="separator" x1="452" y1="2270" x2="4258" y2="2270"/>
+<g><circle cx="59" cy="2335" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 2345v30 M43 2356h32 M59 2375l-15 22 M59 2375l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="2365">Administrador</text></g>
+<line class="actor-line" x1="415" y1="2360" x2="500" y2="2360"/>
+<ellipse class="cus" cx="835" cy="2360" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="2333">CUS012</text>
+<text class="cus-name" text-anchor="middle" x="835" y="2361">Rendimiento de cargas por empleado</text>
+<text class="rf" text-anchor="middle" x="835" y="2387">RF019</text>
+<line class="include-line" x1="1170" y1="2360" x2="1308" y2="2360" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="2334" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="2350">«include»</text>
+<g><rect class="chip" x="1320" y="2330" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="2366">Filtrar por rango de fechas</text></g>
+<g><rect class="chip" x="2028" y="2330" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="2373" y="2366">Consultar cargas por empleado</text></g>
+<line class="separator" x1="452" y1="2450" x2="4258" y2="2450"/>
+<g><circle cx="59" cy="2515" r="10" fill="#fff" stroke="#111" stroke-width="2"/><path d="M59 2525v30 M43 2536h32 M59 2555l-15 22 M59 2555l15 22" fill="none" stroke="#111" stroke-width="2"/><text class="role" x="87" y="2535">Usuario</text><text class="role" x="87" y="2557">autenticado*</text></g>
+<line class="actor-line" x1="415" y1="2540" x2="500" y2="2540"/>
+<ellipse class="cus" cx="835" cy="2540" rx="335" ry="57"/>
+<text class="cus-id" text-anchor="middle" x="835" y="2513">CUS013</text>
+<text class="cus-name" text-anchor="middle" x="835" y="2541">Consultar mis notificaciones</text>
+<text class="rf" text-anchor="middle" x="835" y="2567">RF020</text>
+<line class="include-line" x1="1170" y1="2540" x2="1308" y2="2540" marker-end="url(#include-arrow)"/>
+<rect x="1263" y="2514" width="104" height="22" rx="4" fill="#fff"/>
+<text class="include-label" text-anchor="middle" x="1315" y="2530">«include»</text>
+<g><rect class="chip" x="1320" y="2510" width="690" height="60" rx="30"/><text class="chip-text" text-anchor="middle" x="1665" y="2546">Consultar mis notificaciones</text></g>
+<text class="small-note" x="60" y="2714">«exclude» se representa con la relación UML «extend» (opcional), solo para Rechazar PIE, Rechazar PTE y Editar peso de carga.</text>
+<text class="small-note" x="60" y="2744">*El rol de CUS013 no se especificó en los datos; se muestra como Usuario autenticado. Las funciones Buscar se incluyen donde la operación requiere localizar un registro.</text>
+</svg>

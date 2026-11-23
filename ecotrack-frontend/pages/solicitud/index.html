@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipos de solicitud | Ecotrack</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111;
+            background: #fff;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            background: #fff;
+        }
+
+        main {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 56px 0;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 12px 0;
+            font-size: clamp(36px, 6vw, 58px);
+            letter-spacing: -.05em;
+        }
+
+        .intro {
+            max-width: 700px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .gallery-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border: 1px solid #111;
+            color: #111;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .gallery-link:hover,
+        .gallery-link:focus-visible {
+            background: #111;
+            color: #fff;
+        }
+
+        .group {
+            margin-top: 42px;
+        }
+
+        .group h2 {
+            margin-bottom: 14px;
+            font-size: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .screen {
+            min-height: 104px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            padding: 18px 48px 18px 18px;
+            border: 1px solid #111;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .screen:hover,
+        .screen:focus-visible {
+            background: #111;
+            color: #fff;
+        }
+
+        .screen small {
+            color: #666;
+        }
+
+        .screen:hover small,
+        .screen:focus-visible small {
+            color: #ccc;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            font-size: 21px;
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <p class="eyebrow">Ecotrack · Desarrollo</p>
+        <h1>Prototipos de solicitud</h1>
+        <p class="intro">
+            Accede a los prototipos estáticos de las interfaces de solicitud. Cada pantalla contiene solo el cuerpo de la interfaz y usa datos ilustrativos.
+        </p>
+        <a class="gallery-link" href="../../prototipos/solicitud/index.html">Abrir galería completa</a>
+
+        <section class="group" aria-labelledby="solicitudes-title">
+            <h2 id="solicitudes-title">Solicitudes</h2>
+            <div class="grid">
+                <a class="screen" href="../../prototipos/solicitud/registrarSolicitud.html">
+                    <strong>Registrar solicitud</strong>
+                    <small>registrarSolicitud.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/gestionarMisSolicitudes.html">
+                    <strong>Mis solicitudes</strong>
+                    <small>gestionarMisSolicitudes.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/gestionarSolicitudesPendientes.html">
+                    <strong>Solicitudes pendientes</strong>
+                    <small>gestionarSolicitudesPendientes.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/verSolicitud.html">
+                    <strong>Ver solicitud</strong>
+                    <small>verSolicitud.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/verSolicitudPendiente.html">
+                    <strong>Ver solicitud pendiente</strong>
+                    <small>verSolicitudPendiente.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/verSolicitudPIConfirmada.html">
+                    <strong>Ver solicitud PI confirmada</strong>
+                    <small>verSolicitudPIConfirmada.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="group" aria-labelledby="pago-inicial-title">
+            <h2 id="pago-inicial-title">Pago inicial</h2>
+            <div class="grid">
+                <a class="screen" href="../../prototipos/solicitud/asignarPagoInicial.html">
+                    <strong>Asignar pago inicial</strong>
+                    <small>asignarPagoInicial.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/registrarPagoInicial.html">
+                    <strong>Registrar pago inicial</strong>
+                    <small>registrarPagoInicial.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/gestionarSolicitudesPIE.html">
+                    <strong>Pagos iniciales efectuados</strong>
+                    <small>gestionarSolicitudesPIE.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/confirmarPIE.html">
+                    <strong>Confirmar pago inicial</strong>
+                    <small>confirmarPIE.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/rechazarPIE.html">
+                    <strong>Rechazar pago inicial</strong>
+                    <small>rechazarPIE.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="group" aria-labelledby="pago-total-title">
+            <h2 id="pago-total-title">Pago total</h2>
+            <div class="grid">
+                <a class="screen" href="../../prototipos/solicitud/gestionarSolicitudesPIConfirmadas.html">
+                    <strong>Solicitudes PI confirmadas</strong>
+                    <small>gestionarSolicitudesPIConfirmadas.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/asignarPagoTotal.html">
+                    <strong>Asignar pago total</strong>
+                    <small>asignarPagoTotal.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/registrarPagoTotal.html">
+                    <strong>Registrar pago total</strong>
+                    <small>registrarPagoTotal.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/gestionarSolicitudesPagoTotal.html">
+                    <strong>Gestionar pagos totales</strong>
+                    <small>gestionarSolicitudesPagoTotal.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/confirmarPTE.html">
+                    <strong>Confirmar pago total</strong>
+                    <small>confirmarPTE.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="screen" href="../../prototipos/solicitud/rechazarPTE.html">
+                    <strong>Rechazar pago total</strong>
+                    <small>rechazarPTE.html</small>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
