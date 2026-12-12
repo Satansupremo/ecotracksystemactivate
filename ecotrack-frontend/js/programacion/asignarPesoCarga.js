@@ -1,5 +1,5 @@
 
-const API_URL_CARGA = "http://localhost:8080/api/carga";
+const API_URL_CARGA = window.API_BASE_URL + "/carga";
 
 const parametros = new URLSearchParams(window.location.search);
 
@@ -124,10 +124,10 @@ function mostrarEtapaArticulos(animar = true) {
         "En proceso";
 
     document.getElementById("pesoRegistrado").textContent =
-        Number(cargaActual.pesoLibras).toFixed(2);
+        Number(cargaActual.pesoToneladas).toFixed(3);
 
-    document.getElementById("pesoLibras").value =
-        cargaActual.pesoLibras;
+    document.getElementById("pesoToneladas").value =
+        cargaActual.pesoToneladas;
 
     document.getElementById("btnGuardarPeso").innerHTML =
         '<i class="bi bi-save me-1"></i> Actualizar peso';
@@ -137,11 +137,11 @@ async function guardarPeso() {
 
     const boton = document.getElementById("btnGuardarPeso");
 
-    const peso = document.getElementById("pesoLibras").value;
+    const peso = document.getElementById("pesoToneladas").value;
 
     const request = {
         idCola: Number(idCola),
-        pesoLibras: peso === "" ? null : Number(peso)
+        pesoToneladas: peso === "" ? null : Number(peso)
     };
 
     try {
@@ -333,8 +333,8 @@ function editarPeso() {
 
     cambiarEtapa("seccionArticulos", "seccionPeso");
 
-    document.getElementById("pesoLibras").value =
-        cargaActual.pesoLibras;
+    document.getElementById("pesoToneladas").value =
+        cargaActual.pesoToneladas;
 
     document.getElementById("btnGuardarPeso").innerHTML =
         '<i class="bi bi-pencil-square me-1"></i> Actualizar peso';

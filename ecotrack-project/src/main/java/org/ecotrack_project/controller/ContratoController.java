@@ -1,26 +1,24 @@
-
 package org.ecotrack_project.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.ecotrack_project.dto.response.ApiResponse;
 import org.ecotrack_project.dto.response.SolicitudDetalleResponse;
-import org.ecotrack_project.initialize.Initialize;
 import org.ecotrack_project.service.Implement.ContratoService;
 import org.ecotrack_project.service.SolicitudService;
-import org.springframework.core.io.ClassPathResource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.InputStream;
-import java.time.format.DateTimeFormatter;
-
 @RestController
 @RequestMapping("/api/contrato")
 @RequiredArgsConstructor
 public class ContratoController {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ContratoController.class);
 
     private final ContratoService contratoService;
     private final SolicitudService solicitudService;
@@ -28,7 +26,7 @@ public class ContratoController {
     @GetMapping("/generar/{idSolicitud}")
     public ResponseEntity<?> generarContrato(
             @PathVariable int idSolicitud
-    ) throws Exception {
+    ) {
 
         ApiResponse<SolicitudDetalleResponse> response =
                 solicitudService.obtenerSolicitud(idSolicitud);
@@ -44,7 +42,7 @@ public class ContratoController {
                 || !"FINALIZADO".equals(solicitud.getEstado())) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body(ApiResponse.error(
-                            "No se puede generar el contrato porque la solicitud no ha finalizado."
+                            "No se puede generar la constancia porque la solicitud no ha finalizado."
                     ));
         }
 
@@ -55,46 +53,26 @@ public class ContratoController {
                 || solicitud.getPagoTotal().getMonto() == null) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body(ApiResponse.error(
-                            "No se puede generar el contrato porque faltan datos necesarios de la solicitud."
+                            "No se puede generar la constancia porque faltan datos necesarios de la solicitud."
                     ));
         }
 
         try {
-            ClassPathResource firmaRecurso = new ClassPathResource(
-                    "static/firma.png"
-            );
-
-            byte[] firmaAdministrador;
-
-            try (InputStream inputStream = firmaRecurso.getInputStream()) {
-                firmaAdministrador = inputStream.readAllBytes();
-            }
-
-            byte[] pdf = contratoService.generarContrato(
-                    Initialize.ADMINISTRADOR,
-                    solicitud.getNombreUsuario() + " " + solicitud.getApellidoUsuario(),
-                    String.valueOf(solicitud.getIdSolicitud()),
-                    solicitud.getDescripcion(),
-                    solicitud.getPagoInicial().getMonto(),
-                    solicitud.getPagoTotal().getMonto(),
-                    solicitud.getFechaFinalizacion().format(
-                            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
-                    ),
-                    firmaAdministrador
-            );
+            byte[] pdf = contratoService.generarContrato(solicitud);
 
             return ResponseEntity.ok()
                     .header(
                             HttpHeaders.CONTENT_DISPOSITION,
-                            "attachment; filename=contrato_ecotrack.pdf"
+                            "attachment; filename=constancia_servicio_ecotrack.pdf"
                     )
                     .contentType(MediaType.APPLICATION_PDF)
                     .body(pdf);
 
         } catch (Exception e) {
+            LOGGER.error("Error al generar la constancia de la solicitud {}", idSolicitud, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(ApiResponse.error(
-                            "Ocurrió un error al generar el contrato."
+                            "Ocurrió un error al generar la constancia."
                     ));
         }
     }

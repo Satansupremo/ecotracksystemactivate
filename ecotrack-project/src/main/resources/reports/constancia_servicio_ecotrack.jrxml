@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd
+                                  http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd"
+              name="constancia_servicio_ecotrack"
+              pageWidth="595" pageHeight="842" columnWidth="525"
+              leftMargin="35" rightMargin="35" topMargin="30" bottomMargin="35"
+              whenNoDataType="AllSectionsNoDetail" language="java">
+
+    <style name="TituloSeccion" mode="Opaque" backcolor="#FFF0F0" forecolor="#C92121"
+           fontName="SansSerif" fontSize="11" isBold="true">
+        <box><pen lineWidth="0.5" lineColor="#FF3131"/></box>
+    </style>
+    <style name="Etiqueta" forecolor="#555555" fontName="SansSerif" fontSize="9" isBold="true"/>
+    <style name="Valor" forecolor="#333333" fontName="SansSerif" fontSize="9"/>
+    <style name="TablaEncabezado" mode="Opaque" backcolor="#E9EFF5" forecolor="#333333"
+           fontName="SansSerif" fontSize="8" isBold="true">
+        <box><pen lineWidth="0.5" lineColor="#B8C2CC"/></box>
+    </style>
+    <style name="TablaCelda" forecolor="#333333" fontName="SansSerif" fontSize="8">
+        <box><pen lineWidth="0.5" lineColor="#D5DADF"/></box>
+    </style>
+
+    <subDataset name="FasesDataset">
+        <field name="nombreFase" class="java.lang.String"/>
+        <field name="estado" class="java.lang.String"/>
+        <field name="fechaInicio" class="java.time.LocalDateTime"/>
+        <field name="fechaFinalizacion" class="java.time.LocalDateTime"/>
+        <field name="descripcion" class="java.lang.String"/>
+    </subDataset>
+    <subDataset name="MaterialesDataset">
+        <field name="articulo" class="java.lang.String"/>
+        <field name="cantidad" class="java.lang.Integer"/>
+    </subDataset>
+
+    <parameter name="solicitud" class="org.ecotrack_project.dto.response.SolicitudDetalleResponse"/>
+    <parameter name="administrador" class="java.lang.String"/>
+    <parameter name="firmaAdministrador" class="java.io.InputStream"/>
+
+    <detail>
+        <band height="560" splitType="Stretch">
+            <!-- Encabezado -->
+            <rectangle>
+                <reportElement x="0" y="0" width="525" height="72" mode="Opaque" backcolor="#FF3131"/>
+                <graphicElement><pen lineWidth="0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="20" y="10" width="300" height="32" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle"><font fontName="SansSerif" size="25" isBold="true"/></textElement>
+                <text><![CDATA[ECOTRACK]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="22" y="43" width="390" height="18" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle"><font fontName="SansSerif" size="9"/></textElement>
+                <text><![CDATA[LOGÍSTICA DE RECUPERACIÓN DE RECURSOS]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="365" y="20" width="145" height="28" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="10" isBold="true"/></textElement>
+                <text><![CDATA[CONSTANCIA DE SERVICIO]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="84" width="525" height="28" forecolor="#333333"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="16" isBold="true"/></textElement>
+                <text><![CDATA[CONSTANCIA DE PRESTACIÓN Y FINALIZACIÓN DEL SERVICIO]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
+                <reportElement x="15" y="120" width="495" height="32" forecolor="#555555"/>
+                <textElement textAlignment="Justified"><font fontName="SansSerif" size="9"/></textElement>
+                <textFieldExpression class="java.lang.String"><![CDATA["Por medio del presente documento, ECOTRACK deja constancia del servicio asociado a la solicitud N.º " + $P{solicitud}.getIdSolicitud() + ", conforme a la información registrada en el sistema."]]></textFieldExpression>
+            </textField>
+
+            <!-- 1. Solicitud y partes -->
+            <staticText><reportElement style="TituloSeccion" x="0" y="165" width="525" height="25"/><textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement><text><![CDATA[1. INFORMACIÓN DE LA SOLICITUD Y DEL CLIENTE]]></text></staticText>
+            <staticText><reportElement style="Etiqueta" x="15" y="202" width="130" height="17"/><text><![CDATA[Código de solicitud:]]></text></staticText>
+            <textField><reportElement style="Valor" x="150" y="202" width="350" height="17"/><textFieldExpression class="java.lang.String"><![CDATA[String.valueOf($P{solicitud}.getIdSolicitud())]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="224" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getTitulo() != null && !$P{solicitud}.getTitulo().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Título:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="150" y="224" width="350" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getTitulo() != null && !$P{solicitud}.getTitulo().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getTitulo()]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="246" width="130" height="17"><printWhenExpression><![CDATA[($P{solicitud}.getNombreUsuario() != null && !$P{solicitud}.getNombreUsuario().isBlank()) || ($P{solicitud}.getApellidoUsuario() != null && !$P{solicitud}.getApellidoUsuario().isBlank())]]></printWhenExpression></reportElement><text><![CDATA[Cliente:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="150" y="246" width="350" height="17"><printWhenExpression><![CDATA[($P{solicitud}.getNombreUsuario() != null && !$P{solicitud}.getNombreUsuario().isBlank()) || ($P{solicitud}.getApellidoUsuario() != null && !$P{solicitud}.getApellidoUsuario().isBlank())]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[($P{solicitud}.getNombreUsuario() == null ? "" : $P{solicitud}.getNombreUsuario()) + " " + ($P{solicitud}.getApellidoUsuario() == null ? "" : $P{solicitud}.getApellidoUsuario())]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="268" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getCorreo() != null && !$P{solicitud}.getCorreo().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Correo:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="150" y="268" width="350" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getCorreo() != null && !$P{solicitud}.getCorreo().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getCorreo()]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="290" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getCelular() != null && !$P{solicitud}.getCelular().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Celular:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="150" y="290" width="350" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getCelular() != null && !$P{solicitud}.getCelular().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getCelular()]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="312" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getUbicacion() != null && !$P{solicitud}.getUbicacion().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Ubicación:]]></text></staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="Valor" x="150" y="312" width="350" height="24"><printWhenExpression><![CDATA[$P{solicitud}.getUbicacion() != null && !$P{solicitud}.getUbicacion().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getUbicacion()]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="340" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getFechaRegistro() != null]]></printWhenExpression></reportElement><text><![CDATA[Fecha de registro:]]></text></staticText>
+            <textField><reportElement style="Valor" x="150" y="340" width="350" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getFechaRegistro() != null]]></printWhenExpression></reportElement><textFieldExpression class="java.lang.String"><![CDATA[$P{solicitud}.getFechaRegistro() == null ? "" : $P{solicitud}.getFechaRegistro().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="362" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getEstado() != null && !$P{solicitud}.getEstado().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Estado actual:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="150" y="362" width="350" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getEstado() != null && !$P{solicitud}.getEstado().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getEstado()]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="384" width="130" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getNombreCoordinador() != null && !$P{solicitud}.getNombreCoordinador().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Coordinador:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="150" y="384" width="350" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getNombreCoordinador() != null && !$P{solicitud}.getNombreCoordinador().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getNombreCoordinador()]]></textFieldExpression></textField>
+
+            <!-- 2. Descripción -->
+            <staticText><reportElement style="TituloSeccion" x="0" y="416" width="525" height="25"><printWhenExpression><![CDATA[($P{solicitud}.getDescripcion() != null && !$P{solicitud}.getDescripcion().isBlank()) || $P{solicitud}.getCantidadUnidades() != null || ($P{solicitud}.getRazonCantidadUnidades() != null && !$P{solicitud}.getRazonCantidadUnidades().isBlank())]]></printWhenExpression></reportElement><textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement><text><![CDATA[2. DESCRIPCIÓN DEL SERVICIO]]></text></staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="Valor" x="15" y="450" width="495" height="45"><printWhenExpression><![CDATA[$P{solicitud}.getDescripcion() != null && !$P{solicitud}.getDescripcion().isBlank()]]></printWhenExpression></reportElement><textElement textAlignment="Justified"/><textFieldExpression><![CDATA[$P{solicitud}.getDescripcion()]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="501" width="180" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getCantidadUnidades() != null]]></printWhenExpression></reportElement><text><![CDATA[Cantidad de unidades:]]></text></staticText>
+            <textField isBlankWhenNull="true"><reportElement style="Valor" x="200" y="501" width="300" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getCantidadUnidades() != null]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[String.valueOf($P{solicitud}.getCantidadUnidades())]]></textFieldExpression></textField>
+            <staticText><reportElement style="Etiqueta" x="15" y="523" width="180" height="17"><printWhenExpression><![CDATA[$P{solicitud}.getRazonCantidadUnidades() != null && !$P{solicitud}.getRazonCantidadUnidades().isBlank()]]></printWhenExpression></reportElement><text><![CDATA[Detalle de cantidad:]]></text></staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement style="Valor" x="200" y="523" width="300" height="30"><printWhenExpression><![CDATA[$P{solicitud}.getRazonCantidadUnidades() != null && !$P{solicitud}.getRazonCantidadUnidades().isBlank()]]></printWhenExpression></reportElement><textFieldExpression><![CDATA[$P{solicitud}.getRazonCantidadUnidades()]]></textFieldExpression></textField>
+
+        </band>
+        <band height="730" splitType="Stretch">
+            <!-- 3. Seguimiento de fases -->
+            <staticText>
+                <reportElement style="TituloSeccion" x="0" y="0" width="525" height="25">
+                    <printWhenExpression><![CDATA[$P{solicitud}.getFases() != null && !$P{solicitud}.getFases().isEmpty()]]></printWhenExpression>
+                </reportElement>
+                <textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement>
+                <text><![CDATA[3. SEGUIMIENTO DE FASES]]></text>
+            </staticText>
+            <componentElement>
+                <reportElement x="0" y="34" width="525" height="160" positionType="Float">
+                    <printWhenExpression><![CDATA[$P{solicitud}.getFases() != null && !$P{solicitud}.getFases().isEmpty()]]></printWhenExpression>
+                </reportElement>
+                <jr:table>
+                    <datasetRun subDataset="FasesDataset">
+                        <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{solicitud}.getFases())]]></dataSourceExpression>
+                    </datasetRun>
+                    <jr:column width="95">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="95" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><text><![CDATA[Fase]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="24">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="95" height="24"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><textFieldExpression class="java.lang.String"><![CDATA[$F{nombreFase} == null ? "" : $F{nombreFase}]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                    <jr:column width="70">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="70" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><text><![CDATA[Estado]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="24">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="70" height="24"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><textFieldExpression class="java.lang.String"><![CDATA[$F{estado} == null ? "" : $F{estado}]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                    <jr:column width="95">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="95" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><text><![CDATA[Inicio]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="24">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="95" height="24"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><textFieldExpression class="java.lang.String"><![CDATA[$F{fechaInicio} == null ? "" : $F{fechaInicio}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                    <jr:column width="95">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="95" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><text><![CDATA[Fin]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="24">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="95" height="24"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><textFieldExpression class="java.lang.String"><![CDATA[$F{fechaFinalizacion} == null ? "" : $F{fechaFinalizacion}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                    <jr:column width="170">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="170" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><text><![CDATA[Detalle]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="24">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="170" height="24"/><textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement><textFieldExpression class="java.lang.String"><![CDATA[$F{descripcion} == null ? "" : $F{descripcion}]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                </jr:table>
+            </componentElement>
+
+            <!-- 4. Programación y vehículos -->
+            <staticText><reportElement style="TituloSeccion" x="0" y="210" width="525" height="25" positionType="Float"><printWhenExpression><![CDATA[$P{solicitud}.getProgramacion() != null]]></printWhenExpression></reportElement><textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement><text><![CDATA[4. PROGRAMACIÓN LOGÍSTICA Y TRANSPORTISTAS]]></text></staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
+                <reportElement style="Valor" x="15" y="244" width="495" height="100" positionType="Float"><printWhenExpression><![CDATA[$P{solicitud}.getProgramacion() != null]]></printWhenExpression></reportElement>
+                <textFieldExpression class="java.lang.String"><![CDATA[
+($P{solicitud}.getProgramacion().getEstado() == null ? "" : "Estado: " + $P{solicitud}.getProgramacion().getEstado() + "\n") +
+($P{solicitud}.getProgramacion().getFechaRegistro() == null ? "" : "Fecha de registro: " + $P{solicitud}.getProgramacion().getFechaRegistro().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
+($P{solicitud}.getProgramacion().getFechaEjecucion() == null ? "" : "Fecha de ejecución: " + $P{solicitud}.getProgramacion().getFechaEjecucion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
+($P{solicitud}.getProgramacion().getFechaFinalizacion() == null ? "" : "Fecha de finalización: " + $P{solicitud}.getProgramacion().getFechaFinalizacion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
+($P{solicitud}.getProgramacion().getObservacion() == null || $P{solicitud}.getProgramacion().getObservacion().isBlank() ? "" : "Observación: " + $P{solicitud}.getProgramacion().getObservacion() + "\n") +
+($P{solicitud}.getProgramacion().getUnidades() == null ? "" : $P{solicitud}.getProgramacion().getUnidades().stream().map(u -> "Transportista: " + (u.getNombreTransportista() == null ? "" : u.getNombreTransportista()) + " " + (u.getApellidoTransportista() == null ? "" : u.getApellidoTransportista()) + (u.getCelular() == null ? "" : " | Celular: " + u.getCelular()) + " | Vehículo: " + (u.getTipoVehiculo() == null ? "" : u.getTipoVehiculo()) + " " + (u.getMarca() == null ? "" : u.getMarca()) + " " + (u.getModelo() == null ? "" : u.getModelo()) + (u.getPlaca() == null ? "" : " | Placa: " + u.getPlaca()) + (u.getCapacidadToneladas() == null ? "" : " | Capacidad: " + u.getCapacidadToneladas() + " t")).collect(java.util.stream.Collectors.joining("\n")))]]></textFieldExpression>
+            </textField>
+
+            <!-- 5. Ejecución y materiales -->
+            <staticText><reportElement style="TituloSeccion" x="0" y="365" width="525" height="25" positionType="Float"><printWhenExpression><![CDATA[$P{solicitud}.getEjecucion() != null]]></printWhenExpression></reportElement><textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement><text><![CDATA[5. EJECUCIÓN Y MATERIALES RECUPERADOS]]></text></staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
+                <reportElement style="Valor" x="15" y="399" width="495" height="62" positionType="Float"><printWhenExpression><![CDATA[$P{solicitud}.getEjecucion() != null]]></printWhenExpression></reportElement>
+                <textFieldExpression class="java.lang.String"><![CDATA[
+($P{solicitud}.getEjecucion().getEstado() == null ? "" : "Estado: " + $P{solicitud}.getEjecucion().getEstado() + "\n") +
+($P{solicitud}.getEjecucion().getFechaInicio() == null ? "" : "Primer registro de carga: " + $P{solicitud}.getEjecucion().getFechaInicio().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
+($P{solicitud}.getEjecucion().getFechaFinalizacion() == null ? "" : "Finalización: " + $P{solicitud}.getEjecucion().getFechaFinalizacion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
+($P{solicitud}.getEjecucion().getPesoTotal() == null ? "" : "Peso total: " + $P{solicitud}.getEjecucion().getPesoTotal() + " t\n") +
+($P{solicitud}.getEjecucion().getObservacion() == null || $P{solicitud}.getEjecucion().getObservacion().isBlank() ? "" : "Observación: " + $P{solicitud}.getEjecucion().getObservacion())]]></textFieldExpression>
+            </textField>
+            <componentElement>
+                <reportElement x="0" y="470" width="525" height="22" positionType="Float">
+                    <printWhenExpression><![CDATA[$P{solicitud}.getEjecucion() != null && $P{solicitud}.getEjecucion().getMateriales() != null && !$P{solicitud}.getEjecucion().getMateriales().isEmpty()]]></printWhenExpression>
+                </reportElement>
+                <jr:table>
+                    <datasetRun subDataset="MaterialesDataset">
+                        <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{solicitud}.getEjecucion().getMateriales())]]></dataSourceExpression>
+                    </datasetRun>
+                    <jr:column width="420">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="420" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="5"/></textElement><text><![CDATA[Material recuperado]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="22">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="420" height="22"/><textElement verticalAlignment="Middle"><paragraph leftIndent="5"/></textElement><textFieldExpression class="java.lang.String"><![CDATA[$F{articulo} == null ? "" : $F{articulo}]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                    <jr:column width="105">
+                        <jr:columnHeader style="TablaEncabezado" height="22">
+                            <staticText><reportElement x="0" y="0" width="105" height="22"/><textElement textAlignment="Center" verticalAlignment="Middle"/><text><![CDATA[Cantidad]]></text></staticText>
+                        </jr:columnHeader>
+                        <jr:detailCell style="TablaCelda" height="22">
+                            <textField isBlankWhenNull="true" textAdjust="StretchHeight"><reportElement x="0" y="0" width="105" height="22"/><textElement textAlignment="Center" verticalAlignment="Middle"/><textFieldExpression class="java.lang.String"><![CDATA[$F{cantidad} == null ? "" : String.valueOf($F{cantidad})]]></textFieldExpression></textField>
+                        </jr:detailCell>
+                    </jr:column>
+                </jr:table>
+            </componentElement>
+
+        </band>
+        <band height="330" splitType="Stretch">
+            <!-- 6. Pagos, verificación y cierre -->
+            <staticText><reportElement style="TituloSeccion" x="0" y="0" width="525" height="25"/><textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement><text><![CDATA[6. PAGOS, VERIFICACIÓN Y FINALIZACIÓN]]></text></staticText>
+            <textField isBlankWhenNull="true" textAdjust="StretchHeight">
+                <reportElement style="Valor" x="15" y="34" width="495" height="130"/>
+                <textFieldExpression class="java.lang.String"><![CDATA[
+java.util.stream.Stream.of(
+    $P{solicitud}.getPagoInicial() == null || ($P{solicitud}.getPagoInicial().getEstado() == null && $P{solicitud}.getPagoInicial().getMonto() == null && $P{solicitud}.getPagoInicial().getFechaRegistro() == null) ? null : "Pago inicial" + ($P{solicitud}.getPagoInicial().getEstado() == null ? "" : ": " + $P{solicitud}.getPagoInicial().getEstado()) + ($P{solicitud}.getPagoInicial().getMonto() == null ? "" : " | S/ " + $P{solicitud}.getPagoInicial().getMonto()) + ($P{solicitud}.getPagoInicial().getFechaRegistro() == null ? "" : " | Operación: " + $P{solicitud}.getPagoInicial().getFechaRegistro().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))),
+    $P{solicitud}.getPagoTotal() == null || ($P{solicitud}.getPagoTotal().getEstado() == null && $P{solicitud}.getPagoTotal().getMonto() == null && $P{solicitud}.getPagoTotal().getFechaRegistro() == null) ? null : "Pago total" + ($P{solicitud}.getPagoTotal().getEstado() == null ? "" : ": " + $P{solicitud}.getPagoTotal().getEstado()) + ($P{solicitud}.getPagoTotal().getMonto() == null ? "" : " | S/ " + $P{solicitud}.getPagoTotal().getMonto()) + ($P{solicitud}.getPagoTotal().getFechaRegistro() == null ? "" : " | Operación: " + $P{solicitud}.getPagoTotal().getFechaRegistro().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))),
+    $P{solicitud}.getVerificacion() == null || ($P{solicitud}.getVerificacion().getEstado() == null && $P{solicitud}.getVerificacion().getFechaVerificacion() == null && ($P{solicitud}.getVerificacion().getObservacion() == null || $P{solicitud}.getVerificacion().getObservacion().isBlank())) ? null : "Verificación" + ($P{solicitud}.getVerificacion().getEstado() == null ? "" : ": " + $P{solicitud}.getVerificacion().getEstado()) + ($P{solicitud}.getVerificacion().getFechaVerificacion() == null ? "" : " | Fecha: " + $P{solicitud}.getVerificacion().getFechaVerificacion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))) + ($P{solicitud}.getVerificacion().getObservacion() == null || $P{solicitud}.getVerificacion().getObservacion().isBlank() ? "" : " | " + $P{solicitud}.getVerificacion().getObservacion()),
+    $P{solicitud}.getFinalizacion() == null || ($P{solicitud}.getFinalizacion().getEstado() == null && $P{solicitud}.getFinalizacion().getFechaFinalizacion() == null && ($P{solicitud}.getFinalizacion().getObservacion() == null || $P{solicitud}.getFinalizacion().getObservacion().isBlank())) ? null : "Finalización" + ($P{solicitud}.getFinalizacion().getEstado() == null ? "" : ": " + $P{solicitud}.getFinalizacion().getEstado()) + ($P{solicitud}.getFinalizacion().getFechaFinalizacion() == null ? "" : " | Fecha: " + $P{solicitud}.getFinalizacion().getFechaFinalizacion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))) + ($P{solicitud}.getFinalizacion().getObservacion() == null || $P{solicitud}.getFinalizacion().getObservacion().isBlank() ? "" : " | " + $P{solicitud}.getFinalizacion().getObservacion()),
+    $P{solicitud}.getFechaFinalizacion() == null ? null : "Fecha de finalización de solicitud: " + $P{solicitud}.getFechaFinalizacion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
+    $P{solicitud}.getEquipoSeguridad() == null || $P{solicitud}.getEquipoSeguridad().isBlank() ? null : "Equipo de seguridad: " + $P{solicitud}.getEquipoSeguridad(),
+    $P{solicitud}.getOtrasRecomendaciones() == null || $P{solicitud}.getOtrasRecomendaciones().isBlank() ? null : "Otras recomendaciones: " + $P{solicitud}.getOtrasRecomendaciones()
+).filter(java.util.Objects::nonNull).collect(java.util.stream.Collectors.joining("\n"))]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="0" y="185" width="525" height="16" positionType="Float" forecolor="#555555"/>
+                <textElement textAlignment="Center"><font fontName="SansSerif" size="9"/></textElement>
+                <text><![CDATA[Firma del administrador]]></text>
+            </staticText>
+            <image scaleImage="RetainShape" hAlign="Center" vAlign="Middle">
+                <reportElement x="190" y="202" width="145" height="65" positionType="Float"/>
+                <imageExpression class="java.io.InputStream"><![CDATA[$P{firmaAdministrador}]]></imageExpression>
+            </image>
+            <line><reportElement x="152" y="270" width="220" height="1" positionType="Float" forecolor="#777777"/></line>
+            <textField>
+                <reportElement x="152" y="275" width="220" height="16" positionType="Float" forecolor="#333333"/>
+                <textElement textAlignment="Center"><font fontName="SansSerif" size="9" isBold="true"/></textElement>
+                <textFieldExpression class="java.lang.String"><![CDATA[$P{administrador} == null || $P{administrador}.isBlank() ? "" : $P{administrador}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="152" y="293" width="220" height="16" positionType="Float" forecolor="#555555"/>
+                <textElement textAlignment="Center"><font fontName="SansSerif" size="8"/></textElement>
+                <text><![CDATA[Administrador de ECOTRACK]]></text>
+            </staticText>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="42">
+            <line><reportElement x="0" y="0" width="525" height="1" forecolor="#FF3131"/></line>
+            <staticText><reportElement x="0" y="6" width="330" height="13" forecolor="#777777"/><textElement verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[ECOTRACK | Logística de recuperación de recursos]]></text></staticText>
+            <staticText><reportElement x="410" y="6" width="45" height="13" forecolor="#777777"/><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[Página]]></text></staticText>
+            <textField><reportElement x="460" y="6" width="18" height="13" forecolor="#777777"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression></textField>
+            <staticText><reportElement x="484" y="6" width="20" height="13" forecolor="#777777"/><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><text><![CDATA[de]]></text></staticText>
+            <textField evaluationTime="Report"><reportElement x="509" y="6" width="16" height="13" forecolor="#777777"/><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="8"/></textElement><textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement x="0" y="22" width="525" height="13" forecolor="#777777"><printWhenExpression><![CDATA[$P{solicitud}.getNombreCoordinador() != null && !$P{solicitud}.getNombreCoordinador().isBlank()]]></printWhenExpression></reportElement><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="8" isItalic="true"/></textElement><textFieldExpression><![CDATA["Coordinación responsable: " + $P{solicitud}.getNombreCoordinador()]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+</jasperReport>

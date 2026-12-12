@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const API_URL = "http://localhost:8080/api/programacion/mis-programaciones";
+    const API_URL = window.API_BASE_URL + "/programacion/mis-programaciones";
 
     const parametros = new URLSearchParams(window.location.search);
     const idProgramacion = parametros.get("id");
@@ -389,7 +389,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                         <td>${escaparHTML(unidad.modelo)}</td>
 
-                        <td>${escaparHTML(unidad.capacidadLibras)}</td>
+                        <td>${escaparHTML(Number(unidad.capacidadToneladas).toFixed(3))}</td>
 
                         <td>${escaparHTML(nombreTransportista || "-")}</td>
 

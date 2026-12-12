@@ -23,7 +23,7 @@ public class ReservaUnidadResponse {
     private String marca;
     private String modelo;
     private String tipoVehiculo;
-    private BigDecimal capacidadLibras;
+    private BigDecimal capacidadToneladas;
     private LocalDateTime fechaReserva;
     private LocalDateTime fechaExpiracion;
 }

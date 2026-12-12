@@ -28,10 +28,10 @@ public class VehiculoRequest {
     @Size(max = 50, message = "El modelo no puede superar los 50 caracteres")
     private String modelo;
 
-    @NotNull(message = "La capacidad en libras es obligatoria")
+    @NotNull(message = "La capacidad en toneladas es obligatoria")
     @DecimalMin(value = "0.00", message = "La capacidad debe ser mayor o igual a 0")
-    @Digits(integer = 8, fraction = 2, message = "Formato de capacidad inválido (máximo 8 enteros y 2 decimales)")
-    private BigDecimal capacidadLibras;
+    @Digits(integer = 8, fraction = 6, message = "Formato de capacidad inválido (máximo 8 enteros y 6 decimales)")
+    private BigDecimal capacidadToneladas;
 
     @NotNull(message = "El tipo de vehículo es obligatorio")
     private TipoVehiculo tipo;

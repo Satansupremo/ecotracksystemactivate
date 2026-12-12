@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/carga/rendimiento";
+const API_URL = window.API_BASE_URL + "/carga/rendimiento";
 
 let paginaActual = 0;
 let totalPaginas = 0;

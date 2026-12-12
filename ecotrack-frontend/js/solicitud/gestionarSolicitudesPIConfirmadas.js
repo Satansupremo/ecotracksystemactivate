@@ -5,8 +5,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const API_URL = "http://localhost:8080/api/solicitud";
-    const ASIGNACION_URL = "http://localhost:8080/api/asignacion-coordinador";
+    const API_URL = window.API_BASE_URL + "/solicitud";
+    const ASIGNACION_URL = window.API_BASE_URL + "/asignacion-coordinador";
 
     const tabla = document.getElementById("tabla-solicitudes");
     const totalLabel = document.getElementById("total-solicitudes");

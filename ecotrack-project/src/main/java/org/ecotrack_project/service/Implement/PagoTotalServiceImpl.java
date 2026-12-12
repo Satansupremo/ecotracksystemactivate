@@ -14,11 +14,16 @@ import org.ecotrack_project.service.PagoTotalService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class PagoTotalServiceImpl implements PagoTotalService {
+
+    private static final DateTimeFormatter FORMATO_FECHA_HORA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     private final SolicitudRepository solicitudRepository;
     private final AsignacionTotalRepository asignacionTotalRepository;
@@ -57,6 +62,19 @@ public class PagoTotalServiceImpl implements PagoTotalService {
 
         if (medioPagoOptional.isEmpty() || !medioPagoOptional.get().isEstado()) {
             return ApiResponse.error("Medio de pago no encontrado o no disponible");
+        }
+
+        LocalDateTime fechaHoraOperacion = LocalDateTime.of(
+                request.getFechaOperacion(),
+                request.getHoraOperacion()
+        );
+
+        if (fechaHoraOperacion.isBefore(asignacion.getFechaRegistro())) {
+            return ApiResponse.error(
+                    "La fecha y hora de operación debe ser igual o posterior al registro de la asignación total ("
+                            + asignacion.getFechaRegistro().format(FORMATO_FECHA_HORA)
+                            + ")."
+            );
         }
 
         if (request.getMonto().compareTo(asignacion.getMontoPorCobrar()) > 0) {

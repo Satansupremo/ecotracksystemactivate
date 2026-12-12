@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.Comparator;
@@ -88,6 +89,13 @@ public class ProgramacionServiceImpl implements ProgramacionService {
                 fechaEjecucion.getDayOfWeek() == DayOfWeek.SUNDAY) {
             return ApiResponse.error(
                     "La fecha de ejecución debe corresponder a un día laborable de lunes a viernes"
+            );
+        }
+
+        LocalDate fechaMinima = LocalDate.now(ZoneId.of("America/Lima")).plusDays(1);
+        if (fechaEjecucion.isBefore(fechaMinima)) {
+            return ApiResponse.error(
+                    "La fecha de ejecución debe ser como mínimo el día siguiente a la fecha actual"
             );
         }
 
@@ -1330,7 +1338,7 @@ public class ProgramacionServiceImpl implements ProgramacionService {
                 .marca(vehiculo.getMarca())
                 .modelo(vehiculo.getModelo())
                 .tipoVehiculo(vehiculo.getTipo().name())
-                .capacidadLibras(vehiculo.getCapacidadLibras())
+                .capacidadToneladas(vehiculo.getCapacidadToneladas())
                 .build();
     }
 

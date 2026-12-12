@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", async () => {
     if (!verificarAutenticacion()) return;
 
-    const API_URL = "http://localhost:8080/api/solicitud";
+    const API_URL = window.API_BASE_URL + "/solicitud";
 
     const parametros = new URLSearchParams(window.location.search);
     const idSolicitud = Number(parametros.get("id"));

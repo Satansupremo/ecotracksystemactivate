@@ -131,6 +131,7 @@ class CoreApiIntegrationIT {
                 .andExpect(jsonPath("$.success").value(true));
 
         UsuarioEntity creado = usuarioRepository.findByUsername(username).orElseThrow();
+        String passwordActual = creado.getPassword();
         mockMvc.perform(get("/api/usuario/total-paginas").with(admin))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
@@ -147,7 +148,7 @@ class CoreApiIntegrationIT {
                 .correo(creado.getCorreo())
                 .celular(creado.getCelular())
                 .username(username)
-                .password("ClaveSegura123")
+                .password("")
                 .dni(creado.getDni())
                 .rol(Rol.COORDINADOR)
                 .build();
@@ -165,7 +166,60 @@ class CoreApiIntegrationIT {
         UsuarioEntity actualizado = usuarioRepository.findById(creado.getIdUsuario()).orElseThrow();
         assertEquals("Coordinador actualizado", actualizado.getNombre());
         assertEquals(Rol.COORDINADOR, actualizado.getRol());
+        assertEquals(passwordActual, actualizado.getPassword());
         assertFalse(actualizado.isEstado());
+    }
+
+    @Test
+    void crearSuperUsuarioValidaFormatoDeCorreoYDni() throws Exception {
+        var admin = user("admin").roles("ADMINISTRADOR");
+        SuperUsuarioRequest base = SuperUsuarioRequest.builder()
+                .nombre("Empleado")
+                .apellido("Prueba")
+                .correo("empleado@example.com")
+                .celular("911111111")
+                .username(unique("empleado"))
+                .password("ClaveSegura123")
+                .dni("87654321")
+                .rol(Rol.OPERARIO)
+                .build();
+
+        mockMvc.perform(post("/api/usuario/crear-superusuario")
+                        .with(admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsBytes(
+                                SuperUsuarioRequest.builder()
+                                        .nombre(base.getNombre())
+                                        .apellido(base.getApellido())
+                                        .correo("correo-invalido")
+                                        .celular(base.getCelular())
+                                        .username(base.getUsername())
+                                        .password(base.getPassword())
+                                        .dni(base.getDni())
+                                        .rol(base.getRol())
+                                        .build()
+                        )))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("El correo debe tener un formato válido"));
+
+        mockMvc.perform(post("/api/usuario/crear-superusuario")
+                        .with(admin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsBytes(
+                                SuperUsuarioRequest.builder()
+                                        .nombre(base.getNombre())
+                                        .apellido(base.getApellido())
+                                        .correo(unique("empleado") + "@example.com")
+                                        .celular(base.getCelular())
+                                        .username(unique("empleado"))
+                                        .password(base.getPassword())
+                                        .dni("8765ABCD")
+                                        .rol(base.getRol())
+                                        .build()
+                        )))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message")
+                        .value("El DNI debe contener exactamente 8 dígitos"));
     }
 
     @Test
@@ -174,7 +228,7 @@ class CoreApiIntegrationIT {
                 .placa(unique("PLACA"))
                 .marca("Eco")
                 .modelo("V1")
-                .capacidadLibras(new java.math.BigDecimal("1200.00"))
+                .capacidadToneladas(new java.math.BigDecimal("0.544311"))
                 .tipo(TipoVehiculo.VOLQUETE)
                 .build();
 
@@ -213,11 +267,12 @@ class CoreApiIntegrationIT {
                                 .placa(placa)
                                 .marca("Eco")
                                 .modelo("V1")
-                                .capacidadLibras(new java.math.BigDecimal("1000.00"))
+                                .capacidadToneladas(new java.math.BigDecimal("0.453592"))
                                 .tipo(TipoVehiculo.VOLQUETE)
                                 .build())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
+
         var vehiculo = vehiculoRepository.findAll().stream()
                 .filter(item -> item.getPlaca().equals(placa))
                 .findFirst().orElseThrow();
@@ -238,7 +293,7 @@ class CoreApiIntegrationIT {
                                 .placa(placa)
                                 .marca("Eco Actualizada")
                                 .modelo("V2")
-                                .capacidadLibras(new java.math.BigDecimal("1100.00"))
+                                .capacidadToneladas(new java.math.BigDecimal("0.498952"))
                                 .tipo(TipoVehiculo.EXCAVADORA)
                                 .build())))
                 .andExpect(status().isOk())
@@ -249,6 +304,20 @@ class CoreApiIntegrationIT {
                 .andExpect(jsonPath("$.success").value(true));
 
         assertFalse(vehiculoRepository.findById(vehiculo.getIdVehiculo()).orElseThrow().isEstado());
+    }
+
+    @Test
+    void endpointDeVehiculosDistingueAutenticacionDePermisos() throws Exception {
+        mockMvc.perform(get("/api/vehiculo/paginas"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(get("/api/vehiculo/paginas")
+                        .header("Authorization", "Bearer token-invalido"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(get("/api/vehiculo/paginas")
+                        .with(user("operario").roles("OPERARIO")))
+                .andExpect(status().isForbidden());
     }
 
     @Test

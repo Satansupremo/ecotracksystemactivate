@@ -1,6 +1,6 @@
 
-const API_SOLICITUD = "http://localhost:8080/api/solicitud";
-const API_ASIGNACION = "http://localhost:8080/api/asignacion-inicial";
+const API_SOLICITUD = window.API_BASE_URL + "/solicitud";
+const API_ASIGNACION = window.API_BASE_URL + "/asignacion-inicial";
 
 document.addEventListener("DOMContentLoaded", async () => {
 

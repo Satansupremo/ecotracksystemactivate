@@ -1,5 +1,5 @@
-const API_URL_COLA = "http://localhost:8080/api/cola";
-const API_URL_CARGA = "http://localhost:8080/api/carga";
+const API_URL_COLA = window.API_BASE_URL + "/cola";
+const API_URL_CARGA = window.API_BASE_URL + "/carga";
 const parametros = new URLSearchParams(window.location.search);
 const idProgramacion = parametros.get("idProgramacion");
 const CLAVE_PAGINA = `paginaSalidas_${idProgramacion || "invalida"}`;

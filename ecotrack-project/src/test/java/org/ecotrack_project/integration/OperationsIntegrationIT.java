@@ -368,7 +368,7 @@ class OperationsIntegrationIT {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idCola":%d,"pesoLibras":125.50}
+                                {"idCola":%d,"pesoToneladas":0.056926}
                                 """.formatted(cola.getIdCola())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
@@ -385,18 +385,18 @@ class OperationsIntegrationIT {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idCola":%d,"pesoLibras":150.25}
+                                {"idCola":%d,"pesoToneladas":0.068152}
                                 """.formatted(cola.getIdCola())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.idCarga").value(idCarga));
-        assertEquals(new BigDecimal("150.25"),
-                cargaRepository.findById(idCarga).orElseThrow().getPesoLibras());
+        assertEquals(new BigDecimal("0.068152"),
+                cargaRepository.findById(idCarga).orElseThrow().getPesoToneladas());
 
         mockMvc.perform(post("/api/carga/iniciar")
                         .header("Authorization", "Bearer " + tokenOtroOperario)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idCola":%d,"pesoLibras":125.50}
+                                {"idCola":%d,"pesoToneladas":0.056926}
                                 """.formatted(cola.getIdCola())))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
@@ -439,7 +439,7 @@ class OperationsIntegrationIT {
         CargaEntity carga = cargaRepository.findById(idCarga).orElseThrow();
         assertEquals(EstadoCarga.REGISTRADA, carga.getEstado());
         assertEquals(1, articuloRecuperadoRepository.findByCarga_IdCarga(idCarga).size());
-        assertEquals(new BigDecimal("150.25"), carga.getPesoLibras());
+        assertEquals(new BigDecimal("150.25"), carga.getPesoToneladas());
 
         mockMvc.perform(get("/api/carga/programacion/{id}/listar", programacion.getIdProgramacion())
                         .header("Authorization", "Bearer " + token))
@@ -457,7 +457,7 @@ class OperationsIntegrationIT {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idCola":%d,"pesoLibras":125.50}
+                                {"idCola":%d,"pesoToneladas":0.056926}
                                 """.formatted(cola.getIdCola())))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
@@ -500,7 +500,7 @@ class OperationsIntegrationIT {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idCola":%d,"pesoLibras":80.00,"articulos":[{"articulo":"Cartón","cantidad":5}]}
+                                {"idCola":%d,"pesoToneladas":0.036287,"articulos":[{"articulo":"Cartón","cantidad":5}]}
                                 """.formatted(cola.getIdCola())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
@@ -534,7 +534,7 @@ class OperationsIntegrationIT {
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idCola":%d,"pesoLibras":80.00,"articulos":[{"articulo":"Cartón","cantidad":5}]}
+                                {"idCola":%d,"pesoToneladas":0.036287,"articulos":[{"articulo":"Cartón","cantidad":5}]}
                                 """.formatted(cola.getIdCola())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
@@ -566,7 +566,7 @@ class OperationsIntegrationIT {
                 .build());
         String token = iniciarSesion(administrador);
         String request = """
-                {"idCola":%d,"pesoLibras":80.00,"articulos":%s}
+                {"idCola":%d,"pesoToneladas":0.036287,"articulos":%s}
                 """;
 
         mockMvc.perform(post("/api/carga/registrar")
@@ -639,7 +639,7 @@ class OperationsIntegrationIT {
                 .build());
         cargaRepository.save(CargaEntity.builder()
                 .fechaRegistro(LocalDateTime.now())
-                .pesoLibras(new BigDecimal("75.00"))
+                .pesoToneladas(new BigDecimal("0.034019"))
                 .programacion(programacion)
                 .operario(administrador)
                 .transportista(transportista)
@@ -715,7 +715,7 @@ class OperationsIntegrationIT {
                 .placa(unique("PLACA"))
                 .marca("Eco")
                 .modelo("V1")
-                .capacidadLibras(new BigDecimal("1000.00"))
+                .capacidadToneladas(new BigDecimal("0.453592"))
                 .tipo(TipoVehiculo.VOLQUETE)
                 .estado(true)
                 .situacion(situacion)

@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api/programacion/ejecutadas";
+const API_URL = window.API_BASE_URL + "/programacion/ejecutadas";
 
 const CLAVE_PAGINA = "paginaProgramacionesEjecutadas";
 

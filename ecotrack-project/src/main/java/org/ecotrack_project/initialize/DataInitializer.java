@@ -91,51 +91,51 @@ public class DataInitializer implements CommandLineRunner {
 
     private List<VehiculoEntity> generarVolquetes() {
         return List.of(
-                crearVehiculo("VOL-001", "Volvo", "FMX 460", "35000.00", TipoVehiculo.VOLQUETE),
-                crearVehiculo("VOL-002", "Scania", "G440", "35000.00", TipoVehiculo.VOLQUETE),
-                crearVehiculo("VOL-003", "Mercedes-Benz", "Actros", "32000.00", TipoVehiculo.VOLQUETE),
-                crearVehiculo("VOL-004", "Caterpillar", "745", "40000.00", TipoVehiculo.VOLQUETE),
-                crearVehiculo("VOL-005", "Mack", "Granite", "38000.00", TipoVehiculo.VOLQUETE)
+                crearVehiculo("VOL-001", "Volvo", "FMX 460", "15.875733", TipoVehiculo.VOLQUETE),
+                crearVehiculo("VOL-002", "Scania", "G440", "15.875733", TipoVehiculo.VOLQUETE),
+                crearVehiculo("VOL-003", "Mercedes-Benz", "Actros", "14.514956", TipoVehiculo.VOLQUETE),
+                crearVehiculo("VOL-004", "Caterpillar", "745", "18.143695", TipoVehiculo.VOLQUETE),
+                crearVehiculo("VOL-005", "Mack", "Granite", "17.236510", TipoVehiculo.VOLQUETE)
         );
     }
 
     private List<VehiculoEntity> generarExcavadoras() {
         return List.of(
-                crearVehiculo("EXC-001", "Caterpillar", "320 GX", "48000.00", TipoVehiculo.EXCAVADORA),
-                crearVehiculo("EXC-002", "Komatsu", "PC210LC", "47500.00", TipoVehiculo.EXCAVADORA),
-                crearVehiculo("EXC-003", "John Deere", "210G", "46000.00", TipoVehiculo.EXCAVADORA),
-                crearVehiculo("EXC-004", "Hitachi", "ZX210", "47000.00", TipoVehiculo.EXCAVADORA),
-                crearVehiculo("EXC-005", "Hyundai", "HX220L", "46500.00", TipoVehiculo.EXCAVADORA)
+                crearVehiculo("EXC-001", "Caterpillar", "320 GX", "21.772434", TipoVehiculo.EXCAVADORA),
+                crearVehiculo("EXC-002", "Komatsu", "PC210LC", "21.545638", TipoVehiculo.EXCAVADORA),
+                crearVehiculo("EXC-003", "John Deere", "210G", "20.865249", TipoVehiculo.EXCAVADORA),
+                crearVehiculo("EXC-004", "Hitachi", "ZX210", "21.318841", TipoVehiculo.EXCAVADORA),
+                crearVehiculo("EXC-005", "Hyundai", "HX220L", "21.092045", TipoVehiculo.EXCAVADORA)
         );
     }
 
     private List<VehiculoEntity> generarRetroexcavadoras() {
         return List.of(
-                crearVehiculo("RET-001", "Caterpillar", "416", "15000.00", TipoVehiculo.RETROEXCAVADORA),
-                crearVehiculo("RET-002", "John Deere", "310L", "14800.00", TipoVehiculo.RETROEXCAVADORA),
-                crearVehiculo("RET-003", "Case", "580 Super N", "15500.00", TipoVehiculo.RETROEXCAVADORA),
-                crearVehiculo("RET-004", "JCB", "3CX", "16000.00", TipoVehiculo.RETROEXCAVADORA),
-                crearVehiculo("RET-005", "New Holland", "B95B", "14500.00", TipoVehiculo.RETROEXCAVADORA)
+                crearVehiculo("RET-001", "Caterpillar", "416", "6.803886", TipoVehiculo.RETROEXCAVADORA),
+                crearVehiculo("RET-002", "John Deere", "310L", "6.713167", TipoVehiculo.RETROEXCAVADORA),
+                crearVehiculo("RET-003", "Case", "580 Super N", "7.030682", TipoVehiculo.RETROEXCAVADORA),
+                crearVehiculo("RET-004", "JCB", "3CX", "7.257478", TipoVehiculo.RETROEXCAVADORA),
+                crearVehiculo("RET-005", "New Holland", "B95B", "6.577089", TipoVehiculo.RETROEXCAVADORA)
         );
     }
 
     private List<VehiculoEntity> generarCargadoresFrontales() {
         return List.of(
-                crearVehiculo("CRG-001", "Caterpillar", "950M", "25000.00", TipoVehiculo.CARGADOR_FRONTAL),
-                crearVehiculo("CRG-002", "Komatsu", "WA380", "24500.00", TipoVehiculo.CARGADOR_FRONTAL),
-                crearVehiculo("CRG-003", "Volvo", "L120H", "26000.00", TipoVehiculo.CARGADOR_FRONTAL),
-                crearVehiculo("CRG-004", "John Deere", "644K", "25500.00", TipoVehiculo.CARGADOR_FRONTAL),
-                crearVehiculo("CRG-005", "Liugong", "856H", "24000.00", TipoVehiculo.CARGADOR_FRONTAL)
+                crearVehiculo("CRG-001", "Caterpillar", "950M", "11.339809", TipoVehiculo.CARGADOR_FRONTAL),
+                crearVehiculo("CRG-002", "Komatsu", "WA380", "11.113013", TipoVehiculo.CARGADOR_FRONTAL),
+                crearVehiculo("CRG-003", "Volvo", "L120H", "11.793402", TipoVehiculo.CARGADOR_FRONTAL),
+                crearVehiculo("CRG-004", "John Deere", "644K", "11.566605", TipoVehiculo.CARGADOR_FRONTAL),
+                crearVehiculo("CRG-005", "Liugong", "856H", "10.886217", TipoVehiculo.CARGADOR_FRONTAL)
         );
     }
 
     private List<VehiculoEntity> generarTractoresOrugas() {
         return List.of(
-                crearVehiculo("TRA-001", "Caterpillar", "D6N", "45000.00", TipoVehiculo.TRACTOR_DE_ORUGAS),
-                crearVehiculo("TRA-002", "Komatsu", "D65EX", "46000.00", TipoVehiculo.TRACTOR_DE_ORUGAS),
-                crearVehiculo("TRA-003", "John Deere", "850K", "44500.00", TipoVehiculo.TRACTOR_DE_ORUGAS),
-                crearVehiculo("TRA-004", "Shantui", "SD16", "43000.00", TipoVehiculo.TRACTOR_DE_ORUGAS),
-                crearVehiculo("TRA-005", "Liebherr", "PR 736", "47000.00", TipoVehiculo.TRACTOR_DE_ORUGAS)
+                crearVehiculo("TRA-001", "Caterpillar", "D6N", "20.411657", TipoVehiculo.TRACTOR_DE_ORUGAS),
+                crearVehiculo("TRA-002", "Komatsu", "D65EX", "20.865249", TipoVehiculo.TRACTOR_DE_ORUGAS),
+                crearVehiculo("TRA-003", "John Deere", "850K", "20.184860", TipoVehiculo.TRACTOR_DE_ORUGAS),
+                crearVehiculo("TRA-004", "Shantui", "SD16", "19.504472", TipoVehiculo.TRACTOR_DE_ORUGAS),
+                crearVehiculo("TRA-005", "Liebherr", "PR 736", "21.318841", TipoVehiculo.TRACTOR_DE_ORUGAS)
         );
     }
 
@@ -146,7 +146,7 @@ public class DataInitializer implements CommandLineRunner {
                 .placa(placa)
                 .marca(marca)
                 .modelo(modelo)
-                .capacidadLibras(new BigDecimal(capacidad))
+                .capacidadToneladas(new BigDecimal(capacidad))
                 .tipo(tipo)
                 .situacion(SituacionVehiculo.DISPONIBLE)
                 .estado(true)

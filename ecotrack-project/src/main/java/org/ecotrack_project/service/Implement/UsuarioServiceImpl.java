@@ -73,6 +73,9 @@ public class UsuarioServiceImpl implements UsuarioService {
         if (usuarioRepository.existsByCorreo(usuarioRequest.getCorreo())) {
             return ApiResponse.error("El correo ya está registrado - Digite otro");
         }
+        if (usuarioRepository.existsByDni(usuarioRequest.getDni())) {
+            return ApiResponse.error("El DNI ya está registrado - Digite otro");
+        }
 
         UsuarioEntity usuario = UsuarioEntity.builder()
                 .nombre(usuarioRequest.getNombre())
@@ -143,11 +146,20 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public ApiResponse<Integer> crearSuperUsuario(SuperUsuarioRequest request) {
+        if (request.getPassword() == null
+                || request.getPassword().isBlank()
+                || request.getPassword().length() < 8
+                || request.getPassword().length() > 100) {
+            return ApiResponse.error("La contraseña debe tener entre 8 y 100 caracteres");
+        }
         if (usuarioRepository.existsByUsername(request.getUsername())) {
             return ApiResponse.error("El username ya está registrado");
         }
         if (usuarioRepository.existsByCorreo(request.getCorreo())) {
             return ApiResponse.error("El correo ya está registrado");
+        }
+        if (usuarioRepository.existsByDni(request.getDni())) {
+            return ApiResponse.error("El DNI ya está registrado");
         }
 
         UsuarioEntity usuario = UsuarioEntity.builder()
@@ -170,6 +182,23 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public ApiResponse<Integer> actualizarSuperUsuario(int id, SuperUsuarioRequest request) {
         return usuarioRepository.findById(id).map(usuario -> {
+            if (usuarioRepository.existsByUsernameAndIdUsuarioNot(request.getUsername(), id)) {
+                return ApiResponse.<Integer>error("El username ya está registrado");
+            }
+            if (usuarioRepository.existsByCorreoAndIdUsuarioNot(request.getCorreo(), id)) {
+                return ApiResponse.<Integer>error("El correo ya está registrado");
+            }
+            if (usuarioRepository.existsByDniAndIdUsuarioNot(request.getDni(), id)) {
+                return ApiResponse.<Integer>error("El DNI ya está registrado");
+            }
+            if (request.getPassword() != null
+                    && !request.getPassword().isBlank()
+                    && (request.getPassword().length() < 8 || request.getPassword().length() > 100)) {
+                return ApiResponse.<Integer>error(
+                        "La contraseña debe tener entre 8 y 100 caracteres"
+                );
+            }
+
             usuario.setNombre(request.getNombre());
             usuario.setApellido(request.getApellido());
             usuario.setCorreo(request.getCorreo());
@@ -188,7 +217,9 @@ public class UsuarioServiceImpl implements UsuarioService {
 
             usuarioRepository.save(usuario);
             return ApiResponse.success(usuario.getIdUsuario(), "Usuario actualizado correctamente");
-        }).orElseGet(() -> ApiResponse.error("No se pudo actualizar. Usuario no encontrado"));
+        }).orElseGet(() -> ApiResponse.<Integer>error(
+                "No se pudo actualizar. Usuario no encontrado"
+        ));
     }
 
     @Override

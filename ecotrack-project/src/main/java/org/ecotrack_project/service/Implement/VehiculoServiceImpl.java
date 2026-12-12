@@ -59,7 +59,7 @@ public class VehiculoServiceImpl implements VehiculoService {
                 .placa(placaNormalizada)
                 .marca(vehiculoRequest.getMarca())
                 .modelo(vehiculoRequest.getModelo())
-                .capacidadLibras(vehiculoRequest.getCapacidadLibras())
+                .capacidadToneladas(vehiculoRequest.getCapacidadToneladas())
                 .tipo(vehiculoRequest.getTipo())
                 .estado(true)
                 .situacion(SituacionVehiculo.DISPONIBLE)
@@ -82,7 +82,7 @@ public class VehiculoServiceImpl implements VehiculoService {
         entity.setPlaca(vehiculoRequest.getPlaca());
         entity.setMarca(vehiculoRequest.getMarca());
         entity.setModelo(vehiculoRequest.getModelo());
-        entity.setCapacidadLibras(vehiculoRequest.getCapacidadLibras());
+        entity.setCapacidadToneladas(vehiculoRequest.getCapacidadToneladas());
         entity.setTipo(vehiculoRequest.getTipo());
         // La situación no se toca ni se altera en la edición
 
@@ -121,7 +121,7 @@ public class VehiculoServiceImpl implements VehiculoService {
                 .placa(entity.getPlaca())
                 .marca(entity.getMarca())
                 .modelo(entity.getModelo())
-                .capacidadLibras(entity.getCapacidadLibras())
+                .capacidadToneladas(entity.getCapacidadToneladas())
                 .tipo(entity.getTipo())
                 .estado(entity.isEstado())
                 .situacion(entity.getSituacion())

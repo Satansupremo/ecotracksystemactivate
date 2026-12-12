@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const API_URL = "http://localhost:8080/api/reserva-unidad";
+    const API_URL = window.API_BASE_URL + "/reserva-unidad";
 
     const parametros = new URLSearchParams(window.location.search);
     const idProgramacion = parametros.get("id");
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </td>
 
                 <td>
-                    ${formatearNumero(reserva.capacidadLibras)}
+                    ${formatearNumero(reserva.capacidadToneladas)}
                 </td>
 
                 <td>

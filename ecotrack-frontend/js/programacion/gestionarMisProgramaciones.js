@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const API_URL = "http://localhost:8080/api/programacion/mis-programaciones";
+    const API_URL = window.API_BASE_URL + "/programacion/mis-programaciones";
 
     const tabla = document.getElementById("tabla-programaciones");
     const totalLabel = document.getElementById("total-programaciones");

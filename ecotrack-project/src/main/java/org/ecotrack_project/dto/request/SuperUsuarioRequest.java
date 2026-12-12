@@ -3,6 +3,7 @@ package org.ecotrack_project.dto.request;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.ecotrack_project.enums.Rol;
@@ -23,6 +24,7 @@ public class SuperUsuarioRequest {
 
     @NotBlank(message = "El correo es obligatorio")
     @Email(message = "El correo debe tener un formato válido")
+    @Size(max = 150, message = "El correo no debe superar los 150 caracteres")
     private String correo;
 
     private String celular;
@@ -31,12 +33,11 @@ public class SuperUsuarioRequest {
     @Size(min = 4, max = 50, message = "El username debe tener entre 4 y 50 caracteres")
     private String username;
 
-    @NotBlank(message = "La contraseña es obligatoria")
-    @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres")
+    @Size(max = 100, message = "La contraseña no debe superar los 100 caracteres")
     private String password;
 
     @NotBlank(message = "El DNI es obligatorio")
-    @Size(min = 8, max = 8, message = "El DNI debe tener exactamente 8 caracteres")
+    @Pattern(regexp = "\\d{8}", message = "El DNI debe contener exactamente 8 dígitos")
     private String dni;
 
     @NotNull(message = "El rol es obligatorio")

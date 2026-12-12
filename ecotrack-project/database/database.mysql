@@ -28,7 +28,7 @@ CREATE TABLE tb_vehiculo (
     placa VARCHAR(255) NOT NULL UNIQUE,
     marca VARCHAR(255) NOT NULL,
     modelo VARCHAR(255) NOT NULL,
-    capacidad_libras DECIMAL(10,2) NOT NULL,
+    capacidad_toneladas DECIMAL(14,6) NOT NULL,
     tipo VARCHAR(255) NOT NULL,
     estado BOOLEAN NOT NULL,
     situacion VARCHAR(255) NOT NULL
@@ -47,37 +47,37 @@ DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO tb_vehiculo
-(fecha_registro, placa, marca, modelo, capacidad_libras, tipo, estado, situacion)
+(fecha_registro, placa, marca, modelo, capacidad_toneladas, tipo, estado, situacion)
 VALUES
-(NOW(6), 'VOL-001', 'Volvo', 'FMX 460', 35000.00, 'VOLQUETE', TRUE, 'DISPONIBLE'),
-(NOW(6), 'VOL-002', 'Scania', 'G440', 35000.00, 'VOLQUETE', TRUE, 'DISPONIBLE'),
-(NOW(6), 'VOL-003', 'Mercedes-Benz', 'Actros', 32000.00, 'VOLQUETE', TRUE, 'DISPONIBLE'),
-(NOW(6), 'VOL-004', 'Caterpillar', '745', 40000.00, 'VOLQUETE', TRUE, 'DISPONIBLE'),
-(NOW(6), 'VOL-005', 'Mack', 'Granite', 38000.00, 'VOLQUETE', TRUE, 'DISPONIBLE'),
+(NOW(6), 'VOL-001', 'Volvo', 'FMX 460', 15.875733, 'VOLQUETE', TRUE, 'DISPONIBLE'),
+(NOW(6), 'VOL-002', 'Scania', 'G440', 15.875733, 'VOLQUETE', TRUE, 'DISPONIBLE'),
+(NOW(6), 'VOL-003', 'Mercedes-Benz', 'Actros', 14.514956, 'VOLQUETE', TRUE, 'DISPONIBLE'),
+(NOW(6), 'VOL-004', 'Caterpillar', '745', 18.143695, 'VOLQUETE', TRUE, 'DISPONIBLE'),
+(NOW(6), 'VOL-005', 'Mack', 'Granite', 17.236510, 'VOLQUETE', TRUE, 'DISPONIBLE'),
 
-(NOW(6), 'EXC-001', 'Caterpillar', '320 GX', 48000.00, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'EXC-002', 'Komatsu', 'PC210LC', 47500.00, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'EXC-003', 'John Deere', '210G', 46000.00, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'EXC-004', 'Hitachi', 'ZX210', 47000.00, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'EXC-005', 'Hyundai', 'HX220L', 46500.00, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'EXC-001', 'Caterpillar', '320 GX', 21.772434, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'EXC-002', 'Komatsu', 'PC210LC', 21.545638, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'EXC-003', 'John Deere', '210G', 20.865249, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'EXC-004', 'Hitachi', 'ZX210', 21.318841, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'EXC-005', 'Hyundai', 'HX220L', 21.092045, 'EXCAVADORA', TRUE, 'DISPONIBLE'),
 
-(NOW(6), 'RET-001', 'Caterpillar', '416', 15000.00, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'RET-002', 'John Deere', '310L', 14800.00, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'RET-003', 'Case', '580 Super N', 15500.00, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'RET-004', 'JCB', '3CX', 16000.00, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
-(NOW(6), 'RET-005', 'New Holland', 'B95B', 14500.00, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'RET-001', 'Caterpillar', '416', 6.803886, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'RET-002', 'John Deere', '310L', 6.713167, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'RET-003', 'Case', '580 Super N', 7.030682, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'RET-004', 'JCB', '3CX', 7.257478, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
+(NOW(6), 'RET-005', 'New Holland', 'B95B', 6.577089, 'RETROEXCAVADORA', TRUE, 'DISPONIBLE'),
 
-(NOW(6), 'CRG-001', 'Caterpillar', '950M', 25000.00, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
-(NOW(6), 'CRG-002', 'Komatsu', 'WA380', 24500.00, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
-(NOW(6), 'CRG-003', 'Volvo', 'L120H', 26000.00, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
-(NOW(6), 'CRG-004', 'John Deere', '644K', 25500.00, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
-(NOW(6), 'CRG-005', 'Liugong', '856H', 24000.00, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
+(NOW(6), 'CRG-001', 'Caterpillar', '950M', 11.339809, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
+(NOW(6), 'CRG-002', 'Komatsu', 'WA380', 11.113013, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
+(NOW(6), 'CRG-003', 'Volvo', 'L120H', 11.793402, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
+(NOW(6), 'CRG-004', 'John Deere', '644K', 11.566605, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
+(NOW(6), 'CRG-005', 'Liugong', '856H', 10.886217, 'CARGADOR_FRONTAL', TRUE, 'DISPONIBLE'),
 
-(NOW(6), 'TRA-001', 'Caterpillar', 'D6N', 45000.00, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
-(NOW(6), 'TRA-002', 'Komatsu', 'D65EX', 46000.00, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
-(NOW(6), 'TRA-003', 'John Deere', '850K', 44500.00, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
-(NOW(6), 'TRA-004', 'Shantui', 'SD16', 43000.00, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
-(NOW(6), 'TRA-005', 'Liebherr', 'PR 736', 47000.00, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE');
+(NOW(6), 'TRA-001', 'Caterpillar', 'D6N', 20.411657, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
+(NOW(6), 'TRA-002', 'Komatsu', 'D65EX', 20.865249, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
+(NOW(6), 'TRA-003', 'John Deere', '850K', 20.184860, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
+(NOW(6), 'TRA-004', 'Shantui', 'SD16', 19.504472, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE'),
+(NOW(6), 'TRA-005', 'Liebherr', 'PR 736', 21.318841, 'TRACTOR_DE_ORUGAS', TRUE, 'DISPONIBLE');
 
 INSERT INTO tb_medio_pago
 (nombre, descripcion, numero_cuenta, estado)
@@ -249,7 +249,7 @@ CREATE TABLE IF NOT EXISTS tb_cola (
 CREATE TABLE IF NOT EXISTS tb_carga (
     id_carga INT AUTO_INCREMENT PRIMARY KEY,
     fecha_registro DATETIME(6) NOT NULL,
-    peso_libras DECIMAL(10,2) NOT NULL,
+    peso_toneladas DECIMAL(14,6) NOT NULL,
     id_programacion INT NOT NULL,
     id_operario INT NOT NULL,
     id_transportista INT NOT NULL,
@@ -446,3 +446,570 @@ VALUES
 ('Jefe', 'Estandar', 'jefe2@ecotrack.com', '944444444', 'jefe2',
  '$2a$10$s1hFL.YsVp3I0KA2XQwW5eGH1IuN8OzvcmvI3YIMBylGaeWo2e.4S',
  '33333335', TRUE, 'JEFE_UNIDAD', 'DISPONIBLE');
+
+-- Solicitudes historicas de prueba del administrador en todas las etapas del flujo
+SET @id_usuario_admin_flujo = (
+    SELECT id_usuario FROM tb_usuario WHERE username = 'administrador'
+);
+SET @id_coordinador_flujo = (
+    SELECT id_usuario FROM tb_usuario WHERE username = 'coordinador'
+);
+SET @id_jefe_unidad_flujo = (
+    SELECT id_usuario FROM tb_usuario WHERE username = 'jefe1'
+);
+SET @id_operario_flujo = (
+    SELECT id_usuario FROM tb_usuario WHERE username = 'operario'
+);
+SET @id_transportista_flujo = (
+    SELECT id_usuario FROM tb_usuario WHERE username = 'transportista1'
+);
+SET @id_vehiculo_flujo = (
+    SELECT id_vehiculo FROM tb_vehiculo WHERE placa = 'VOL-001'
+);
+SET @id_medio_pago_flujo = (
+    SELECT id_medio_pago FROM tb_medio_pago
+    WHERE nombre = 'Transferencia Bancaria'
+    LIMIT 1
+);
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-01-09 09:00:00', 'Retiro de residuos de poda',
+ 'Ramas, hojas y restos de poda acumulados en un terreno comun.',
+ 'Comas, Lima', @id_usuario_admin_flujo, 'PENDIENTE');
+SET @id_solicitud_admin_pendiente = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-01-22 10:00:00', 'Recojo de heces de animales',
+ 'Heces de ganado y paja acumuladas en un corral para su tratamiento.',
+ 'Lurin, Lima', @id_usuario_admin_flujo, 'PAGO_INICIAL_PENDIENTE');
+SET @id_solicitud_admin_pi_pendiente = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-02-13 08:30:00', 'Tierra mezclada con plasticos',
+ 'Tierra con bolsas plasticas y envolturas que requiere recojo y clasificacion.',
+ 'Pachacamac, Lima', @id_usuario_admin_flujo, 'PAGO_INICIAL_EFECTUADO');
+SET @id_solicitud_admin_pi_efectuado = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-03-15 11:15:00', 'Cartones y embalajes',
+ 'Cajas y cartones usados acumulados luego de una descarga de materiales.',
+ 'Callao, Lima', @id_usuario_admin_flujo, 'PAGO_INICIAL_CONFIRMADO');
+SET @id_solicitud_admin_pi_confirmado = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-04-18 09:45:00', 'Restos de cultivos en verificacion',
+ 'Tallos, hojas y residuos vegetales remanentes de la cosecha.',
+ 'Huaral, Lima', @id_usuario_admin_flujo, 'EN_VERIFICACION');
+SET @id_solicitud_admin_verificacion = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-05-21 09:20:00', 'Residuos organicos con pago total pendiente',
+ 'Heces de animales y residuos organicos separados para su recojo.',
+ 'Cieneguilla, Lima', @id_usuario_admin_flujo, 'PAGO_TOTAL_PENDIENTE');
+SET @id_solicitud_admin_pt_pendiente = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-06-13 10:10:00', 'Tierra con carton y restos agricolas',
+ 'Tierra con fragmentos de carton y restos de plantas para clasificacion.',
+ 'Punta Hermosa, Lima', @id_usuario_admin_flujo, 'PAGO_TOTAL_EFECTUADO');
+SET @id_solicitud_admin_pt_efectuado = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-07-15 08:50:00', 'Restos de cosecha con pago confirmado',
+ 'Residuos vegetales de cosecha y sacos de embalaje deteriorados.',
+ 'Ate, Lima', @id_usuario_admin_flujo, 'PAGO_TOTAL_CONFIRMADO');
+SET @id_solicitud_admin_pt_confirmado = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-08-20 09:30:00', 'Recojo programado de residuos',
+ 'Retiro de tierra con plasticos y residuos de poda.',
+ 'San Juan de Lurigancho, Lima', @id_usuario_admin_flujo, 'PROGRAMADO');
+SET @id_solicitud_admin_programado = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, fecha_finalizacion, id_usuario, estado)
+VALUES
+('2024-09-18 10:15:00', 'Carga finalizada de restos agricolas',
+ 'Retiro completado de residuos de cosecha, plasticos y cartones recuperables.',
+ 'Santa Anita, Lima', '2024-09-27 12:00:00',
+ @id_usuario_admin_flujo, 'FINALIZADO');
+SET @id_solicitud_admin_finalizado = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2024-10-17 08:40:00', 'Solicitud rechazada por pagos fallidos',
+ 'Solicitud de recojo de residuos organicos y embalajes luego de tres intentos fallidos.',
+ 'Villa El Salvador, Lima', @id_usuario_admin_flujo, 'RECHAZADO');
+SET @id_solicitud_admin_rechazado = LAST_INSERT_ID();
+
+INSERT INTO tb_asignacion_inicial
+(monto_asignado_inicial, razon, fecha_registro, id_solicitud, id_coordinador)
+VALUES
+(25.00, 'Costo inicial de verificacion', '2024-01-23 09:00:00',
+ @id_solicitud_admin_pi_pendiente, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-02-14 09:00:00',
+ @id_solicitud_admin_pi_efectuado, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-03-18 09:00:00',
+ @id_solicitud_admin_pi_confirmado, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-04-19 09:00:00',
+ @id_solicitud_admin_verificacion, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-05-22 09:00:00',
+ @id_solicitud_admin_pt_pendiente, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-06-14 09:00:00',
+ @id_solicitud_admin_pt_efectuado, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-07-16 09:00:00',
+ @id_solicitud_admin_pt_confirmado, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-08-21 09:00:00',
+ @id_solicitud_admin_programado, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-09-19 09:00:00',
+ @id_solicitud_admin_finalizado, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2024-10-18 09:00:00',
+ @id_solicitud_admin_rechazado, @id_coordinador_flujo);
+
+INSERT INTO tb_pago_inicial
+(monto, fecha_operacion, hora_operacion, numero_operacion, estado, id_medio_pago, id_solicitud)
+VALUES
+(25.00, '2024-02-15', '10:30:00', 'PI-ADMIN-REVISION-01', 'PENDIENTE',
+ @id_medio_pago_flujo, @id_solicitud_admin_pi_efectuado),
+(25.00, '2024-03-19', '11:15:00', 'PI-ADMIN-CONFIRMADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_pi_confirmado),
+(25.00, '2024-04-22', '09:30:00', 'PI-ADMIN-VERIFICACION-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_verificacion),
+(25.00, '2024-05-23', '10:00:00', 'PI-ADMIN-TOTAL-PENDIENTE-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_pt_pendiente),
+(25.00, '2024-06-17', '10:15:00', 'PI-ADMIN-TOTAL-REVISION-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_pt_efectuado),
+(25.00, '2024-07-17', '09:45:00', 'PI-ADMIN-TOTAL-CONFIRMADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_pt_confirmado),
+(25.00, '2024-08-22', '11:00:00', 'PI-ADMIN-PROGRAMADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_programado),
+(25.00, '2024-09-20', '10:30:00', 'PI-ADMIN-FINALIZADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_finalizado),
+(25.00, '2024-10-21', '09:15:00', 'PI-ADMIN-RECHAZADO-01', 'RECHAZADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_rechazado),
+(25.00, '2024-10-22', '09:30:00', 'PI-ADMIN-RECHAZADO-02', 'RECHAZADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_rechazado),
+(25.00, '2024-10-23', '09:45:00', 'PI-ADMIN-RECHAZADO-03', 'RECHAZADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_rechazado);
+
+INSERT INTO tb_asignacion_coordinador (id_solicitud, id_coordinador)
+VALUES (@id_solicitud_admin_verificacion, @id_coordinador_flujo);
+
+INSERT INTO tb_asignacion_total
+(monto_asignado_total, razon, monto_descontado, monto_por_cobrar, fecha_registro, id_solicitud, id_coordinador)
+VALUES
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2024-05-24 09:00:00',
+ @id_solicitud_admin_pt_pendiente, @id_coordinador_flujo),
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2024-06-18 09:00:00',
+ @id_solicitud_admin_pt_efectuado, @id_coordinador_flujo),
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2024-07-18 09:00:00',
+ @id_solicitud_admin_pt_confirmado, @id_coordinador_flujo),
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2024-08-23 09:00:00',
+ @id_solicitud_admin_programado, @id_coordinador_flujo),
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2024-09-23 09:00:00',
+ @id_solicitud_admin_finalizado, @id_coordinador_flujo);
+
+INSERT INTO tb_recomendacion
+(cantidad_unidades, razon_cantidad_unidades, equipo_seguridad, otras_recomendaciones, id_solicitud)
+VALUES
+(1, 'Una unidad para el volumen estimado', 'Guantes y mascarilla',
+ 'Separar los residuos organicos de los reciclables', @id_solicitud_admin_pt_pendiente),
+(1, 'Una unidad para el volumen estimado', 'Guantes y botas',
+ 'Clasificar los restos agricolas antes de su traslado', @id_solicitud_admin_pt_efectuado),
+(1, 'Una unidad para el volumen estimado', 'Guantes y mascarilla',
+ 'Mantener los residuos de cosecha separados de los embalajes', @id_solicitud_admin_pt_confirmado),
+(1, 'Una unidad para el volumen estimado', 'Guantes y botas',
+ 'Separar tierra, plasticos y restos de poda', @id_solicitud_admin_programado),
+(1, 'Una unidad para el volumen estimado', 'Guantes, botas y mascarilla',
+ 'Clasificar y registrar los materiales recuperables', @id_solicitud_admin_finalizado);
+
+INSERT INTO tb_pago_total
+(monto, fecha_operacion, hora_operacion, numero_operacion, estado, id_medio_pago, id_solicitud)
+VALUES
+(75.00, '2024-06-19', '11:00:00', 'PT-ADMIN-REVISION-01', 'PENDIENTE',
+ @id_medio_pago_flujo, @id_solicitud_admin_pt_efectuado),
+(75.00, '2024-07-19', '10:45:00', 'PT-ADMIN-CONFIRMADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_pt_confirmado),
+(75.00, '2024-08-26', '09:30:00', 'PT-ADMIN-PROGRAMADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_programado),
+(75.00, '2024-09-24', '10:15:00', 'PT-ADMIN-FINALIZADO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_finalizado);
+
+INSERT INTO tb_programacion
+(fecha_registro, fecha_ejecucion, fecha_finalizacion, id_solicitud, id_coordinador, id_jefe_unidad, estado)
+VALUES
+('2026-12-11 23:00:00', '2026-12-14 08:00:00', NULL,
+ @id_solicitud_admin_programado, @id_coordinador_flujo, @id_jefe_unidad_flujo, 'ASIGNADO');
+SET @id_programacion_admin_programado = LAST_INSERT_ID();
+
+INSERT INTO tb_programacion
+(fecha_registro, fecha_ejecucion, fecha_finalizacion, id_solicitud, id_coordinador, id_jefe_unidad, estado)
+VALUES
+('2024-09-25 09:00:00', '2024-09-26 08:00:00', '2024-09-27 12:00:00',
+ @id_solicitud_admin_finalizado, @id_coordinador_flujo, @id_jefe_unidad_flujo, 'FINALIZADO');
+SET @id_programacion_admin_finalizado = LAST_INSERT_ID();
+
+INSERT INTO tb_detalle
+(id_transportista, id_vehiculo, id_programacion, estado)
+VALUES
+(@id_transportista_flujo, @id_vehiculo_flujo, @id_programacion_admin_finalizado, TRUE);
+SET @id_detalle_admin_finalizado = LAST_INSERT_ID();
+
+INSERT INTO tb_cola
+(fecha_registro, estado, id_detalle)
+VALUES
+('2024-09-26 08:30:00', FALSE, @id_detalle_admin_finalizado);
+SET @id_cola_admin_finalizado = LAST_INSERT_ID();
+
+INSERT INTO tb_carga
+(fecha_registro, peso_toneladas, id_programacion, id_operario, id_transportista, id_cola, estado)
+VALUES
+('2024-09-26 10:00:00', 2.750000, @id_programacion_admin_finalizado,
+ @id_operario_flujo, @id_transportista_flujo, @id_cola_admin_finalizado, 'REGISTRADA');
+SET @id_carga_admin_finalizada = LAST_INSERT_ID();
+
+INSERT INTO tb_articulo_recuperado
+(articulo, cantidad, id_carga)
+VALUES
+('Botellas plasticas recuperadas', 12, @id_carga_admin_finalizada),
+('Cartones recuperados', 8, @id_carga_admin_finalizada),
+('Sacos reutilizables', 5, @id_carga_admin_finalizada);
+
+-- Cuatro cargas registradas adicionales para la solicitud finalizada del administrador
+INSERT INTO tb_cola
+(fecha_registro, estado, id_detalle)
+VALUES
+('2024-09-26 10:45:00', FALSE, @id_detalle_admin_finalizado);
+SET @id_cola_admin_finalizado_2 = LAST_INSERT_ID();
+
+INSERT INTO tb_carga
+(fecha_registro, peso_toneladas, id_programacion, id_operario, id_transportista, id_cola, estado)
+VALUES
+('2024-09-26 11:00:00', 1.250000, @id_programacion_admin_finalizado,
+ @id_operario_flujo, @id_transportista_flujo, @id_cola_admin_finalizado_2, 'REGISTRADA');
+SET @id_carga_admin_finalizada_2 = LAST_INSERT_ID();
+
+INSERT INTO tb_cola
+(fecha_registro, estado, id_detalle)
+VALUES
+('2024-09-26 12:45:00', FALSE, @id_detalle_admin_finalizado);
+SET @id_cola_admin_finalizado_3 = LAST_INSERT_ID();
+
+INSERT INTO tb_carga
+(fecha_registro, peso_toneladas, id_programacion, id_operario, id_transportista, id_cola, estado)
+VALUES
+('2024-09-26 13:00:00', 1.500000, @id_programacion_admin_finalizado,
+ @id_operario_flujo, @id_transportista_flujo, @id_cola_admin_finalizado_3, 'REGISTRADA');
+SET @id_carga_admin_finalizada_3 = LAST_INSERT_ID();
+
+INSERT INTO tb_cola
+(fecha_registro, estado, id_detalle)
+VALUES
+('2024-09-26 14:30:00', FALSE, @id_detalle_admin_finalizado);
+SET @id_cola_admin_finalizado_4 = LAST_INSERT_ID();
+
+INSERT INTO tb_carga
+(fecha_registro, peso_toneladas, id_programacion, id_operario, id_transportista, id_cola, estado)
+VALUES
+('2024-09-26 14:45:00', 0.875000, @id_programacion_admin_finalizado,
+ @id_operario_flujo, @id_transportista_flujo, @id_cola_admin_finalizado_4, 'REGISTRADA');
+SET @id_carga_admin_finalizada_4 = LAST_INSERT_ID();
+
+INSERT INTO tb_cola
+(fecha_registro, estado, id_detalle)
+VALUES
+('2024-09-26 16:00:00', FALSE, @id_detalle_admin_finalizado);
+SET @id_cola_admin_finalizado_5 = LAST_INSERT_ID();
+
+INSERT INTO tb_carga
+(fecha_registro, peso_toneladas, id_programacion, id_operario, id_transportista, id_cola, estado)
+VALUES
+('2024-09-26 16:15:00', 0.625000, @id_programacion_admin_finalizado,
+ @id_operario_flujo, @id_transportista_flujo, @id_cola_admin_finalizado_5, 'REGISTRADA');
+SET @id_carga_admin_finalizada_5 = LAST_INSERT_ID();
+
+INSERT INTO tb_articulo_recuperado
+(articulo, cantidad, id_carga)
+VALUES
+('Restos de cultivo recuperables', 15, @id_carga_admin_finalizada_2),
+('Carton prensado', 10, @id_carga_admin_finalizada_3),
+('Sacos reutilizables recuperados', 9, @id_carga_admin_finalizada_4),
+('Botellas plasticas recuperadas', 14, @id_carga_admin_finalizada_5);
+
+INSERT INTO tb_notificacion
+(descripcion, estado, id_usuario)
+VALUES
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_pi_pendiente,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_pi_efectuado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_pi_confirmado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_pi_confirmado,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_verificacion,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_verificacion,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_pt_pendiente,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_pt_pendiente,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_pt_pendiente,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_pt_efectuado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_pt_efectuado,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_pt_efectuado,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_pt_confirmado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_pt_confirmado,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_pt_confirmado,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_pt_confirmado,
+        '\n\nSu pago final ha sido confirmado correctamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_programado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_programado,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_programado,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_programado,
+        '\n\nSu pago final ha sido confirmado correctamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('¡Buenas noticias! Tu solicitud N.º ', @id_solicitud_admin_programado,
+        ' ya tiene una fecha programada para el 14/12/2026. Te mantendremos informado ante cualquier novedad relacionada con el recojo.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se te ha asignado una nueva programación correspondiente a la solicitud N.º ',
+        @id_solicitud_admin_programado,
+        ', cuya ejecución está programada para el 14/12/2026. Revisa los detalles de la programación para coordinar el recojo.'),
+ FALSE, @id_jefe_unidad_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_finalizado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_finalizado,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_finalizado,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_finalizado,
+        '\n\nSu pago final ha sido confirmado correctamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('¡Buenas noticias! Tu solicitud N.º ', @id_solicitud_admin_finalizado,
+        ' ya tiene una fecha programada para el 26/09/2024. Te mantendremos informado ante cualquier novedad relacionada con el recojo.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se te ha asignado una nueva programación correspondiente a la solicitud N.º ',
+        @id_solicitud_admin_finalizado,
+        ', cuya ejecución está programada para el 26/09/2024. Revisa los detalles de la programación para coordinar el recojo.'),
+ FALSE, @id_jefe_unidad_flujo),
+(CONCAT('Se te ha asignado una unidad para la programación de la solicitud N.° ',
+        @id_solicitud_admin_finalizado,
+        ', programada para el 26/09/2024. Consulta los detalles de tu programación para obtener más información.'),
+ FALSE, @id_transportista_flujo),
+(CONCAT('¡Importante! La solicitud con código: ', @id_solicitud_admin_finalizado,
+        ', ha finalizado exitosamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_rechazado,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('El pago inicial de la solicitud N.º ', @id_solicitud_admin_rechazado,
+        ' fue rechazado. Motivo del rechazo: No se pudo validar el comprobante.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('El pago inicial de la solicitud N.º ', @id_solicitud_admin_rechazado,
+        ' fue rechazado. Motivo del rechazo: El comprobante no muestra el monto completo.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_rechazado,
+        '\n\nSu solicitud ha sido rechazada definitivamente porque alcanzó el límite máximo de tres intentos de pago inicial. Motivo del último rechazo: El comprobante no corresponde a la transferencia declarada.'),
+ FALSE, @id_usuario_admin_flujo);
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2026-12-01 08:45:00', 'Recojo programado de restos de poda',
+ 'Retiro de ramas, hojas y residuos vegetales con una unidad ya asignada.',
+ 'Comas, Lima', @id_usuario_admin_flujo, 'PROGRAMADO');
+SET @id_solicitud_admin_asignado_vencido_1 = LAST_INSERT_ID();
+
+INSERT INTO tb_solicitud
+(fecha_registro, titulo, descripcion, ubicacion, id_usuario, estado)
+VALUES
+('2026-12-02 09:00:00', 'Recojo programado de cartones',
+ 'Retiro de cajas y cartones recuperables con una unidad ya asignada.',
+ 'Callao, Lima', @id_usuario_admin_flujo, 'PROGRAMADO');
+SET @id_solicitud_admin_asignado_vencido_2 = LAST_INSERT_ID();
+
+INSERT INTO tb_asignacion_inicial
+(monto_asignado_inicial, razon, fecha_registro, id_solicitud, id_coordinador)
+VALUES
+(25.00, 'Costo inicial de verificacion', '2026-12-02 09:00:00',
+ @id_solicitud_admin_asignado_vencido_1, @id_coordinador_flujo),
+(25.00, 'Costo inicial de verificacion', '2026-12-03 09:00:00',
+ @id_solicitud_admin_asignado_vencido_2, @id_coordinador_flujo);
+
+INSERT INTO tb_pago_inicial
+(monto, fecha_operacion, hora_operacion, numero_operacion, estado, id_medio_pago, id_solicitud)
+VALUES
+(25.00, '2026-12-03', '10:00:00', 'PI-ADMIN-VENCIDO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_asignado_vencido_1),
+(25.00, '2026-12-04', '10:15:00', 'PI-ADMIN-VENCIDO-02', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_asignado_vencido_2);
+
+INSERT INTO tb_asignacion_total
+(monto_asignado_total, razon, monto_descontado, monto_por_cobrar, fecha_registro, id_solicitud, id_coordinador)
+VALUES
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2026-12-04 09:00:00',
+ @id_solicitud_admin_asignado_vencido_1, @id_coordinador_flujo),
+(100.00, 'Costo total del servicio', 25.00, 75.00, '2026-12-07 09:00:00',
+ @id_solicitud_admin_asignado_vencido_2, @id_coordinador_flujo);
+
+INSERT INTO tb_recomendacion
+(cantidad_unidades, razon_cantidad_unidades, equipo_seguridad, otras_recomendaciones, id_solicitud)
+VALUES
+(1, 'Una unidad para el volumen estimado', 'Guantes y botas',
+ 'Separar los residuos vegetales antes del recojo', @id_solicitud_admin_asignado_vencido_1),
+(1, 'Una unidad para el volumen estimado', 'Guantes y mascarilla',
+ 'Mantener los cartones secos para facilitar su recuperacion', @id_solicitud_admin_asignado_vencido_2);
+
+INSERT INTO tb_pago_total
+(monto, fecha_operacion, hora_operacion, numero_operacion, estado, id_medio_pago, id_solicitud)
+VALUES
+(75.00, '2026-12-07', '10:00:00', 'PT-ADMIN-VENCIDO-01', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_asignado_vencido_1),
+(75.00, '2026-12-08', '10:30:00', 'PT-ADMIN-VENCIDO-02', 'CONFIRMADO',
+ @id_medio_pago_flujo, @id_solicitud_admin_asignado_vencido_2);
+
+INSERT INTO tb_programacion
+(fecha_registro, fecha_ejecucion, fecha_finalizacion, id_solicitud, id_coordinador, id_jefe_unidad, estado)
+VALUES
+('2026-12-08 09:00:00', '2026-12-09 08:00:00', NULL,
+ @id_solicitud_admin_asignado_vencido_1, @id_coordinador_flujo, @id_jefe_unidad_flujo, 'ASIGNADO');
+SET @id_programacion_admin_asignado_vencido_1 = LAST_INSERT_ID();
+
+INSERT INTO tb_programacion
+(fecha_registro, fecha_ejecucion, fecha_finalizacion, id_solicitud, id_coordinador, id_jefe_unidad, estado)
+VALUES
+('2026-12-09 09:00:00', '2026-12-10 08:00:00', NULL,
+ @id_solicitud_admin_asignado_vencido_2, @id_coordinador_flujo, @id_jefe_unidad_flujo, 'ASIGNADO');
+SET @id_programacion_admin_asignado_vencido_2 = LAST_INSERT_ID();
+
+INSERT INTO tb_detalle
+(id_transportista, id_vehiculo, id_programacion, estado)
+VALUES
+((SELECT id_usuario FROM tb_usuario WHERE username = 'transportista2'),
+ (SELECT id_vehiculo FROM tb_vehiculo WHERE placa = 'VOL-002'),
+ @id_programacion_admin_asignado_vencido_1, TRUE),
+((SELECT id_usuario FROM tb_usuario WHERE username = 'transportista3'),
+ (SELECT id_vehiculo FROM tb_vehiculo WHERE placa = 'VOL-003'),
+ @id_programacion_admin_asignado_vencido_2, TRUE);
+
+UPDATE tb_usuario
+SET situacion = 'ASIGNADO'
+WHERE username IN ('transportista2', 'transportista3');
+
+UPDATE tb_vehiculo
+SET situacion = 'ASIGNADO'
+WHERE placa IN ('VOL-002', 'VOL-003');
+
+INSERT INTO tb_notificacion
+(descripcion, estado, id_usuario)
+VALUES
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_asignado_vencido_1,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_asignado_vencido_1,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_asignado_vencido_1,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_asignado_vencido_1,
+        '\n\nSu pago final ha sido confirmado correctamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('¡Buenas noticias! Tu solicitud N.º ', @id_solicitud_admin_asignado_vencido_1,
+        ' ya tiene una fecha programada para el 09/12/2026. Te mantendremos informado ante cualquier novedad relacionada con el recojo.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se te ha asignado una nueva programación correspondiente a la solicitud N.º ',
+        @id_solicitud_admin_asignado_vencido_1,
+        ', cuya ejecución está programada para el 09/12/2026. Revisa los detalles de la programación para coordinar el recojo.'),
+ FALSE, @id_jefe_unidad_flujo),
+(CONCAT('Se te ha asignado una unidad para la programación de la solicitud N.° ',
+        @id_solicitud_admin_asignado_vencido_1,
+        ', programada para el 09/12/2026. Consulta los detalles de tu programación para obtener más información.'),
+ FALSE, (SELECT id_usuario FROM tb_usuario WHERE username = 'transportista2')),
+(CONCAT('Se ha establecido un monto inicial de S/ 25.00 para la verificación de tu solicitud N.º ',
+        @id_solicitud_admin_asignado_vencido_2,
+        '. Este monto corresponde a una estimación de los gastos necesarios para que el coordinador se traslade a la ubicación indicada y compruebe la validez de la solicitud. La asignación no representa una confirmación definitiva del servicio.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_asignado_vencido_2,
+        '\n\nSu pago inicial ha sido confirmado correctamente. El coordinador se pondrá en contacto con usted mediante su número de celular o correo electrónico para coordinar la verificación de la estimación del costo total del servicio. Importante: El monto de su pago inicial será descontado del costo total, por lo que no tendrá que pagarlo nuevamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('La solicitud N.º ', @id_solicitud_admin_asignado_vencido_2,
+        ' tiene un descuento de S/ 25.00 correspondiente al pago inicial confirmado. El monto por cobrar es de S/ 75.00.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Código de solicitud: ', @id_solicitud_admin_asignado_vencido_2,
+        '\n\nSu pago final ha sido confirmado correctamente.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('¡Buenas noticias! Tu solicitud N.º ', @id_solicitud_admin_asignado_vencido_2,
+        ' ya tiene una fecha programada para el 10/12/2026. Te mantendremos informado ante cualquier novedad relacionada con el recojo.'),
+ FALSE, @id_usuario_admin_flujo),
+(CONCAT('Se te ha asignado una nueva programación correspondiente a la solicitud N.º ',
+        @id_solicitud_admin_asignado_vencido_2,
+        ', cuya ejecución está programada para el 10/12/2026. Revisa los detalles de la programación para coordinar el recojo.'),
+ FALSE, @id_jefe_unidad_flujo),
+(CONCAT('Se te ha asignado una unidad para la programación de la solicitud N.° ',
+        @id_solicitud_admin_asignado_vencido_2,
+        ', programada para el 10/12/2026. Consulta los detalles de tu programación para obtener más información.'),
+ FALSE, (SELECT id_usuario FROM tb_usuario WHERE username = 'transportista3'));

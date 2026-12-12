@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api/usuario/login";
+const API_URL = window.API_BASE_URL + "/usuario/login";
 
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("login-form");

@@ -1,11 +1,12 @@
 package org.ecotrack_project.controller;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
 import org.ecotrack_project.dto.request.VehiculoRequest;
 import org.ecotrack_project.dto.response.ApiResponse;
 import org.ecotrack_project.dto.response.VehiculoResponse;
 import org.ecotrack_project.service.VehiculoService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,11 +14,11 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/vehiculo")
 public class VehiculoController {
 
-    @Autowired
-    private VehiculoService vehiculoService;
+    private final VehiculoService vehiculoService;
 
     @GetMapping("/paginas")
     public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas() {

@@ -3,7 +3,6 @@ package org.ecotrack_project.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.ecotrack_project.enums.EstadoPagoInicial;
-import org.ecotrack_project.enums.TipoVehiculo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

@@ -10,12 +10,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
-@Repository
 public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Integer> {
 
     // --- NUEVOS MÉTODOS PARA EL CRUD PAGINADO DE EMPLEADOS ---
@@ -27,6 +25,9 @@ public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Integer>
     boolean existsByUsername(String username);
     boolean existsByCorreo(String correo);
     boolean existsByDni(String dni);
+    boolean existsByUsernameAndIdUsuarioNot(String username, int idUsuario);
+    boolean existsByCorreoAndIdUsuarioNot(String correo, int idUsuario);
+    boolean existsByDniAndIdUsuarioNot(String dni, int idUsuario);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT u FROM UsuarioEntity u WHERE u.username = :username")

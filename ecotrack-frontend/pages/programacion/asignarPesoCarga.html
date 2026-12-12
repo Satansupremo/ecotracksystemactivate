@@ -84,11 +84,11 @@
 
                 <div class="row g-3 align-items-end">
                     <div class="col-md-7">
-                        <label for="pesoLibras" class="form-label fw-semibold">Peso total (libras)</label>
+                        <label for="pesoToneladas" class="form-label fw-semibold">Peso total (toneladas)</label>
                         <div class="input-group">
-                            <input type="number" class="form-control" id="pesoLibras"
-                                step="0.01" min="0.01" placeholder="Ej. 850.50">
-                            <span class="input-group-text">lb</span>
+                            <input type="number" class="form-control" id="pesoToneladas"
+                                step="0.001" min="0.001" placeholder="Ej. 0.386">
+                            <span class="input-group-text">t</span>
                         </div>
                     </div>
                     <div class="col-md-5 d-grid">
@@ -126,7 +126,7 @@
                 <div class="bg-light rounded-3 p-3 mb-4">
                     <span class="text-secondary small d-block">Peso registrado</span>
                     <span class="fs-4 fw-bold text-dark">
-                        <span id="pesoRegistrado"></span> lb
+                        <span id="pesoRegistrado"></span> t
                     </span>
                 </div>
 
@@ -187,6 +187,7 @@
     <div id="site-footer"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/config.js"></script>
     <script src="/js/auth-guard.js"></script>
     <script src="/js/layout.js"></script>
     <script src="/js/programacion/asignarPesoCarga.js"></script>

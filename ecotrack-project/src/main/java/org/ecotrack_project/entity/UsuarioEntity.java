@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.ecotrack_project.enums.Rol;
 import org.ecotrack_project.enums.SituacionUsuario;
-import org.ecotrack_project.enums.SituacionVehiculo;
 
 @NoArgsConstructor
 @AllArgsConstructor

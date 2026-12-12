@@ -77,7 +77,7 @@ class CargaServiceImplTest {
                 .estado(true)
                 .detalle(detalle)
                 .build();
-        BigDecimal peso = new BigDecimal("125.50");
+        BigDecimal peso = new BigDecimal("0.056926");
         when(colaRepository.findById(21)).thenReturn(Optional.of(cola));
         when(programacionRepository.findByIdForUpdate(11)).thenReturn(Optional.of(programacion));
         when(cargaRepository.findByCola_IdCola(21)).thenReturn(Optional.empty());
@@ -89,14 +89,14 @@ class CargaServiceImplTest {
 
         var response = service.iniciarCarga(IniciarCargaRequest.builder()
                 .idCola(21)
-                .pesoLibras(peso)
+                .pesoToneladas(peso)
                 .build());
 
         ArgumentCaptor<CargaEntity> captor = ArgumentCaptor.forClass(CargaEntity.class);
         verify(cargaRepository).saveAndFlush(captor.capture());
         assertTrue(response.isSuccess());
         assertEquals(33, response.getData().getIdCarga());
-        assertEquals(peso, captor.getValue().getPesoLibras());
+        assertEquals(peso, captor.getValue().getPesoToneladas());
         assertEquals(operario, captor.getValue().getOperario());
         assertEquals(EstadoCarga.EN_PROCESO, captor.getValue().getEstado());
         assertFalse(cola.isEstado());

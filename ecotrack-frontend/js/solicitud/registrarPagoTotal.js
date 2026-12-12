@@ -5,11 +5,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const API_ASIGNACION = "http://localhost:8080/api/asignacion-total";
-    const API_ASIGNACION_INICIAL = "http://localhost:8080/api/asignacion-inicial";
-    const API_PAGO_TOTAL = "http://localhost:8080/api/pago-total";
-    const API_MEDIO_PAGO = "http://localhost:8080/api/medio-pago";
-    const API_SOLICITUD = "http://localhost:8080/api/solicitud";
+    const API_ASIGNACION = window.API_BASE_URL + "/asignacion-total";
+    const API_ASIGNACION_INICIAL = window.API_BASE_URL + "/asignacion-inicial";
+    const API_PAGO_TOTAL = window.API_BASE_URL + "/pago-total";
+    const API_MEDIO_PAGO = window.API_BASE_URL + "/medio-pago";
+    const API_SOLICITUD = window.API_BASE_URL + "/solicitud";
 
     const parametros = new URLSearchParams(window.location.search);
     const idSolicitud = Number(parametros.get("id"));
@@ -374,11 +374,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         mensajeContainer.innerHTML = `
             <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
-                ${escaparHTML(mensaje)}
+                ${formatearMensaje(mensaje)}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         `;
         mensajeContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function formatearMensaje(mensaje) {
+        return escaparHTML(mensaje).replace(
+            /(\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2})/g,
+            "<strong>$1</strong>"
+        );
     }
 
     function escaparHTML(valor) {

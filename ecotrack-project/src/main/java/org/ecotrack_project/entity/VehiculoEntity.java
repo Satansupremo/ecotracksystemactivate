@@ -34,8 +34,8 @@ public class VehiculoEntity {
     @Column(name = "modelo", nullable = false)
     private String modelo;
 
-    @Column(name = "capacidad_libras", nullable = false, precision = 10, scale = 2)
-    private BigDecimal capacidadLibras;
+    @Column(name = "capacidad_toneladas", nullable = false, precision = 14, scale = 6)
+    private BigDecimal capacidadToneladas;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "tipo", nullable = false)

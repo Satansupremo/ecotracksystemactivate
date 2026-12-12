@@ -14,11 +14,16 @@ import org.ecotrack_project.service.PagoInicialService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class PagoInicialServiceImpl implements PagoInicialService {
+
+    private static final DateTimeFormatter FORMATO_FECHA_HORA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     private final SolicitudRepository solicitudRepository;
     private final AsignacionInicialRepository asignacionInicialRepository;
@@ -50,13 +55,26 @@ public class PagoInicialServiceImpl implements PagoInicialService {
             return ApiResponse.error("No se encontró la asignación inicial de esta solicitud");
         }
 
-        //AsignacionInicialEntity asignacion = asignacionOptional.get();
+        AsignacionInicialEntity asignacion = asignacionOptional.get();
 
         Optional<MedioPagoEntity> medioPagoOptional =
                 medioPagoRepository.findById(request.getIdMedioPago());
 
         if (medioPagoOptional.isEmpty() || !medioPagoOptional.get().isEstado()) {
             return ApiResponse.error("Medio de pago no encontrado o no disponible");
+        }
+
+        LocalDateTime fechaHoraOperacion = LocalDateTime.of(
+                request.getFechaOperacion(),
+                request.getHoraOperacion()
+        );
+
+        if (fechaHoraOperacion.isBefore(asignacion.getFechaRegistro())) {
+            return ApiResponse.error(
+                    "La fecha y hora de operación debe ser igual o posterior al registro de la asignación inicial ("
+                            + asignacion.getFechaRegistro().format(FORMATO_FECHA_HORA)
+                            + ")."
+            );
         }
 
         PagoInicialEntity pago = PagoInicialEntity.builder()

@@ -3,12 +3,10 @@ package org.ecotrack_project.repository;
 
 import org.ecotrack_project.entity.ColaEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
-@Repository
 public interface ColaRepository extends JpaRepository<ColaEntity, Integer> {
 
     List<ColaEntity> findByDetalle_Programacion_IdProgramacionAndEstadoTrueOrderByFechaRegistroAscIdColaAsc(int idProgramacion);

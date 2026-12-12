@@ -251,19 +251,19 @@ function cerrarSesion() {
 async function actualizarContadoresSolicitudes() {
     await Promise.all([
         actualizarContador(
-            "http://localhost:8080/api/solicitud/pendientes/total",
+            window.API_BASE_URL + "/solicitud/pendientes/total",
             "contador-solicitudes-pendientes"
         ),
         actualizarContador(
-            "http://localhost:8080/api/solicitud/pie/total",
+            window.API_BASE_URL + "/solicitud/pie/total",
             "contador-solicitudes-pie"
         ),
         actualizarContador(
-            "http://localhost:8080/api/solicitud/pi-confirmadas/total",
+            window.API_BASE_URL + "/solicitud/pi-confirmadas/total",
             "contador-solicitudes-pi-confirmadas"
         ),
         actualizarContador(
-            "http://localhost:8080/api/solicitud/pago-total/total",
+            window.API_BASE_URL + "/solicitud/pago-total/total",
             "contador-solicitudes-pago-total"
         )
     ]);
@@ -271,7 +271,7 @@ async function actualizarContadoresSolicitudes() {
 
 async function actualizarContadorMisProgramaciones() {
     await actualizarContador(
-        "http://localhost:8080/api/programacion/mis-programaciones/asignadas/total",
+        window.API_BASE_URL + "/programacion/mis-programaciones/asignadas/total",
         "contador-mis-programaciones"
     );
 }
@@ -309,7 +309,7 @@ async function actualizarContador(url, elementoId) {
 
 async function actualizarContadorNotificaciones() {
     await actualizarContador(
-        "http://localhost:8080/api/notificacion/no-leidas/total",
+        window.API_BASE_URL + "/notificacion/no-leidas/total",
         "contador-notificaciones"
     );
 }

@@ -451,7 +451,7 @@ public class ReservaUnidadServiceImpl implements ReservaUnidadService {
                 .marca(vehiculo.getMarca())
                 .modelo(vehiculo.getModelo())
                 .tipoVehiculo(vehiculo.getTipo().name())
-                .capacidadLibras(vehiculo.getCapacidadLibras())
+                .capacidadToneladas(vehiculo.getCapacidadToneladas())
                 .fechaReserva(reserva.getFechaReserva())
                 .fechaExpiracion(reserva.getFechaExpiracion())
                 .build();

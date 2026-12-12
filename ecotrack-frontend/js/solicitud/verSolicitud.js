@@ -1,6 +1,6 @@
 
-const API_URL = "http://localhost:8080/api/solicitud";
-const CONTRATO_API_URL = "http://localhost:8080/api/contrato";
+const API_URL = window.API_BASE_URL + "/solicitud";
+const CONTRATO_API_URL = window.API_BASE_URL + "/contrato";
 
 document.addEventListener("DOMContentLoaded", async () => {
 

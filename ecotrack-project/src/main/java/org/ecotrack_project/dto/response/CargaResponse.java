@@ -16,7 +16,7 @@ public class CargaResponse {
     private Integer idCarga;
     private Integer idCola;
     private LocalDateTime fechaRegistro;
-    private BigDecimal pesoLibras;
+    private BigDecimal pesoToneladas;
     private String estado;
 
     private Integer idProgramacion;

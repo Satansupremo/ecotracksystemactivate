@@ -3,8 +3,10 @@ package org.ecotrack_project.integration;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.ecotrack_project.dto.request.SolicitudRequest;
+import org.ecotrack_project.dto.response.SolicitudDetalleResponse;
 import org.ecotrack_project.entity.ArticuloRecuperadoEntity;
 import org.ecotrack_project.entity.AsignacionCoordinadorEntity;
+import org.ecotrack_project.entity.AsignacionTotalEntity;
 import org.ecotrack_project.entity.CargaEntity;
 import org.ecotrack_project.entity.ColaEntity;
 import org.ecotrack_project.entity.DetalleEntity;
@@ -27,6 +29,7 @@ import org.ecotrack_project.enums.SituacionVehiculo;
 import org.ecotrack_project.enums.TipoVehiculo;
 import org.ecotrack_project.repository.ArticuloRecuperadoRepository;
 import org.ecotrack_project.repository.AsignacionCoordinadorRepository;
+import org.ecotrack_project.repository.AsignacionTotalRepository;
 import org.ecotrack_project.repository.CargaRepository;
 import org.ecotrack_project.repository.ColaRepository;
 import org.ecotrack_project.repository.DetalleRepository;
@@ -85,6 +88,8 @@ class SolicitudServiceIntegrationIT {
     private RecomendacionRepository recomendacionRepository;
     @Autowired
     private AsignacionCoordinadorRepository asignacionCoordinadorRepository;
+    @Autowired
+    private AsignacionTotalRepository asignacionTotalRepository;
     @Autowired
     private ProgramacionRepository programacionRepository;
     @Autowired
@@ -284,7 +289,7 @@ class SolicitudServiceIntegrationIT {
                 .placa(unique("PLACA"))
                 .marca("Eco")
                 .modelo("V1")
-                .capacidadLibras(new BigDecimal("1000.00"))
+                .capacidadToneladas(new BigDecimal("0.453592"))
                 .tipo(TipoVehiculo.VOLQUETE)
                 .estado(true)
                 .situacion(SituacionVehiculo.DISPONIBLE)
@@ -308,7 +313,7 @@ class SolicitudServiceIntegrationIT {
                 .build());
         CargaEntity carga = cargaRepository.save(CargaEntity.builder()
                 .fechaRegistro(ahora.minusHours(1))
-                .pesoLibras(new BigDecimal("125.50"))
+                .pesoToneladas(new BigDecimal("0.056926"))
                 .programacion(programacion)
                 .operario(operario)
                 .transportista(transportista)
@@ -427,6 +432,7 @@ class SolicitudServiceIntegrationIT {
     @Test
     void contratoSeGeneraSoloParaSolicitudFinalizadaConPagos() throws Exception {
         UsuarioEntity cliente = guardarUsuario(Rol.USUARIO);
+        UsuarioEntity coordinador = guardarUsuario(Rol.COORDINADOR);
         String token = iniciarSesion(cliente);
         SolicitudEntity enProceso = guardarSolicitud(cliente, EstadoSolicitud.PENDIENTE);
         SolicitudEntity incompleta = guardarSolicitud(cliente, EstadoSolicitud.FINALIZADO);
@@ -445,6 +451,15 @@ class SolicitudServiceIntegrationIT {
                 .ubicacion("Lima")
                 .usuario(cliente)
                 .estado(EstadoSolicitud.FINALIZADO)
+                .build());
+        asignacionTotalRepository.save(AsignacionTotalEntity.builder()
+                .montoAsignadoTotal(new BigDecimal("100.00"))
+                .montoDescontado(new BigDecimal("25.00"))
+                .montoPorCobrar(new BigDecimal("75.00"))
+                .razon("Costo total del servicio")
+                .fechaRegistro(finalizacion.minusDays(1))
+                .solicitud(finalizada)
+                .coordinador(coordinador)
                 .build());
         pagoInicialRepository.save(PagoInicialEntity.builder()
                 .monto(new BigDecimal("25.00"))
@@ -485,16 +500,20 @@ class SolicitudServiceIntegrationIT {
         assertEquals("%PDF", new String(pdf.getResponse().getContentAsByteArray(),
                 0, 4, StandardCharsets.US_ASCII));
 
-        byte[] sinFirma = contratoService.generarContrato(
-                "Administrador",
-                "Cliente de prueba",
-                String.valueOf(finalizada.getIdSolicitud()),
-                "Servicio de recojo",
-                new BigDecimal("25.00"),
-                new BigDecimal("75.00"),
-                "17/06/2026 12:00",
-                null);
-        assertEquals("%PDF", new String(sinFirma, 0, 4, StandardCharsets.US_ASCII));
+        mockMvc.perform(get("/api/solicitud/buscar/{id}", finalizada.getIdSolicitud())
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.nombreCoordinador")
+                        .value(coordinador.getNombre() + " " + coordinador.getApellido()));
+
+        SolicitudDetalleResponse detalleContrato = SolicitudDetalleResponse.builder()
+                .idSolicitud(finalizada.getIdSolicitud())
+                .titulo(finalizada.getTitulo())
+                .descripcion(finalizada.getDescripcion())
+                .estado(finalizada.getEstado().name())
+                .build();
+        byte[] pdfConDatosMinimos = contratoService.generarContrato(detalleContrato);
+        assertEquals("%PDF", new String(pdfConDatosMinimos, 0, 4, StandardCharsets.US_ASCII));
     }
 
     @Test

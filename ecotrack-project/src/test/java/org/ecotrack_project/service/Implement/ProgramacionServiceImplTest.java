@@ -19,7 +19,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Optional;
 
@@ -84,7 +87,8 @@ class ProgramacionServiceImplTest {
                 .idUsuario(12)
                 .rol(Rol.JEFE_UNIDAD)
                 .build();
-        LocalDate fecha = LocalDate.of(2026, 11, 16);
+        LocalDate fecha = LocalDate.now(ZoneId.of("America/Lima"))
+                .with(TemporalAdjusters.next(DayOfWeek.MONDAY));
         when(solicitudRepository.findByIdForUpdate(4)).thenReturn(Optional.of(solicitud));
         when(programacionRepository.existsBySolicitud_IdSolicitud(4)).thenReturn(false);
         when(usuarioRepository.findByRolAndEstadoTrue(Rol.JEFE_UNIDAD)).thenReturn(List.of(jefe));
@@ -116,7 +120,8 @@ class ProgramacionServiceImplTest {
     void registrarProgramacionRechazaFechaDeFinDeSemanaSinConsultarRepositorios() {
         ProgramacionRequest request = ProgramacionRequest.builder()
                 .idSolicitud(4)
-                .fechaEjecucion(LocalDate.of(2026, 11, 15))
+                .fechaEjecucion(LocalDate.now(ZoneId.of("America/Lima"))
+                        .with(TemporalAdjusters.next(DayOfWeek.SATURDAY)))
                 .build();
 
         var response = service.registrarProgramacion(request);
@@ -124,6 +129,28 @@ class ProgramacionServiceImplTest {
         assertFalse(response.isSuccess());
         assertEquals(
                 "La fecha de ejecución debe corresponder a un día laborable de lunes a viernes",
+                response.getMessage()
+        );
+        verify(solicitudRepository, never()).findByIdForUpdate(anyInt());
+    }
+
+    @Test
+    void registrarProgramacionRechazaFechaAnteriorAMananaSinConsultarRepositorios() {
+        LocalDate fechaAnterior = LocalDate.now(ZoneId.of("America/Lima")).minusDays(1);
+        while (fechaAnterior.getDayOfWeek() == DayOfWeek.SATURDAY
+                || fechaAnterior.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            fechaAnterior = fechaAnterior.minusDays(1);
+        }
+        ProgramacionRequest request = ProgramacionRequest.builder()
+                .idSolicitud(4)
+                .fechaEjecucion(fechaAnterior)
+                .build();
+
+        var response = service.registrarProgramacion(request);
+
+        assertFalse(response.isSuccess());
+        assertEquals(
+                "La fecha de ejecución debe ser como mínimo el día siguiente a la fecha actual",
                 response.getMessage()
         );
         verify(solicitudRepository, never()).findByIdForUpdate(anyInt());

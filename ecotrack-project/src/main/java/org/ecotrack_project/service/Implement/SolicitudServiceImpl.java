@@ -203,7 +203,7 @@ public class SolicitudServiceImpl implements SolicitudService {
                 .orElse(Collections.emptyList());
 
         BigDecimal pesoTotal = cargas.stream()
-                .map(CargaEntity::getPesoLibras)
+                .map(CargaEntity::getPesoToneladas)
                 .filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
@@ -217,6 +217,12 @@ public class SolicitudServiceImpl implements SolicitudService {
                         .cantidad(articulo.getCantidad())
                         .build())
                 .toList();
+
+        LocalDateTime fechaInicioEjecucion = cargas.stream()
+                .map(CargaEntity::getFechaRegistro)
+                .filter(Objects::nonNull)
+                .min(LocalDateTime::compareTo)
+                .orElse(null);
 
         Optional<PagoInicialEntity> pagoInicialOptional =
                 pagoInicialRepository
@@ -245,7 +251,9 @@ public class SolicitudServiceImpl implements SolicitudService {
         PagoTotalResponse pagoTotal = pagoTotalOptional
                 .map(p -> PagoTotalResponse.builder()
                         .estado(p.getEstado().name())
-                        .monto(asignacionTotal.getMontoAsignadoTotal())
+                        .monto(asignacionTotal == null
+                                ? null
+                                : asignacionTotal.getMontoAsignadoTotal())
                         .fechaRegistro(
                                 p.getFechaOperacion() == null
                                         ? null
@@ -268,7 +276,7 @@ public class SolicitudServiceImpl implements SolicitudService {
                         .marca(detalle.getVehiculo().getMarca())
                         .modelo(detalle.getVehiculo().getModelo())
                         .tipoVehiculo(detalle.getVehiculo().getTipo().name())
-                        .capacidadLibras(detalle.getVehiculo().getCapacidadLibras())
+                        .capacidadToneladas(detalle.getVehiculo().getCapacidadToneladas())
                         .build())
                 .toList();
 
@@ -351,6 +359,12 @@ public class SolicitudServiceImpl implements SolicitudService {
                         .nombreFase("Ejecución del recojo")
                         .descripcion("Registro de salidas, cargas y materiales recuperados")
                         .estado(estadoFaseEjecucion)
+                        .fechaInicio(fechaInicioEjecucion)
+                        .fechaFinalizacion(
+                                programacionOptional
+                                        .map(ProgramacionEntity::getFechaFinalizacion)
+                                        .orElse(null)
+                        )
                         .build(),
 
                 FaseSolicitudResponse.builder()
@@ -367,6 +381,8 @@ public class SolicitudServiceImpl implements SolicitudService {
                 .filter(p -> p.getEstado() != EstadoProgramacion.ASIGNADO)
                 .map(p -> EjecucionRecojoResponse.builder()
                         .estado(p.getEstado().name())
+                        .fechaInicio(fechaInicioEjecucion)
+                        .fechaFinalizacion(p.getFechaFinalizacion())
                         .pesoTotal(pesoTotal)
                         .materiales(materiales)
                         .build())
@@ -392,15 +408,21 @@ public class SolicitudServiceImpl implements SolicitudService {
                 .correo(entity.getUsuario().getCorreo())
                 .celular(entity.getUsuario().getCelular())
                 .idCoordinador(
-                        asignacionCoordinadorOptional
-                                .map(a -> a.getCoordinador().getIdUsuario())
-                                .orElse(null)
+                        asignacionTotal != null
+                                ? Integer.valueOf(
+                                        asignacionTotal.getCoordinador().getIdUsuario())
+                                : asignacionCoordinadorOptional
+                                        .map(a -> a.getCoordinador().getIdUsuario())
+                                        .orElse(null)
                 )
                 .nombreCoordinador(
-                        asignacionCoordinadorOptional
-                                .map(a -> a.getCoordinador().getNombre() + " " +
-                                        a.getCoordinador().getApellido())
-                                .orElse(null)
+                        asignacionTotal != null
+                                ? asignacionTotal.getCoordinador().getNombre() + " " +
+                                        asignacionTotal.getCoordinador().getApellido()
+                                : asignacionCoordinadorOptional
+                                        .map(a -> a.getCoordinador().getNombre() + " " +
+                                                a.getCoordinador().getApellido())
+                                        .orElse(null)
                 )
                 .cantidadUnidades(
                         recomendacionOptional

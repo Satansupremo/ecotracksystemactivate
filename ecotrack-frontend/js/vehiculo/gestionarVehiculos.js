@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/vehiculo";
+const API_URL = window.API_BASE_URL + "/vehiculo";
 const CLAVE_PAGINA = "paginaGestionarVehiculos";
 
 let paginaActual = Number(sessionStorage.getItem(CLAVE_PAGINA)) || 0;
@@ -148,7 +148,7 @@ function renderizarVehiculos() {
                 <span class="text-secondary">${escaparHTML(vehiculo.modelo)}</span>
             </td>
             <td class="vehiculo-tipo">${escaparHTML(formatearTipoVehiculo(vehiculo.tipo))}</td>
-            <td class="catalogo-capacidad">${escaparHTML(vehiculo.capacidadLibras)}</td>
+            <td class="catalogo-capacidad">${escaparHTML(Number(vehiculo.capacidadToneladas).toFixed(3))}</td>
             <td>
                 <span class="badge transicion-estado-vehiculo
                     ${vehiculo.estado ? "text-bg-success" : "text-bg-secondary"}"
@@ -255,7 +255,7 @@ function abrirFormularioEdicion(vehiculo) {
     document.getElementById("placa").value = vehiculo.placa || "";
     document.getElementById("marca").value = vehiculo.marca || "";
     document.getElementById("modelo").value = vehiculo.modelo || "";
-    document.getElementById("capacidadLibras").value = vehiculo.capacidadLibras ?? "";
+    document.getElementById("capacidadToneladas").value = vehiculo.capacidadToneladas ?? "";
     document.getElementById("tipo").value = vehiculo.tipo || "";
     modalVehiculo.show();
 }
@@ -269,7 +269,7 @@ async function guardarVehiculo(event) {
         placa: document.getElementById("placa").value.trim(),
         marca: document.getElementById("marca").value.trim(),
         modelo: document.getElementById("modelo").value.trim(),
-        capacidadLibras: Number(document.getElementById("capacidadLibras").value),
+        capacidadToneladas: Number(document.getElementById("capacidadToneladas").value),
         tipo: document.getElementById("tipo").value
     };
 
@@ -338,7 +338,8 @@ function actualizarVehiculoEnListado(id, cambios) {
     descripcion.children[0].textContent = vehiculo.marca;
     descripcion.children[1].textContent = vehiculo.modelo;
     fila.querySelector(".vehiculo-tipo").textContent = formatearTipoVehiculo(vehiculo.tipo);
-    fila.querySelector(".catalogo-capacidad").textContent = vehiculo.capacidadLibras;
+    fila.querySelector(".catalogo-capacidad").textContent =
+        Number(vehiculo.capacidadToneladas).toFixed(3);
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         typeof fila.animate !== "function") {

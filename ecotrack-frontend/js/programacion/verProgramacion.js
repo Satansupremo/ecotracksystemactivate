@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!verificarAutenticacion()) return;
 
-    const API_PROGRAMACION = "http://localhost:8080/api/programacion";
+    const API_PROGRAMACION = window.API_BASE_URL + "/programacion";
 
     const parametros = new URLSearchParams(window.location.search);
 

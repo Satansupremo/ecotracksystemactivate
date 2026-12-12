@@ -1,5 +1,5 @@
-const API_URL = "http://localhost:8080/api/programacion/mis-programaciones";
-const PROGRAMACION_URL = "http://localhost:8080/api/programacion";
+const API_URL = window.API_BASE_URL + "/programacion/mis-programaciones";
+const PROGRAMACION_URL = window.API_BASE_URL + "/programacion";
 
 let programacionActual = null;
 let unidadesActuales = [];
@@ -509,7 +509,11 @@ function renderizarUnidades(unidades) {
                     <td>${escaparHTML(unidad.placa || "No disponible")}</td>
                     <td>${escaparHTML(unidad.marca || "No disponible")}</td>
                     <td>${escaparHTML(unidad.modelo || "No disponible")}</td>
-                    <td>${escaparHTML(unidad.capacidadLibras ?? "No disponible")}</td>
+                    <td>${escaparHTML(
+                        unidad.capacidadToneladas == null
+                            ? "No disponible"
+                            : Number(unidad.capacidadToneladas).toFixed(3)
+                    )}</td>
                     <td>${escaparHTML(
                         `${unidad.nombreTransportista || ""} ${unidad.apellidoTransportista || ""}`.trim() || "No disponible"
                     )}</td>
@@ -926,7 +930,7 @@ function generarReporte() {
             "Placa",
             "Marca",
             "Modelo",
-            "Capacidad (lb)",
+            "Capacidad (t)",
             "Transportista",
             "Celular"
         ]],
@@ -936,7 +940,9 @@ function generarReporte() {
             unidad.placa || "No disponible",
             unidad.marca || "No disponible",
             unidad.modelo || "No disponible",
-            String(unidad.capacidadLibras ?? "No disponible"),
+            unidad.capacidadToneladas == null
+                ? "No disponible"
+                : Number(unidad.capacidadToneladas).toFixed(3),
             `${unidad.nombreTransportista || ""} ${unidad.apellidoTransportista || ""}`.trim() || "No disponible",
             unidad.celular || "No disponible"
         ]),

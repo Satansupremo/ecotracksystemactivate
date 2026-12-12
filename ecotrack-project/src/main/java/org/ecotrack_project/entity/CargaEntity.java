@@ -24,8 +24,8 @@ public class CargaEntity {
     @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;
 
-    @Column(name = "peso_libras", nullable = false, precision = 10, scale = 2)
-    private BigDecimal pesoLibras;
+    @Column(name = "peso_toneladas", nullable = false, precision = 14, scale = 6)
+    private BigDecimal pesoToneladas;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_programacion", nullable = false)

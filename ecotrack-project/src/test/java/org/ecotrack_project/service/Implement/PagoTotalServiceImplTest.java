@@ -20,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Optional;
 
@@ -52,10 +53,12 @@ class PagoTotalServiceImplTest {
     void registrarPagoTotalRegistraSaldoPendienteYActualizaSolicitud() {
         SolicitudEntity solicitud = SolicitudEntity.builder()
                 .idSolicitud(8)
+                .fechaRegistro(LocalDateTime.of(2026, 10, 1, 9, 0))
                 .estado(EstadoSolicitud.PAGO_TOTAL_PENDIENTE)
                 .build();
         AsignacionTotalEntity asignacion = AsignacionTotalEntity.builder()
                 .montoPorCobrar(new BigDecimal("80.00"))
+                .fechaRegistro(LocalDateTime.of(2026, 10, 2, 9, 0))
                 .build();
         MedioPagoEntity medioPago = MedioPagoEntity.builder()
                 .idMedioPago(3)
@@ -90,6 +93,26 @@ class PagoTotalServiceImplTest {
     }
 
     @Test
+    void registrarPagoTotalRechazaOperacionAnteriorALaAsignacion() {
+        prepararFechas(LocalDateTime.of(2026, 10, 1, 9, 0),
+                LocalDateTime.of(2026, 10, 1, 10, 0));
+        PagoTotalRequest request = crearRequest(
+                LocalDate.of(2026, 10, 1),
+                LocalTime.of(9, 30)
+        );
+
+        var response = service.registrarPagoTotal(8, request);
+
+        assertFalse(response.isSuccess());
+        assertEquals(
+                "La fecha y hora de operación debe ser igual o posterior al registro de la asignación total "
+                        + "(01/10/2026 10:00:00).",
+                response.getMessage()
+        );
+        verify(pagoTotalRepository, never()).save(any(PagoTotalEntity.class));
+    }
+
+    @Test
     void registrarPagoTotalRechazaMedioDePagoInactivo() {
         SolicitudEntity solicitud = SolicitudEntity.builder()
                 .estado(EstadoSolicitud.PAGO_TOTAL_PENDIENTE)
@@ -107,5 +130,28 @@ class PagoTotalServiceImplTest {
         assertFalse(response.isSuccess());
         assertEquals("Medio de pago no encontrado o no disponible", response.getMessage());
         verify(pagoTotalRepository, never()).save(any(PagoTotalEntity.class));
+    }
+
+    private void prepararFechas(LocalDateTime fechaSolicitud, LocalDateTime fechaAsignacion) {
+        SolicitudEntity solicitud = SolicitudEntity.builder()
+                .fechaRegistro(fechaSolicitud)
+                .estado(EstadoSolicitud.PAGO_TOTAL_PENDIENTE)
+                .build();
+        AsignacionTotalEntity asignacion = AsignacionTotalEntity.builder()
+                .fechaRegistro(fechaAsignacion)
+                .build();
+        when(solicitudRepository.findById(8)).thenReturn(Optional.of(solicitud));
+        when(asignacionTotalRepository.findBySolicitud_IdSolicitud(8))
+                .thenReturn(Optional.of(asignacion));
+        when(medioPagoRepository.findById(3))
+                .thenReturn(Optional.of(MedioPagoEntity.builder().estado(true).build()));
+    }
+
+    private PagoTotalRequest crearRequest(LocalDate fecha, LocalTime hora) {
+        PagoTotalRequest request = new PagoTotalRequest();
+        request.setIdMedioPago(3);
+        request.setFechaOperacion(fecha);
+        request.setHoraOperacion(hora);
+        return request;
     }
 }

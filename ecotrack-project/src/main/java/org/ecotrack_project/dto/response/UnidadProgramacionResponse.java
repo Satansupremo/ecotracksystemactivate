@@ -21,5 +21,5 @@ public class UnidadProgramacionResponse {
     private String marca;
     private String modelo;
     private String tipoVehiculo;
-    private BigDecimal capacidadLibras;
+    private BigDecimal capacidadToneladas;
 }

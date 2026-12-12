@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const API_URL = "http://localhost:8080/api/pago-inicial/pie";
+    const API_URL = window.API_BASE_URL + "/pago-inicial/pie";
 
     const parametros = new URLSearchParams(window.location.search);
     const idSolicitud = parametros.get("id");

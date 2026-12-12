@@ -67,8 +67,8 @@ public class CargaServiceImpl implements CargaService {
             return ApiResponse.error("No tienes permisos para registrar cargas.");
         }
 
-        if (request.getIdCola() == null || request.getPesoLibras() == null
-                || request.getPesoLibras().signum() <= 0) {
+        if (request.getIdCola() == null || request.getPesoToneladas() == null
+                || request.getPesoToneladas().signum() <= 0) {
             return ApiResponse.error("Debes completar correctamente los datos de la carga.");
         }
 
@@ -110,7 +110,7 @@ public class CargaServiceImpl implements CargaService {
                 return ApiResponse.error("Esta salida ya tiene una carga registrada.");
             }
 
-            cargaExistente.setPesoLibras(request.getPesoLibras());
+            cargaExistente.setPesoToneladas(request.getPesoToneladas());
 
             cargaRepository.saveAndFlush(cargaExistente);
 
@@ -127,7 +127,7 @@ public class CargaServiceImpl implements CargaService {
 
         CargaEntity carga = CargaEntity.builder()
                 .fechaRegistro(LocalDateTime.now())
-                .pesoLibras(request.getPesoLibras())
+                .pesoToneladas(request.getPesoToneladas())
                 .programacion(programacion)
                 .operario(operario)
                 .transportista(cola.getDetalle().getTransportista())
@@ -278,11 +278,11 @@ public class CargaServiceImpl implements CargaService {
             return ApiResponse.error("No tienes permisos para registrar cargas.");
         }
 
-        if (request.getIdCola() == null || request.getPesoLibras() == null) {
+        if (request.getIdCola() == null || request.getPesoToneladas() == null) {
             return ApiResponse.error("Debes completar los datos de la carga.");
         }
 
-        if (request.getPesoLibras().signum() <= 0) {
+        if (request.getPesoToneladas().signum() <= 0) {
             return ApiResponse.error("El peso debe ser mayor que cero.");
         }
 
@@ -338,7 +338,7 @@ public class CargaServiceImpl implements CargaService {
 
         CargaEntity carga = CargaEntity.builder()
                 .fechaRegistro(LocalDateTime.now())
-                .pesoLibras(request.getPesoLibras())
+                .pesoToneladas(request.getPesoToneladas())
                 .programacion(programacion)
                 .operario(operario)
                 .transportista(transportista)
@@ -478,7 +478,7 @@ public class CargaServiceImpl implements CargaService {
                 .idCarga(carga.getIdCarga())
                 .idCola(carga.getCola().getIdCola())
                 .fechaRegistro(carga.getFechaRegistro())
-                .pesoLibras(carga.getPesoLibras())
+                .pesoToneladas(carga.getPesoToneladas())
                 .estado(carga.getEstado().name())
                 .idProgramacion(carga.getProgramacion().getIdProgramacion())
                 .idTransportista(carga.getTransportista().getIdUsuario())
@@ -496,7 +496,7 @@ public class CargaServiceImpl implements CargaService {
                 .idCarga(carga.getIdCarga())
                 .idCola(carga.getCola().getIdCola())
                 .idProgramacion(carga.getProgramacion().getIdProgramacion())
-                .pesoLibras(carga.getPesoLibras())
+                .pesoToneladas(carga.getPesoToneladas())
                 .fechaRegistro(carga.getFechaRegistro())
                 .build();
     }

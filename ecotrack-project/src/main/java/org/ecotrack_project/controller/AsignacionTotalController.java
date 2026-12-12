@@ -5,8 +5,6 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.ecotrack_project.dto.request.AsignacionTotalCompletaRequest;
-import org.ecotrack_project.dto.request.AsignacionTotalRequest;
-import org.ecotrack_project.dto.request.RecomendacionRequest;
 import org.ecotrack_project.dto.response.ApiResponse;
 import org.ecotrack_project.dto.response.AsignacionTotalResponse;
 import org.ecotrack_project.service.AsignacionTotalService;

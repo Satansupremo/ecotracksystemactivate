@@ -1,5 +1,5 @@
 
-const API_NOTIFICACIONES = "http://localhost:8080/api/notificacion";
+const API_NOTIFICACIONES = window.API_BASE_URL + "/notificacion";
 const CLAVE_PAGINA = "paginaNotificaciones";
 const INTERVALO_ACTUALIZACION_MS = 30000;
 

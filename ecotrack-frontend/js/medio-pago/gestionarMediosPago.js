@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/medio-pago";
+const API_URL = window.API_BASE_URL + "/medio-pago";
 const CLAVE_PAGINA = "paginaGestionarMediosPago";
 
 let paginaActual = Number(sessionStorage.getItem(CLAVE_PAGINA)) || 0;

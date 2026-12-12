@@ -65,21 +65,28 @@ class PaymentWorkflowIntegrationIT {
         UsuarioEntity cliente = guardarUsuario(Rol.USUARIO);
         UsuarioEntity coordinador = guardarUsuario(Rol.COORDINADOR);
         SolicitudEntity solicitud = guardarSolicitud(cliente, EstadoSolicitud.PAGO_INICIAL_PENDIENTE);
+        solicitud.setFechaRegistro(LocalDateTime.now().minusDays(2));
+        solicitudRepository.save(solicitud);
         MedioPagoEntity medioPago = guardarMedioPago();
         asignacionInicialRepository.save(AsignacionInicialEntity.builder()
                 .montoAsignadoInicial(new BigDecimal("25.00"))
                 .razon("Verificación")
-                .fechaRegistro(LocalDateTime.now())
+                .fechaRegistro(LocalDateTime.now().minusDays(1))
                 .solicitud(solicitud)
                 .coordinador(coordinador)
                 .build());
+        LocalDateTime fechaOperacion = LocalDateTime.now();
 
         mockMvc.perform(post("/api/pago-inicial/pago/registrar/{id}", solicitud.getIdSolicitud())
                         .with(user(cliente.getUsername()).roles("USUARIO"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idMedioPago":%d,"monto":25.00,"fechaOperacion":"2026-11-15","horaOperacion":"10:30:00","numeroOperacion":"PI-001"}
-                                """.formatted(medioPago.getIdMedioPago())))
+                                {"idMedioPago":%d,"monto":25.00,"fechaOperacion":"%s","horaOperacion":"%s","numeroOperacion":"PI-001"}
+                                """.formatted(
+                                medioPago.getIdMedioPago(),
+                                fechaOperacion.toLocalDate(),
+                                fechaOperacion.toLocalTime()
+                        )))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.success").value(true));
 
@@ -136,23 +143,30 @@ class PaymentWorkflowIntegrationIT {
         UsuarioEntity cliente = guardarUsuario(Rol.USUARIO);
         UsuarioEntity coordinador = guardarUsuario(Rol.COORDINADOR);
         SolicitudEntity solicitud = guardarSolicitud(cliente, EstadoSolicitud.PAGO_TOTAL_PENDIENTE);
+        solicitud.setFechaRegistro(LocalDateTime.now().minusDays(2));
+        solicitudRepository.save(solicitud);
         MedioPagoEntity medioPago = guardarMedioPago();
         asignacionTotalRepository.save(AsignacionTotalEntity.builder()
                 .montoAsignadoTotal(new BigDecimal("100.00"))
                 .montoDescontado(new BigDecimal("25.00"))
                 .montoPorCobrar(new BigDecimal("75.00"))
                 .razon("Servicio")
-                .fechaRegistro(LocalDateTime.now())
+                .fechaRegistro(LocalDateTime.now().minusDays(1))
                 .solicitud(solicitud)
                 .coordinador(coordinador)
                 .build());
+        LocalDateTime fechaOperacion = LocalDateTime.now();
 
         mockMvc.perform(post("/api/pago-total/pago/registrar/{id}", solicitud.getIdSolicitud())
                         .with(user(cliente.getUsername()).roles("USUARIO"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"idMedioPago":%d,"monto":75.00,"fechaOperacion":"2026-11-15","horaOperacion":"11:30:00","numeroOperacion":"PT-001"}
-                                """.formatted(medioPago.getIdMedioPago())))
+                                {"idMedioPago":%d,"monto":75.00,"fechaOperacion":"%s","horaOperacion":"%s","numeroOperacion":"PT-001"}
+                                """.formatted(
+                                medioPago.getIdMedioPago(),
+                                fechaOperacion.toLocalDate(),
+                                fechaOperacion.toLocalTime()
+                        )))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.success").value(true));
 

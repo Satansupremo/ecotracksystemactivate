@@ -32,8 +32,11 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.temporal.TemporalAdjusters;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -96,7 +99,8 @@ class ProgramacionServiceIntegrationIT {
                 .otrasRecomendaciones("Ninguna")
                 .build());
         String token = iniciarSesion(administrador);
-        LocalDate fechaEjecucion = LocalDate.of(2026, 11, 17);
+        LocalDate fechaEjecucion = LocalDate.now(ZoneId.of("America/Lima"))
+                .with(TemporalAdjusters.next(DayOfWeek.MONDAY));
 
         MvcResult registro = mockMvc.perform(post("/api/programacion/registrar")
                         .header("Authorization", "Bearer " + token)
@@ -245,6 +249,10 @@ class ProgramacionServiceIntegrationIT {
         SolicitudEntity pendiente = guardarSolicitud(cliente, EstadoSolicitud.PENDIENTE);
         SolicitudEntity confirmadaDuplicada = guardarSolicitud(cliente, EstadoSolicitud.PAGO_TOTAL_CONFIRMADO);
         SolicitudEntity confirmadaSinJefe = guardarSolicitud(cliente, EstadoSolicitud.PAGO_TOTAL_CONFIRMADO);
+        LocalDate fechaValida = LocalDate.now(ZoneId.of("America/Lima"))
+                .with(TemporalAdjusters.next(DayOfWeek.MONDAY));
+        LocalDate fechaFinDeSemana = LocalDate.now(ZoneId.of("America/Lima"))
+                .with(TemporalAdjusters.next(DayOfWeek.SATURDAY));
         programacionRepository.save(ProgramacionEntity.builder()
                 .fechaRegistro(LocalDateTime.now())
                 .fechaEjecucion(LocalDate.of(2026, 11, 23).atStartOfDay())
@@ -254,19 +262,19 @@ class ProgramacionServiceIntegrationIT {
                 .estado(EstadoProgramacion.ASIGNADO)
                 .build());
 
-        registrarProgramacion(token, confirmadaFinDeSemana.getIdSolicitud(), LocalDate.of(2026, 11, 22))
+        registrarProgramacion(token, confirmadaFinDeSemana.getIdSolicitud(), fechaFinDeSemana)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
-        registrarProgramacion(token, pendiente.getIdSolicitud(), LocalDate.of(2026, 11, 23))
+        registrarProgramacion(token, pendiente.getIdSolicitud(), fechaValida)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
-        registrarProgramacion(token, 99999, LocalDate.of(2026, 11, 23))
+        registrarProgramacion(token, 99999, fechaValida)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
-        registrarProgramacion(token, confirmadaDuplicada.getIdSolicitud(), LocalDate.of(2026, 11, 23))
+        registrarProgramacion(token, confirmadaDuplicada.getIdSolicitud(), fechaValida)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
-        registrarProgramacion(token, confirmadaSinJefe.getIdSolicitud(), LocalDate.of(2026, 11, 23))
+        registrarProgramacion(token, confirmadaSinJefe.getIdSolicitud(), fechaValida)
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
     }
@@ -507,7 +515,7 @@ class ProgramacionServiceIntegrationIT {
                 .placa(unique("PLACA"))
                 .marca("Eco")
                 .modelo("V1")
-                .capacidadLibras(new BigDecimal("1000.00"))
+                .capacidadToneladas(new BigDecimal("0.453592"))
                 .tipo(TipoVehiculo.VOLQUETE)
                 .estado(true)
                 .situacion(SituacionVehiculo.DISPONIBLE)

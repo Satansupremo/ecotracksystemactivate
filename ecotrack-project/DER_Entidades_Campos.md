@@ -27,7 +27,7 @@ erDiagram
         String placa UK "NOT NULL"
         String marca "NOT NULL"
         String modelo "NOT NULL"
-        BigDecimal capacidad_libras "DECIMAL(10,2); NOT NULL"
+        BigDecimal capacidad_toneladas "DECIMAL(14,6); toneladas métricas; NOT NULL"
         TipoVehiculo tipo "Enum como String; NOT NULL"
         boolean estado "NOT NULL"
         SituacionVehiculo situacion "Enum como String; NOT NULL"
@@ -155,7 +155,7 @@ erDiagram
     CargaEntity {
         int id_carga PK "Java: idCarga; autogenerado"
         LocalDateTime fecha_registro "NOT NULL"
-        BigDecimal peso_libras "DECIMAL(10,2); NOT NULL"
+        BigDecimal peso_toneladas "DECIMAL(14,6); toneladas métricas; NOT NULL"
         int id_programacion FK "Java: programacion; NOT NULL"
         int id_operario FK "Java: operario; NOT NULL"
         int id_transportista FK "Java: transportista; NOT NULL"

@@ -1,5 +1,5 @@
 
-const API_ASIGNACION = "http://localhost:8080/api/asignacion-total";
+const API_ASIGNACION = window.API_BASE_URL + "/asignacion-total";
 
 document.addEventListener("DOMContentLoaded", async () => {
 

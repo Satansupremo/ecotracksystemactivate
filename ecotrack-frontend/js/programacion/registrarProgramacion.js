@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!verificarAutenticacion()) return;
 
-    const API_SOLICITUD = "http://localhost:8080/api/solicitud/pago-total";
-    const API_PROGRAMACION = "http://localhost:8080/api/programacion";
+    const API_SOLICITUD = window.API_BASE_URL + "/solicitud/pago-total";
+    const API_PROGRAMACION = window.API_BASE_URL + "/programacion";
 
     const parametros = new URLSearchParams(window.location.search);
 

@@ -38,7 +38,7 @@ class VehiculoServiceImplTest {
                 .placa("ABC-123")
                 .marca("Eco")
                 .modelo("E1")
-                .capacidadLibras(new BigDecimal("1200.00"))
+                .capacidadToneladas(new BigDecimal("0.544311"))
                 .tipo(TipoVehiculo.VOLQUETE)
                 .build();
         when(vehiculoRepository.save(any(VehiculoEntity.class))).thenAnswer(invocation -> {

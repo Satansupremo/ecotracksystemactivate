@@ -18,7 +18,7 @@ public class VehiculoResponse {
     private String placa;
     private String marca;
     private String modelo;
-    private BigDecimal capacidadLibras;
+    private BigDecimal capacidadToneladas;
     private TipoVehiculo tipo;
     private boolean estado;
     private SituacionVehiculo situacion;

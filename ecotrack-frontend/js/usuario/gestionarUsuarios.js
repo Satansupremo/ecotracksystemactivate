@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api/usuario";
+const API_URL = window.API_BASE_URL + "/usuario";
 const CLAVE_PAGINA = "paginaGestionarUsuarios";
 
 const ROLES = {
@@ -268,6 +268,7 @@ function manejarAccionTabla(event) {
 function abrirFormularioNuevo() {
     limpiarFormulario();
     idUsuarioEnEdicion = null;
+    document.getElementById("password").required = true;
     document.getElementById("tituloModalUsuario").textContent = "Crear empleado";
     document.getElementById("ayudaPassword").textContent = "Debe tener al menos 8 caracteres.";
     document.getElementById("btnGuardarUsuario").innerHTML =
@@ -278,9 +279,10 @@ function abrirFormularioNuevo() {
 function abrirFormularioEdicion(usuario) {
     limpiarFormulario();
     idUsuarioEnEdicion = Number(usuario.idUsuario);
+    document.getElementById("password").required = false;
     document.getElementById("tituloModalUsuario").textContent = "Editar empleado";
     document.getElementById("ayudaPassword").textContent =
-        "Ingresa una contraseña nueva para este empleado (mínimo 8 caracteres).";
+        "Deja el campo vacío para conservar la contraseña actual; si la cambias, debe tener al menos 8 caracteres.";
     document.getElementById("btnGuardarUsuario").innerHTML =
         '<i class="bi bi-check-circle me-1"></i> Guardar cambios';
     document.getElementById("nombre").value = usuario.nombre || "";
