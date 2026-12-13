@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const contenedorTiposVehiculo = document.getElementById("contenedor-tipos-vehiculo");
     const tablaUnidades = document.getElementById("tabla-unidades");
     const totalUnidades = document.getElementById("total-unidades");
+    const restriccionesEjecucion = document.getElementById("restricciones-ejecucion");
 
     const botonCancelar = document.getElementById("cancelar");
     const botonEjecutar = document.getElementById("ejecutar-programacion");
@@ -112,7 +113,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     botonEjecutar.addEventListener("click", () => {
 
-        if (procesando || unidades.length === 0) {
+        if (procesando || !puedeEjecutarse()) {
+            actualizarDisponibilidadEjecucion();
             return;
         }
 
@@ -121,7 +123,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     botonAceptarEjecucion.addEventListener("click", async () => {
 
-        if (procesando || unidades.length === 0) {
+        if (procesando || !puedeEjecutarse()) {
+            actualizarDisponibilidadEjecucion();
             return;
         }
 
@@ -409,7 +412,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }).join("");
         }
 
-        botonEjecutar.disabled = unidades.length === 0 || procesando;
+        actualizarDisponibilidadEjecucion();
     }
 
     async function agregarUnidad(tipo) {
@@ -533,9 +536,64 @@ document.addEventListener("DOMContentLoaded", async () => {
             boton.disabled = estado;
         });
 
-        botonEjecutar.disabled = estado || unidades.length === 0;
+        botonEjecutar.disabled = estado || !puedeEjecutarse();
 
         botonCancelar.disabled = estado;
+    }
+
+    function puedeEjecutarse() {
+        return unidades.some(unidad =>
+            String(unidad.tipoVehiculo || "").trim().toUpperCase() === "VOLQUETE"
+        ) && esDiaLaborableEnLima(new Date()) && fechaProgramadaEsLaborable();
+    }
+
+    function actualizarDisponibilidadEjecucion() {
+        const mensajes = [];
+        const tieneVolquete = unidades.some(unidad =>
+            String(unidad.tipoVehiculo || "").trim().toUpperCase() === "VOLQUETE"
+        );
+
+        if (!tieneVolquete) {
+            mensajes.push("Asigne al menos un volquete para poder ejecutar la programación.");
+        }
+        if (!esDiaLaborableEnLima(new Date())) {
+            mensajes.push("La ejecución solo está permitida de lunes a viernes.");
+        }
+        if (!fechaProgramadaEsLaborable()) {
+            mensajes.push("La fecha programada debe ser de lunes a viernes.");
+        }
+
+        restriccionesEjecucion.textContent = mensajes.join(" ");
+        restriccionesEjecucion.classList.toggle("d-none", mensajes.length === 0);
+        botonEjecutar.disabled = procesando || mensajes.length > 0;
+    }
+
+    function esDiaLaborableEnLima(fecha) {
+        const dia = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Lima",
+            weekday: "short"
+        }).format(fecha);
+
+        return ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(dia);
+    }
+
+    function fechaProgramadaEsLaborable() {
+        const fecha = String(programacion?.fechaEjecucion || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+            return false;
+        }
+
+        const [anio, mes, dia] = fecha.split("-").map(Number);
+        const fechaUTC = new Date(Date.UTC(anio, mes - 1, dia));
+        if (
+            fechaUTC.getUTCFullYear() !== anio
+            || fechaUTC.getUTCMonth() !== mes - 1
+            || fechaUTC.getUTCDate() !== dia
+        ) {
+            return false;
+        }
+
+        return fechaUTC.getUTCDay() !== 0 && fechaUTC.getUTCDay() !== 6;
     }
 
     function formatearTipoVehiculo(tipo) {

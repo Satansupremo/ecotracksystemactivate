@@ -21,6 +21,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -47,6 +48,7 @@ public class ProgramacionServiceImpl implements ProgramacionService {
     private final LiberacionRecursosService liberacionRecursosService;
     private final CargaRepository cargaRepository;
     private final FinalizacionProgramacionService finalizacionProgramacionService;
+    private final Clock clock;
 
     public ProgramacionServiceImpl(
             ProgramacionRepository programacionRepository,
@@ -59,7 +61,8 @@ public class ProgramacionServiceImpl implements ProgramacionService {
             ColaRepository colaRepository,
             LiberacionRecursosService liberacionRecursosService,
             CargaRepository cargaRepository,
-            FinalizacionProgramacionService finalizacionProgramacionService
+            FinalizacionProgramacionService finalizacionProgramacionService,
+            Clock clock
     ) {
         this.programacionRepository = programacionRepository;
         this.solicitudRepository = solicitudRepository;
@@ -72,6 +75,7 @@ public class ProgramacionServiceImpl implements ProgramacionService {
         this.liberacionRecursosService = liberacionRecursosService;
         this.cargaRepository = cargaRepository;
         this.finalizacionProgramacionService = finalizacionProgramacionService;
+        this.clock = clock;
     }
 
     @Override
@@ -877,14 +881,28 @@ public class ProgramacionServiceImpl implements ProgramacionService {
             return ApiResponse.error("La programación ya fue ejecutada o no está disponible");
         }
 
+        if (programacion.getFechaEjecucion() == null) {
+            return ApiResponse.error("La programación no tiene una fecha de ejecución válida");
+        }
+
+        LocalDate hoy = LocalDate.now(clock);
+        LocalDate fechaProgramada = programacion.getFechaEjecucion().toLocalDate();
+        if (!esDiaLaborable(hoy) || !esDiaLaborable(fechaProgramada)) {
+            return ApiResponse.error(
+                    "La programación solo se puede ejecutar en días laborables de lunes a viernes"
+            );
+        }
+
         List<DetalleEntity> detalles = detalleRepository
                 .findByProgramacion_IdProgramacionAndEstadoTrueOrderByIdDetalleAsc(
                         idProgramacion
                 );
 
-        if (detalles.isEmpty()) {
+        boolean tieneVolquete = detalles.stream()
+                .anyMatch(detalle -> detalle.getVehiculo().getTipo() == TipoVehiculo.VOLQUETE);
+        if (!tieneVolquete) {
             return ApiResponse.error(
-                    "Debe agregar al menos una unidad antes de ejecutar la programación"
+                    "Debe asignar al menos un volquete antes de ejecutar la programación"
             );
         }
 
@@ -892,8 +910,12 @@ public class ProgramacionServiceImpl implements ProgramacionService {
 
         programacionRepository.save(programacion);
 
+        SolicitudEntity solicitud = programacion.getSolicitud();
+        solicitud.setEstado(EstadoSolicitud.EJECUTANDO);
+        solicitudRepository.save(solicitud);
+
         String mensaje = "La programación de la solicitud N.° "
-                + programacion.getSolicitud().getIdSolicitud()
+                + solicitud.getIdSolicitud()
                 + " ha sido ejecutada. La fecha programada para el recojo es el "
                 + programacion.getFechaEjecucion().format(
                 DateTimeFormatter.ofPattern("dd/MM/yyyy")
@@ -908,6 +930,11 @@ public class ProgramacionServiceImpl implements ProgramacionService {
                 idProgramacion,
                 "Programación ejecutada correctamente"
         );
+    }
+
+    private boolean esDiaLaborable(LocalDate fecha) {
+        DayOfWeek dia = fecha.getDayOfWeek();
+        return dia != DayOfWeek.SATURDAY && dia != DayOfWeek.SUNDAY;
     }
 
     @Override

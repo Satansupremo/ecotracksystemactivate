@@ -10,6 +10,7 @@ public enum EstadoSolicitud {
     PAGO_TOTAL_CONFIRMADO,
     EN_VERIFICACION,
     PROGRAMADO,
+    EJECUTANDO,
     FINALIZADO,
     CANCELADO,
     RECHAZADO,

@@ -1,5 +1,6 @@
 const API_URL = window.API_BASE_URL + "/vehiculo";
 const CLAVE_PAGINA = "paginaGestionarVehiculos";
+const LIBRAS_POR_TONELADA = 2204.62262185;
 
 let paginaActual = Number(sessionStorage.getItem(CLAVE_PAGINA)) || 0;
 let totalPaginas = 0;
@@ -49,7 +50,7 @@ async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
     if (!conservarTabla) {
         tabla.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center text-secondary py-4">
+                <td colspan="8" class="text-center text-secondary py-4">
                     <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
                     Cargando vehículos...
                 </td>
@@ -96,7 +97,7 @@ async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
         mostrarMensaje(error.message || "Ocurrió un error al cargar los vehículos.", "danger");
         tabla.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center text-danger py-4">
+                <td colspan="8" class="text-center text-danger py-4">
                     No se pudieron cargar los vehículos.
                 </td>
             </tr>
@@ -128,7 +129,7 @@ function renderizarVehiculos() {
     if (filtrados.length === 0) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center text-muted py-5">
+                <td colspan="8" class="text-center text-muted py-5">
                     ${vehiculos.length === 0
                         ? "No hay vehículos registrados."
                         : "No se encontraron vehículos con esa búsqueda."}
@@ -149,6 +150,7 @@ function renderizarVehiculos() {
             </td>
             <td class="vehiculo-tipo">${escaparHTML(formatearTipoVehiculo(vehiculo.tipo))}</td>
             <td class="catalogo-capacidad">${escaparHTML(Number(vehiculo.capacidadToneladas).toFixed(3))}</td>
+            <td class="catalogo-capacidad-libras">${escaparHTML(formatearCapacidadLibras(vehiculo.capacidadToneladas))}</td>
             <td>
                 <span class="badge transicion-estado-vehiculo
                     ${vehiculo.estado ? "text-bg-success" : "text-bg-secondary"}"
@@ -340,6 +342,8 @@ function actualizarVehiculoEnListado(id, cambios) {
     fila.querySelector(".vehiculo-tipo").textContent = formatearTipoVehiculo(vehiculo.tipo);
     fila.querySelector(".catalogo-capacidad").textContent =
         Number(vehiculo.capacidadToneladas).toFixed(3);
+    fila.querySelector(".catalogo-capacidad-libras").textContent =
+        formatearCapacidadLibras(vehiculo.capacidadToneladas);
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         typeof fila.animate !== "function") {
@@ -353,6 +357,20 @@ function actualizarVehiculoEnListado(id, cambios) {
         ],
         { duration: 650, easing: "ease-out" }
     );
+}
+
+function formatearCapacidadLibras(capacidadToneladas) {
+    if (capacidadToneladas == null || capacidadToneladas === "") {
+        return "—";
+    }
+
+    const capacidadLibras = Number(capacidadToneladas) * LIBRAS_POR_TONELADA;
+    return Number.isFinite(capacidadLibras)
+        ? capacidadLibras.toLocaleString("es-PE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })
+        : "—";
 }
 
 function abrirConfirmacionEstado(vehiculo, nuevoEstado) {

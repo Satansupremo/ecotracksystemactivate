@@ -112,31 +112,43 @@
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-codigo {
-    width: 7%;
+    width: 6%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-placa {
-    width: 13%;
+    width: 11%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-descripcion {
-    width: 22%;
+    width: 19%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-tipo {
-    width: 18%;
+    width: 16%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-capacidad {
+    width: 12%;
+}
+
+.pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-capacidad-libras {
     width: 14%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-estado {
-    width: 10%;
+    width: 9%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-acciones {
-    width: 16%;
+    width: 13%;
+}
+
+.pagina-gestion-vehiculos .tabla-gestion-catalogo .catalogo-capacidad-libras {
+    white-space: nowrap;
+}
+
+.pagina-gestion-vehiculos .tabla-gestion-catalogo {
+    min-width: 980px;
 }
 
 .pagina-gestion-usuarios .tabla-gestion-catalogo .columna-usuario-codigo {
@@ -175,6 +187,10 @@
     overflow-wrap: anywhere;
 }
 
+.pagina-gestion-usuarios .tabla-gestion-catalogo {
+    min-width: 1100px;
+}
+
 .pagina-gestion-catalogo .tabla-gestion-catalogo-body {
     transition: opacity 0.18s ease;
 }
@@ -195,6 +211,38 @@
 .pagina-gestion-catalogo .tabla-gestion-catalogo .btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 0.2rem 0.45rem rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 991.98px) {
+    .table-responsive::before {
+        content: "Desliza la tabla horizontalmente para ver todas las columnas.";
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--bs-secondary-color);
+        font-size: 0.875rem;
+    }
+
+    .table-responsive > .table:not(.tabla-gestion-catalogo):not(.tabla-min-ancho):not(.tabla-min-muy-ancho),
+    .table-responsive > .table.tabla-min-basico {
+        min-width: 760px;
+    }
+
+    .table-responsive > .table.tabla-min-ancho {
+        min-width: 980px;
+    }
+
+    .table-responsive > .table.tabla-min-muy-ancho {
+        min-width: 1200px;
+    }
+
+    .table-responsive td .d-flex {
+        flex-wrap: nowrap !important;
+    }
+
+    .table-responsive td .btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
 }
 
 .navbar #menu-vehiculos > a,
@@ -381,10 +429,39 @@ form hr {
     text-shadow: 0 0 1px rgba(255, 184, 0, 0.7);
 }
 
+.ecotrack-footer {
+    background-color: #303030;
+}
+
+.ecotrack-footer-whatsapp {
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ecotrack-footer-whatsapp > i {
+    flex: 0 0 auto;
+}
+
+.ecotrack-footer-contact-detail {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    .ecotrack-footer-whatsapp {
+        width: 100%;
+    }
+}
+
 /* Responsive site navigation */
 .ecotrack-navbar .navbar-brand {
     min-width: 0;
     max-width: calc(100% - 3.5rem);
+}
+
+.ecotrack-navbar .navbar-toggler {
+    flex: 0 0 auto;
 }
 
 .ecotrack-navbar-logo {
@@ -429,6 +506,14 @@ form hr {
 
     .ecotrack-navbar #user-menu > .nav-link {
         max-width: 100%;
+    }
+
+    .ecotrack-navbar #user-menu > .nav-link > span:last-child {
+        min-width: 0;
+    }
+
+    .ecotrack-navbar #notification-menu > .nav-link {
+        justify-content: flex-start !important;
     }
 
     .ecotrack-navbar #header-username {

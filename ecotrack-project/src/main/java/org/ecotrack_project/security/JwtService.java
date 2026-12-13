@@ -38,6 +38,8 @@ public class JwtService {
                 .subject(usuarioDetails.getUsername())
                 .claim("idUsuario", usuarioDetails.getUsuario().getIdUsuario())
                 .claim("rol", usuarioDetails.getUsuario().getRol().name())
+                .claim("nombre", usuarioDetails.getUsuario().getNombre())
+                .claim("apellido", usuarioDetails.getUsuario().getApellido())
                 .issuedAt(fechaActual)
                 .expiration(fechaExpiracion)
                 .signWith(getSigningKey())

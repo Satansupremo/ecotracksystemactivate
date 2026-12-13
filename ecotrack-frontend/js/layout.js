@@ -87,7 +87,9 @@ function obtenerDatosToken() {
         return {
             username: payload.sub,
             idUsuario: payload.idUsuario,
-            rol: payload.rol
+            rol: payload.rol,
+            nombre: payload.nombre,
+            apellido: payload.apellido
         };
     } catch (error) {
         return null;
@@ -128,12 +130,15 @@ function actualizarHeader() {
         notificationMenu?.classList.remove("d-none");
 
         if (usernameLabel) {
-            usernameLabel.textContent =
-                sessionStorage.getItem("username") || usuario.username;
+            const nombreCompleto =
+                `${usuario.nombre || ""} ${usuario.apellido || ""}`.trim();
+            usernameLabel.textContent = nombreCompleto
+                || sessionStorage.getItem("username")
+                || usuario.username;
         }
 
         if (roleLabel) {
-            roleLabel.textContent = usuario.rol;
+            roleLabel.textContent = usuario.rol.toUpperCase();
         }
 
         menuMisSolicitudes?.classList.remove("d-none");

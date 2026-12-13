@@ -179,11 +179,13 @@
             <staticText><reportElement style="TituloSeccion" x="0" y="365" width="525" height="25" positionType="Float"><printWhenExpression><![CDATA[$P{solicitud}.getEjecucion() != null]]></printWhenExpression></reportElement><textElement verticalAlignment="Middle"><paragraph leftIndent="10"/></textElement><text><![CDATA[5. EJECUCIÓN Y MATERIALES RECUPERADOS]]></text></staticText>
             <textField isBlankWhenNull="true" textAdjust="StretchHeight">
                 <reportElement style="Valor" x="15" y="399" width="495" height="62" positionType="Float"><printWhenExpression><![CDATA[$P{solicitud}.getEjecucion() != null]]></printWhenExpression></reportElement>
+                <textElement><font fontName="SansSerif" size="8"/></textElement>
                 <textFieldExpression class="java.lang.String"><![CDATA[
 ($P{solicitud}.getEjecucion().getEstado() == null ? "" : "Estado: " + $P{solicitud}.getEjecucion().getEstado() + "\n") +
 ($P{solicitud}.getEjecucion().getFechaInicio() == null ? "" : "Primer registro de carga: " + $P{solicitud}.getEjecucion().getFechaInicio().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
 ($P{solicitud}.getEjecucion().getFechaFinalizacion() == null ? "" : "Finalización: " + $P{solicitud}.getEjecucion().getFechaFinalizacion().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) + "\n") +
 ($P{solicitud}.getEjecucion().getPesoTotal() == null ? "" : "Peso total: " + $P{solicitud}.getEjecucion().getPesoTotal() + " t\n") +
+($P{solicitud}.getEjecucion().getPesoTotal() == null ? "" : "La conversión a libras es de: " + $P{solicitud}.getEjecucion().getPesoTotal().multiply(new java.math.BigDecimal("2204.62262185")).setScale(2, java.math.RoundingMode.HALF_UP) + " lb\n") +
 ($P{solicitud}.getEjecucion().getObservacion() == null || $P{solicitud}.getEjecucion().getObservacion().isBlank() ? "" : "Observación: " + $P{solicitud}.getEjecucion().getObservacion())]]></textFieldExpression>
             </textField>
             <componentElement>

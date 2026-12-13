@@ -40,7 +40,7 @@
             </div>
 
             <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4">
+                <div class="card-body p-2 p-sm-3 p-lg-4">
 
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                         <div>
@@ -74,7 +74,7 @@
 
                     <div id="mensaje" class="mb-3"></div>
 
-                    <div class="table-responsive">
+                    <div class="table-responsive" role="region" aria-label="Listado de vehículos desplazable" tabindex="0">
                         <table class="table table-hover align-middle tabla-gestion-catalogo">
                             <thead class="table-light">
                                 <tr>
@@ -83,13 +83,14 @@
                                     <th class="columna-descripcion">Marca y modelo</th>
                                     <th class="columna-tipo">Tipo</th>
                                     <th class="columna-capacidad">Capacidad (t)</th>
+                                    <th class="columna-capacidad-libras">Capacidad (lb)</th>
                                     <th class="columna-estado">Estado</th>
                                     <th class="columna-acciones text-center">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="tablaVehiculos" class="tabla-gestion-catalogo-body">
                                 <tr>
-                                    <td colspan="7" class="text-center text-secondary py-4">
+                                    <td colspan="8" class="text-center text-secondary py-4">
                                         <div class="spinner-border spinner-border-sm text-danger me-2"
                                             role="status"></div>
                                         Cargando vehículos...

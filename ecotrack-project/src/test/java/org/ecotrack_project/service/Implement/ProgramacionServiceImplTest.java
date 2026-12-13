@@ -1,12 +1,15 @@
 package org.ecotrack_project.service.Implement;
 
 import org.ecotrack_project.dto.request.ProgramacionRequest;
+import org.ecotrack_project.entity.DetalleEntity;
 import org.ecotrack_project.entity.ProgramacionEntity;
 import org.ecotrack_project.entity.SolicitudEntity;
 import org.ecotrack_project.entity.UsuarioEntity;
+import org.ecotrack_project.entity.VehiculoEntity;
 import org.ecotrack_project.enums.EstadoProgramacion;
 import org.ecotrack_project.enums.EstadoSolicitud;
 import org.ecotrack_project.enums.Rol;
+import org.ecotrack_project.enums.TipoVehiculo;
 import org.ecotrack_project.repository.*;
 import org.ecotrack_project.security.UsuarioDetails;
 import org.junit.jupiter.api.AfterEach;
@@ -20,6 +23,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.time.DayOfWeek;
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.TemporalAdjusters;
@@ -60,6 +65,8 @@ class ProgramacionServiceImplTest {
     private CargaRepository cargaRepository;
     @Mock
     private FinalizacionProgramacionService finalizacionProgramacionService;
+    @Mock
+    private Clock clock;
 
     @InjectMocks
     private ProgramacionServiceImpl service;
@@ -154,5 +161,105 @@ class ProgramacionServiceImplTest {
                 response.getMessage()
         );
         verify(solicitudRepository, never()).findByIdForUpdate(anyInt());
+    }
+
+    @Test
+    void ejecutarProgramacionActualizaLaSolicitudAEnEjecucion() {
+        autenticarAdministrador();
+        when(clock.instant()).thenReturn(Instant.parse("2026-12-14T16:00:00Z"));
+        when(clock.getZone()).thenReturn(ZoneId.of("America/Lima"));
+        SolicitudEntity solicitud = SolicitudEntity.builder()
+                .idSolicitud(25)
+                .estado(EstadoSolicitud.PROGRAMADO)
+                .build();
+        ProgramacionEntity programacion = ProgramacionEntity.builder()
+                .idProgramacion(18)
+                .estado(EstadoProgramacion.ASIGNADO)
+                .fechaEjecucion(LocalDate.of(2026, 12, 14).atStartOfDay())
+                .solicitud(solicitud)
+                .build();
+        UsuarioEntity transportista = UsuarioEntity.builder()
+                .idUsuario(31)
+                .build();
+        DetalleEntity detalle = DetalleEntity.builder()
+                .transportista(transportista)
+                .vehiculo(VehiculoEntity.builder()
+                        .tipo(TipoVehiculo.VOLQUETE)
+                        .build())
+                .build();
+        when(programacionRepository.findByIdForUpdate(18))
+                .thenReturn(Optional.of(programacion));
+        when(detalleRepository.findByProgramacion_IdProgramacionAndEstadoTrueOrderByIdDetalleAsc(18))
+                .thenReturn(List.of(detalle));
+
+        var response = service.ejecutarProgramacion(18);
+
+        assertTrue(response.isSuccess());
+        assertEquals(EstadoProgramacion.EJECUTANDO, programacion.getEstado());
+        assertEquals(EstadoSolicitud.EJECUTANDO, solicitud.getEstado());
+        verify(solicitudRepository).save(solicitud);
+    }
+
+    @Test
+    void ejecutarProgramacionRechazaEjecucionEnFinDeSemana() {
+        autenticarAdministrador();
+        when(clock.instant()).thenReturn(Instant.parse("2026-12-12T16:00:00Z"));
+        when(clock.getZone()).thenReturn(ZoneId.of("America/Lima"));
+        when(programacionRepository.findByIdForUpdate(18)).thenReturn(Optional.of(
+                ProgramacionEntity.builder()
+                        .idProgramacion(18)
+                        .estado(EstadoProgramacion.ASIGNADO)
+                        .fechaEjecucion(LocalDate.of(2026, 12, 11).atStartOfDay())
+                        .build()
+        ));
+
+        var response = service.ejecutarProgramacion(18);
+
+        assertFalse(response.isSuccess());
+        assertEquals(
+                "La programación solo se puede ejecutar en días laborables de lunes a viernes",
+                response.getMessage()
+        );
+        verify(detalleRepository, never())
+                .findByProgramacion_IdProgramacionAndEstadoTrueOrderByIdDetalleAsc(18);
+    }
+
+    @Test
+    void ejecutarProgramacionRequiereUnVolquete() {
+        autenticarAdministrador();
+        when(clock.instant()).thenReturn(Instant.parse("2026-12-14T16:00:00Z"));
+        when(clock.getZone()).thenReturn(ZoneId.of("America/Lima"));
+        when(programacionRepository.findByIdForUpdate(18)).thenReturn(Optional.of(
+                ProgramacionEntity.builder()
+                        .idProgramacion(18)
+                        .estado(EstadoProgramacion.ASIGNADO)
+                        .fechaEjecucion(LocalDate.of(2026, 12, 14).atStartOfDay())
+                        .build()
+        ));
+        when(detalleRepository.findByProgramacion_IdProgramacionAndEstadoTrueOrderByIdDetalleAsc(18))
+                .thenReturn(List.of(DetalleEntity.builder()
+                        .vehiculo(VehiculoEntity.builder().tipo(TipoVehiculo.EXCAVADORA).build())
+                        .build()));
+
+        var response = service.ejecutarProgramacion(18);
+
+        assertFalse(response.isSuccess());
+        assertEquals(
+                "Debe asignar al menos un volquete antes de ejecutar la programación",
+                response.getMessage()
+        );
+        verify(programacionRepository, never()).save(any(ProgramacionEntity.class));
+    }
+
+    private void autenticarAdministrador() {
+        UsuarioEntity administrador = UsuarioEntity.builder()
+                .idUsuario(1)
+                .rol(Rol.ADMINISTRADOR)
+                .build();
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        new UsuarioDetails(administrador), null, List.of()
+                )
+        );
     }
 }

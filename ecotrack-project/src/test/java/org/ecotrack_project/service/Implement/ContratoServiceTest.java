@@ -37,6 +37,33 @@ class ContratoServiceTest {
     }
 
     @Test
+    void reporteIncluyeConversionDelPesoTotalALibras() throws Exception {
+        SolicitudDetalleResponse solicitud = SolicitudDetalleResponse.builder()
+                .idSolicitud(17)
+                .titulo("Contrato con conversión de peso")
+                .descripcion("Retiro de materiales reciclables")
+                .estado("FINALIZADO")
+                .ejecucion(EjecucionRecojoResponse.builder()
+                        .estado("FINALIZADO")
+                        .pesoTotal(new BigDecimal("2.75"))
+                        .build())
+                .build();
+
+        PdfReader reader = new PdfReader(service.generarContrato(solicitud));
+        try {
+            PdfTextExtractor extractor = new PdfTextExtractor(reader);
+            StringBuilder textoCompleto = new StringBuilder();
+            for (int pagina = 1; pagina <= reader.getNumberOfPages(); pagina++) {
+                textoCompleto.append(extractor.getTextFromPage(pagina)).append(' ');
+            }
+            assertTrue(textoCompleto.toString().replaceAll("\\s+", " ")
+                    .contains("La conversión a libras es de: 6062.71 lb"));
+        } finally {
+            reader.close();
+        }
+    }
+
+    @Test
     void tablasSePaginanYElPieIndicaPaginaActualYTotal() throws Exception {
         List<FaseSolicitudResponse> fases = IntStream.rangeClosed(1, 6)
                 .mapToObj(numero -> FaseSolicitudResponse.builder()

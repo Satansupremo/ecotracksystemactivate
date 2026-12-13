@@ -16,6 +16,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,7 +45,7 @@ class ColaServiceImplTest {
     }
 
     @Test
-    void recepcionarSalidaDesactivaLaColaYVerificaFinalizacion() {
+    void recepcionarSalidaPermiteRecepcionEnFinDeSemana() {
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken(
                         "operario",
@@ -58,6 +59,7 @@ class ColaServiceImplTest {
                 .build();
         ColaEntity cola = ColaEntity.builder()
                 .idCola(21)
+                .fechaRegistro(LocalDateTime.of(2026, 12, 12, 8, 0))
                 .estado(true)
                 .detalle(DetalleEntity.builder().programacion(programacion).build())
                 .build();

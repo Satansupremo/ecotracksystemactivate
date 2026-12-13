@@ -1,5 +1,6 @@
 const API_URL = window.API_BASE_URL + "/programacion/mis-programaciones";
 const PROGRAMACION_URL = window.API_BASE_URL + "/programacion";
+const LIBRAS_POR_TONELADA = 2204.62262185;
 
 let programacionActual = null;
 let unidadesActuales = [];
@@ -469,7 +470,7 @@ function renderizarUnidades(unidades) {
     if (unidades.length === 0) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="9" class="text-center py-4">
+                <td colspan="10" class="text-center py-4">
                     No hay unidades asignadas a esta programación.
                 </td>
             </tr>
@@ -514,6 +515,7 @@ function renderizarUnidades(unidades) {
                             ? "No disponible"
                             : Number(unidad.capacidadToneladas).toFixed(3)
                     )}</td>
+                    <td>${escaparHTML(formatearCapacidadLibras(unidad.capacidadToneladas))}</td>
                     <td>${escaparHTML(
                         `${unidad.nombreTransportista || ""} ${unidad.apellidoTransportista || ""}`.trim() || "No disponible"
                     )}</td>
@@ -931,21 +933,29 @@ function generarReporte() {
             "Marca",
             "Modelo",
             "Capacidad (t)",
+            "Capacidad (libras)",
             "Transportista",
             "Celular"
         ]],
-        body: unidadesActuales.map(unidad => [
-            String(unidad.idDetalle),
-            formatearTipoVehiculo(unidad.tipoVehiculo),
-            unidad.placa || "No disponible",
-            unidad.marca || "No disponible",
-            unidad.modelo || "No disponible",
-            unidad.capacidadToneladas == null
-                ? "No disponible"
-                : Number(unidad.capacidadToneladas).toFixed(3),
-            `${unidad.nombreTransportista || ""} ${unidad.apellidoTransportista || ""}`.trim() || "No disponible",
-            unidad.celular || "No disponible"
-        ]),
+        body: unidadesActuales.map(unidad => {
+            const capacidadLibras = formatearCapacidadLibras(unidad.capacidadToneladas);
+
+            return [
+                String(unidad.idDetalle),
+                formatearTipoVehiculo(unidad.tipoVehiculo),
+                unidad.placa || "No disponible",
+                unidad.marca || "No disponible",
+                unidad.modelo || "No disponible",
+                unidad.capacidadToneladas == null
+                    ? "No disponible"
+                    : Number(unidad.capacidadToneladas).toFixed(3),
+                capacidadLibras === "No disponible"
+                    ? capacidadLibras
+                    : `${capacidadLibras} lb`,
+                `${unidad.nombreTransportista || ""} ${unidad.apellidoTransportista || ""}`.trim() || "No disponible",
+                unidad.celular || "No disponible"
+            ];
+        }),
         styles: {
             font: "helvetica",
             fontSize: 8,
@@ -969,9 +979,10 @@ function generarReporte() {
             2: { cellWidth: 23, halign: "center" },
             3: { cellWidth: 25 },
             4: { cellWidth: 25 },
-            5: { cellWidth: 27, halign: "center" },
-            6: { cellWidth: 47 },
-            7: { cellWidth: "auto", halign: "center" }
+            5: { cellWidth: 23, halign: "center" },
+            6: { cellWidth: 37, halign: "center" },
+            7: { cellWidth: 36 },
+            8: { cellWidth: "auto", halign: "center" }
         },
         didDrawPage: function () {
             dibujarPieReporte(documento, fechaGeneracion);
@@ -984,6 +995,21 @@ function generarReporte() {
     documento.save(
         `Reporte_Programacion_${programacionActual.idProgramacion}.pdf`
     );
+}
+
+function formatearCapacidadLibras(capacidadToneladas) {
+    if (capacidadToneladas == null || capacidadToneladas === "") {
+        return "No disponible";
+    }
+
+    const capacidadLibras = Number(capacidadToneladas) * LIBRAS_POR_TONELADA;
+
+    return Number.isFinite(capacidadLibras)
+        ? capacidadLibras.toLocaleString("es-PE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })
+        : "No disponible";
 }
 
 

@@ -1,5 +1,6 @@
 
 const API_URL_CARGA = window.API_BASE_URL + "/carga";
+const LIBRAS_POR_TONELADA = 2204.62262185;
 
 const parametros = new URLSearchParams(window.location.search);
 
@@ -17,6 +18,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const modalFinalizacionElemento = document.getElementById("modal-confirmar-finalizacion");
     const modalFinalizacion = bootstrap.Modal.getOrCreateInstance(modalFinalizacionElemento);
+    document.getElementById("pesoToneladas")
+        .addEventListener("input", actualizarConversionPesoLibras);
     document.getElementById("btn-confirmar-finalizacion")
         .addEventListener("click", async () => {
             modalFinalizacion.hide();
@@ -108,6 +111,7 @@ async function recuperarCargaExistente() {
 function mostrarEtapaPeso(animar = true) {
 
     cambiarEtapa("seccionArticulos", "seccionPeso", animar);
+    actualizarConversionPesoLibras();
 
     document.getElementById("estadoCarga").textContent =
         "Pendiente de registro";
@@ -125,6 +129,8 @@ function mostrarEtapaArticulos(animar = true) {
 
     document.getElementById("pesoRegistrado").textContent =
         Number(cargaActual.pesoToneladas).toFixed(3);
+    document.getElementById("pesoRegistradoLibras").textContent =
+        formatearLibras(cargaActual.pesoToneladas);
 
     document.getElementById("pesoToneladas").value =
         cargaActual.pesoToneladas;
@@ -335,12 +341,32 @@ function editarPeso() {
 
     document.getElementById("pesoToneladas").value =
         cargaActual.pesoToneladas;
+    actualizarConversionPesoLibras();
 
     document.getElementById("btnGuardarPeso").innerHTML =
         '<i class="bi bi-pencil-square me-1"></i> Actualizar peso';
 
     document.getElementById("estadoCarga").textContent =
         "Edición del peso";
+}
+
+function actualizarConversionPesoLibras() {
+    const peso = document.getElementById("pesoToneladas").value;
+    const resultado = document.getElementById("pesoLibrasEquivalente");
+
+    if (peso === "" || !Number.isFinite(Number(peso))) {
+        resultado.textContent = "—";
+        return;
+    }
+
+    resultado.textContent = formatearLibras(Number(peso));
+}
+
+function formatearLibras(pesoToneladas) {
+    return (Number(pesoToneladas) * LIBRAS_POR_TONELADA).toLocaleString("es-PE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }
 
 function cambiarEtapa(idEtapaActual, idEtapaSiguiente, animar = true) {

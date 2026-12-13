@@ -21,18 +21,22 @@ import org.ecotrack_project.repository.SolicitudRepository;
 import org.ecotrack_project.repository.UsuarioRepository;
 import org.ecotrack_project.repository.VehiculoRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.DayOfWeek;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -41,6 +45,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -74,6 +79,14 @@ class ProgramacionServiceIntegrationIT {
     private DetalleRepository detalleRepository;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @MockBean
+    private Clock clock;
+
+    @BeforeEach
+    void fijarRelojEnDiaLaborable() {
+        when(clock.instant()).thenReturn(Instant.parse("2026-12-14T16:00:00Z"));
+        when(clock.getZone()).thenReturn(ZoneId.of("America/Lima"));
+    }
 
     @Test
     void endpointsDeProgramacionCubrenAsignacionUnidadesEjecucionYFinalizacion() throws Exception {
