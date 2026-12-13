@@ -204,14 +204,16 @@ function renderizarUsuarios() {
                         aria-label="Editar empleado ${escaparHTML(usuario.username)}" title="Editar">
                         <i class="bi bi-pencil-square"></i>
                     </button>
-                    <button type="button"
-                        class="btn btn-sm ${usuario.estado ? "btn-outline-danger" : "btn-outline-success"}"
-                        data-accion="estado" data-id="${Number(usuario.idUsuario)}"
-                        data-estado="${usuario.estado ? "true" : "false"}"
-                        aria-label="${usuario.estado ? "Desactivar" : "Activar"} empleado ${escaparHTML(usuario.username)}"
-                        title="${usuario.estado ? "Desactivar" : "Activar"}">
-                        <i class="bi ${usuario.estado ? "bi-toggle-on" : "bi-toggle-off"}"></i>
-                    </button>
+                    ${usuario.rol === "ADMINISTRADOR" && usuario.estado
+                        ? '<span class="text-secondary small align-self-center" aria-label="Cuenta administradora protegida">Protegida</span>'
+                        : `<button type="button"
+                            class="btn btn-sm ${usuario.estado ? "btn-outline-danger" : "btn-outline-success"}"
+                            data-accion="estado" data-id="${Number(usuario.idUsuario)}"
+                            data-estado="${usuario.estado ? "true" : "false"}"
+                            aria-label="${usuario.estado ? "Desactivar" : "Activar"} empleado ${escaparHTML(usuario.username)}"
+                            title="${usuario.estado ? "Desactivar" : "Activar"}">
+                            <i class="bi ${usuario.estado ? "bi-toggle-on" : "bi-toggle-off"}"></i>
+                        </button>`}
                 </div>
             </td>
         </tr>
@@ -309,6 +311,9 @@ function abrirFormularioNuevo() {
     limpiarFormulario();
     idUsuarioEnEdicion = null;
     document.getElementById("password").required = true;
+    document.getElementById("rol").disabled = false;
+    document.getElementById("ayudaRol").textContent =
+        "Las cuentas con rol Administrador no pueden desactivarse.";
     document.getElementById("tituloModalUsuario").textContent = "Añadir empleado";
     document.getElementById("ayudaPassword").textContent = "Debe tener al menos 8 caracteres.";
     document.getElementById("btnGuardarUsuario").innerHTML =
@@ -323,6 +328,11 @@ function abrirFormularioEdicion(usuario) {
     document.getElementById("tituloModalUsuario").textContent = "Editar empleado";
     document.getElementById("ayudaPassword").textContent =
         "Deja el campo vacío para conservar la contraseña actual; si la cambias, debe tener al menos 8 caracteres.";
+    const rolInput = document.getElementById("rol");
+    rolInput.disabled = usuario.rol === "ADMINISTRADOR";
+    document.getElementById("ayudaRol").textContent = rolInput.disabled
+        ? "El rol Administrador está protegido y no se puede cambiar."
+        : "Las cuentas con rol Administrador no pueden desactivarse.";
     document.getElementById("btnGuardarUsuario").innerHTML =
         '<i class="bi bi-check-circle me-1"></i> Guardar cambios';
     document.getElementById("nombre").value = usuario.nombre || "";
@@ -406,40 +416,18 @@ function actualizarUsuarioEnListado(id, cambios) {
     }
 
     Object.assign(usuario, cambios);
-    const busqueda = document.getElementById("buscarUsuario").value.trim().toLowerCase();
-    const coincide = coincideConBusqueda(usuario, busqueda);
-
-    if (busqueda && !coincide) {
-        renderizarUsuarios();
-        return;
-    }
-
-    const boton = document.querySelector(
-        `#tablaUsuarios [data-accion="editar"][data-id="${Number(id)}"]`
-    );
-    const fila = boton?.closest("tr");
-    if (!fila) {
-        return;
-    }
-
-    fila.querySelector(".usuario-nombre").textContent = `${usuario.nombre} ${usuario.apellido}`;
-    fila.querySelector(".usuario-celular").textContent = usuario.celular || "";
-    fila.querySelector(".usuario-username").textContent = usuario.username;
-    fila.querySelector(".usuario-correo").textContent = usuario.correo;
-    fila.querySelector(".usuario-dni").textContent = usuario.dni;
-    fila.querySelector(".usuario-rol").textContent = ROLES[usuario.rol] || usuario.rol;
-    fila.querySelector('[data-accion="editar"]').setAttribute(
-        "aria-label",
-        `Editar empleado ${usuario.username}`
-    );
-    fila.querySelector('[data-accion="estado"]').setAttribute(
-        "aria-label",
-        `${usuario.estado ? "Desactivar" : "Activar"} empleado ${usuario.username}`
-    );
-    animarFilaActualizada(fila);
+    renderizarUsuarios();
 }
 
 function abrirConfirmacionEstado(usuario, nuevoEstado) {
+    if (usuario.rol === "ADMINISTRADOR" && !nuevoEstado) {
+        mostrarMensaje(
+            "No se puede desactivar una cuenta con rol Administrador.",
+            "warning"
+        );
+        return;
+    }
+
     usuarioPendienteEstado = {
         id: Number(usuario.idUsuario),
         username: usuario.username,
@@ -465,6 +453,18 @@ function abrirConfirmacionEstado(usuario, nuevoEstado) {
 async function confirmarCambioEstado() {
     const pendiente = usuarioPendienteEstado;
     if (!pendiente) {
+        return;
+    }
+
+    const usuario = usuarios.find(item =>
+        Number(item.idUsuario) === pendiente.id
+    );
+    if (usuario?.rol === "ADMINISTRADOR" && !pendiente.nuevoEstado) {
+        modalConfirmarEstado.hide();
+        mostrarMensaje(
+            "No se puede desactivar una cuenta con rol Administrador.",
+            "warning"
+        );
         return;
     }
 
@@ -508,6 +508,11 @@ function actualizarEstadoEnListado(pendiente) {
     }
 
     usuario.estado = pendiente.nuevoEstado;
+    if (usuario.rol === "ADMINISTRADOR") {
+        renderizarUsuarios();
+        return;
+    }
+
     const boton = document.querySelector(
         `#tablaUsuarios [data-accion="estado"][data-id="${pendiente.id}"]`
     );
@@ -539,6 +544,7 @@ function actualizarEstadoEnListado(pendiente) {
 function limpiarFormulario() {
     document.getElementById("formUsuario").reset();
     document.getElementById("mensajeFormulario").innerHTML = "";
+    document.getElementById("rol").disabled = false;
     idUsuarioEnEdicion = null;
 }
 

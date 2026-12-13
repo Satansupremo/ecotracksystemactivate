@@ -3,14 +3,19 @@ package org.ecotrack_project.security;
 
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -24,6 +29,9 @@ import java.util.List;
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
+
+    private static final Logger LOGGER =
+            LoggerFactory.getLogger(SecurityConfig.class);
 
     private final UsuarioDetailsServiceImpl usuarioDetailsService;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -65,10 +73,50 @@ public class SecurityConfig {
                         )
                 )
                 .exceptionHandling(exceptions ->
-                        exceptions.authenticationEntryPoint(
-                                (request, response, exception) ->
-                                        response.sendError(HttpServletResponse.SC_UNAUTHORIZED)
-                        )
+                        exceptions
+                                .authenticationEntryPoint(
+                                        (request, response, exception) -> {
+                                            Authentication authentication =
+                                                    SecurityContextHolder.getContext()
+                                                            .getAuthentication();
+                                            boolean authenticated =
+                                                    authentication != null
+                                                            && authentication.isAuthenticated()
+                                                            && !(authentication instanceof
+                                                            AnonymousAuthenticationToken);
+                                            String authorization =
+                                                    request.getHeader("Authorization");
+                                            boolean bearerHeaderPresent =
+                                                    authorization != null
+                                                            && authorization.startsWith("Bearer ");
+
+                                            LOGGER.warn(
+                                                    "Authentication required: method={} path={} bearerHeaderPresent={} authenticated={} errorType={}",
+                                                    request.getMethod(),
+                                                    request.getRequestURI(),
+                                                    bearerHeaderPresent,
+                                                    authenticated,
+                                                    exception.getClass().getSimpleName()
+                                            );
+                                            response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                                        }
+                                )
+                        .accessDeniedHandler((request, response, exception) -> {
+                            Authentication authentication =
+                                    SecurityContextHolder.getContext()
+                                            .getAuthentication();
+                            String authorities = authentication == null
+                                    ? "none"
+                                    : authentication.getAuthorities().toString();
+
+                            LOGGER.warn(
+                                    "Authorization denied: method={} path={} authorities={}",
+                                    request.getMethod(),
+                                    request.getRequestURI(),
+                                    authorities
+                            );
+                            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                        })
                 )
                 .authorizeHttpRequests(auth -> auth
 

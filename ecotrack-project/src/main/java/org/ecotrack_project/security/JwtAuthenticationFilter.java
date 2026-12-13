@@ -6,8 +6,9 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -21,6 +22,9 @@ import java.io.IOException;
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final Logger LOGGER =
+            LoggerFactory.getLogger(JwtAuthenticationFilter.class);
 
     private final JwtService jwtService;
     private final UsuarioDetailsServiceImpl usuarioDetailsService;
@@ -42,6 +46,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String token = authorization.substring(7);
 
+        if (token.isBlank()) {
+            registrarRechazo(request, "empty_bearer_token");
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         try {
             String username = jwtService.extraerUsername(token);
 
@@ -49,19 +59,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     .getAuthentication() == null) {
 
                 UserDetails userDetails = usuarioDetailsService.loadUserByUsername(username);
-                System.out.println("Usuario autenticado: " + userDetails.getUsername());
-                System.out.println("Autoridades: " + userDetails.getAuthorities());
-                System.out.println("Usuario habilitado: " + userDetails.isEnabled());
 
-                if (jwtService.validarToken(token, userDetails)) {
+                if (!userDetails.isEnabled()) {
+                    registrarRechazo(request, "account_disabled");
+                } else if (jwtService.validarToken(token, userDetails)) {
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     userDetails,
                                     null,
                                     userDetails.getAuthorities()
                             );
-
-                    System.out.println("Token válido: " + jwtService.validarToken(token, userDetails));
 
                     authentication.setDetails(
                             new WebAuthenticationDetailsSource()
@@ -70,12 +77,34 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
+                } else {
+                    registrarRechazo(request, "claims_or_username_mismatch");
                 }
             }
-        } catch (JwtException | UsernameNotFoundException exception) {
+        } catch (UsernameNotFoundException exception) {
             SecurityContextHolder.clearContext();
+            registrarRechazo(request, "user_not_found");
+        } catch (JwtException exception) {
+            SecurityContextHolder.clearContext();
+            LOGGER.warn(
+                    "JWT rejected: reason=token_validation_failed errorType={} method={} path={}",
+                    exception.getClass().getSimpleName(),
+                    request.getMethod(),
+                    request.getRequestURI()
+            );
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private void registrarRechazo(
+            HttpServletRequest request,
+            String reason) {
+        LOGGER.warn(
+                "JWT rejected: reason={} method={} path={}",
+                reason,
+                request.getMethod(),
+                request.getRequestURI()
+        );
     }
 }

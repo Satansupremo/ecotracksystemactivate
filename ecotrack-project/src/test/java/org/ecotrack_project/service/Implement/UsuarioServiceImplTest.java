@@ -258,6 +258,65 @@ class UsuarioServiceImplTest {
     }
 
     @Test
+    void actualizarSuperUsuarioNoPermiteCambiarElRolDeUnAdministrador() {
+        SuperUsuarioRequest request = crearSolicitudSuperUsuario();
+        UsuarioEntity administrador = UsuarioEntity.builder()
+                .idUsuario(7)
+                .rol(Rol.ADMINISTRADOR)
+                .build();
+        when(usuarioRepository.findById(7)).thenReturn(Optional.of(administrador));
+
+        ApiResponse<Integer> response =
+                usuarioService.actualizarSuperUsuario(7, request);
+
+        assertFalse(response.isSuccess());
+        assertEquals(
+                "No se puede cambiar el rol de una cuenta administradora.",
+                response.getMessage()
+        );
+        assertEquals(Rol.ADMINISTRADOR, administrador.getRol());
+        verify(usuarioRepository, never()).save(any(UsuarioEntity.class));
+    }
+
+    @Test
+    void cambiarEstadoUsuarioRechazaDesactivarAdministrador() {
+        UsuarioEntity administrador = UsuarioEntity.builder()
+                .idUsuario(7)
+                .rol(Rol.ADMINISTRADOR)
+                .estado(true)
+                .build();
+        when(usuarioRepository.findById(7)).thenReturn(Optional.of(administrador));
+
+        ApiResponse<String> response =
+                usuarioService.cambiarEstadoUsuario(7, false);
+
+        assertFalse(response.isSuccess());
+        assertEquals(
+                "No se puede desactivar una cuenta con rol Administrador.",
+                response.getMessage()
+        );
+        assertTrue(administrador.isEstado());
+        verify(usuarioRepository, never()).save(any(UsuarioEntity.class));
+    }
+
+    @Test
+    void cambiarEstadoUsuarioPermiteReactivarAdministrador() {
+        UsuarioEntity administrador = UsuarioEntity.builder()
+                .idUsuario(7)
+                .rol(Rol.ADMINISTRADOR)
+                .estado(false)
+                .build();
+        when(usuarioRepository.findById(7)).thenReturn(Optional.of(administrador));
+
+        ApiResponse<String> response =
+                usuarioService.cambiarEstadoUsuario(7, true);
+
+        assertTrue(response.isSuccess());
+        assertTrue(administrador.isEstado());
+        verify(usuarioRepository).save(administrador);
+    }
+
+    @Test
     void obtenerTokenAutenticaCredencialesYDevuelveJwt() {
         LoginRequest request = LoginRequest.builder()
                 .username("ana.perez")

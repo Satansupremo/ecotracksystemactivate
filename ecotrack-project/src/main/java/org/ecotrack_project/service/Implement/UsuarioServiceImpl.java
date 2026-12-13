@@ -219,6 +219,12 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public ApiResponse<Integer> actualizarSuperUsuario(int id, SuperUsuarioRequest request) {
         return usuarioRepository.findById(id).map(usuario -> {
+            if (usuario.getRol() == Rol.ADMINISTRADOR
+                    && request.getRol() != Rol.ADMINISTRADOR) {
+                return ApiResponse.<Integer>error(
+                        "No se puede cambiar el rol de una cuenta administradora."
+                );
+            }
             if (usuarioRepository.existsByUsernameAndIdUsuarioNot(request.getUsername(), id)) {
                 return ApiResponse.<Integer>error("El username ya está registrado");
             }
@@ -262,6 +268,12 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public ApiResponse<String> cambiarEstadoUsuario(int id, boolean nuevoEstado) {
         return usuarioRepository.findById(id).map(usuario -> {
+            if (usuario.getRol() == Rol.ADMINISTRADOR && !nuevoEstado) {
+                return ApiResponse.<String>error(
+                        "No se puede desactivar una cuenta con rol Administrador."
+                );
+            }
+
             usuario.setEstado(nuevoEstado);
             if (!nuevoEstado) {
                 usuario.setSituacion(SituacionUsuario.INACTIVO);
