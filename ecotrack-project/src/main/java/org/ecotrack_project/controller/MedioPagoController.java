@@ -34,8 +34,10 @@ public class MedioPagoController {
     }
 
     @GetMapping("/paginas")
-    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas() {
-        var response = medioPagoService.obtenerTotalPaginas();
+    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas(
+            @RequestParam(defaultValue = "") String busqueda) {
+
+        var response = medioPagoService.obtenerTotalPaginas(busqueda);
 
         if (response.isSuccess()) {
             return ResponseEntity.ok(response);
@@ -46,9 +48,10 @@ public class MedioPagoController {
 
     @GetMapping("/listar-paginado")
     public ResponseEntity<ApiResponse<List<MedioPagoResponse>>> listarMediosPagoPaginado(
-            @RequestParam(defaultValue = "0") int pagina) {
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "") String busqueda) {
 
-        var response = medioPagoService.listarMediosPago(pagina);
+        var response = medioPagoService.listarMediosPago(pagina, busqueda);
 
         if (response.isSuccess()) {
             return ResponseEntity.ok(response);

@@ -146,17 +146,19 @@ function renderizarSolicitudes(solicitudes) {
                 </span>
             </td>
             <td class="text-center">
-                <a href="/pages/solicitud/verSolicitudPendiente.html?id=${solicitud.idSolicitud}"
-                   class="btn btn-sm btn-accion-consultar me-1">
-                    <i class="bi bi-eye me-1"></i>
-                    Ver
-                </a>
+                <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+                    <a href="/pages/solicitud/verSolicitudPendiente.html?id=${solicitud.idSolicitud}"
+                       class="btn btn-sm btn-accion-consultar">
+                        <i class="bi bi-eye me-1"></i>
+                        Ver
+                    </a>
 
-                <a href="/pages/solicitud/asignarPagoInicial.html?id=${solicitud.idSolicitud}"
-                   class="btn btn-sm btn-accion-registrar">
-                    <i class="bi bi-cash-coin me-1"></i>
-                    Asignar pago inicial
-                </a>
+                    <a href="/pages/solicitud/asignarPagoInicial.html?id=${solicitud.idSolicitud}"
+                       class="btn btn-sm btn-accion-registrar">
+                        <i class="bi bi-cash-coin me-1"></i>
+                        Asignar pago inicial
+                    </a>
+                </div>
             </td>
         `;
 

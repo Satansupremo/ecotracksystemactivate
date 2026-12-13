@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </td>
 
                 <td>
-                    <div class="d-flex justify-content-center gap-2">
+                    <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
                         <a href="/pages/solicitud/confirmarPIE.html?id=${solicitud.idSolicitud}"
                             class="btn btn-success btn-sm btn-accion-confirmar">
                             <i class="bi bi-check-circle me-1"></i>

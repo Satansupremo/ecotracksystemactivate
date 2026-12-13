@@ -12,17 +12,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const descripcionRechazo = document.getElementById("descripcion-rechazo");
     const botonCancelar = document.getElementById("cancelar");
+    const botonAbrirModal = document.getElementById("btn-abrir-modal");
     const botonRechazar = document.getElementById("rechazar-pago");
+    const modalConfirmacion = new bootstrap.Modal(document.getElementById("modal-confirmacion"));
 
     if (!idSolicitud || !/^\d+$/.test(idSolicitud) || Number(idSolicitud) <= 0) {
         mostrarMensaje("El código de solicitud no es válido.", "danger");
-        botonRechazar.disabled = true;
+        botonAbrirModal.disabled = true;
         return;
     }
 
     botonCancelar.addEventListener("click", () => {
         window.location.href =
             "/pages/solicitud/gestionarSolicitudesPagoTotal.html";
+    });
+
+    botonAbrirModal.addEventListener("click", () => {
+        const descripcion = descripcionRechazo.value.trim();
+
+        if (!descripcion) {
+            mostrarMensaje("Debes ingresar el motivo del rechazo.", "danger");
+            return;
+        }
+
+        if (descripcion.length > 1000) {
+            mostrarMensaje("El motivo no puede superar los 1000 caracteres.", "danger");
+            return;
+        }
+
+        modalConfirmacion.show();
     });
 
     botonRechazar.addEventListener("click", rechazarPagoTotal);
@@ -108,18 +126,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const descripcion = descripcionRechazo.value.trim();
 
         if (!descripcion) {
-            mostrarMensaje("Debes ingresar el motivo del rechazo.", "warning");
+            mostrarMensaje("Debes ingresar el motivo del rechazo.", "danger");
             descripcionRechazo.focus();
             return;
         }
 
         if (descripcion.length > 1000) {
-            mostrarMensaje("El motivo no puede superar los 1000 caracteres.", "warning");
+            mostrarMensaje("El motivo no puede superar los 1000 caracteres.", "danger");
             descripcionRechazo.focus();
             return;
         }
 
-
+        modalConfirmacion.hide();
         botonRechazar.disabled = true;
         botonCancelar.disabled = true;
 
@@ -191,6 +209,7 @@ function formatearFecha(fecha) {
         const alerta = document.createElement("div");
         alerta.className = `alert alert-${tipo} alert-dismissible fade show`;
         alerta.setAttribute("role", "alert");
+        alerta.tabIndex = -1;
         alerta.textContent = mensaje;
 
         const botonCerrar = document.createElement("button");
@@ -201,5 +220,6 @@ function formatearFecha(fecha) {
 
         alerta.appendChild(botonCerrar);
         contenedor.appendChild(alerta);
+        alerta.focus();
     }
 });

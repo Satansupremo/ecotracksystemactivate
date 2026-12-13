@@ -88,9 +88,10 @@ public class CargaController {
     @GetMapping("/rendimiento/paginas")
     public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginasRendimiento(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fechaInicio,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fechaFin
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fechaFin,
+            @RequestParam(defaultValue = "") String busqueda
     ) {
-        var response = cargaService.obtenerTotalPaginasRendimiento(fechaInicio, fechaFin);
+        var response = cargaService.obtenerTotalPaginasRendimiento(fechaInicio, fechaFin, busqueda);
         return ResponseEntity.ok(response);
     }
 
@@ -98,9 +99,11 @@ public class CargaController {
     public ResponseEntity<ApiResponse<List<CantidadCargasResponse>>> obtenerRendimientoCargasPaginado(
             @PathVariable int pagina,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fechaInicio,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fechaFin
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime fechaFin,
+            @RequestParam(defaultValue = "") String busqueda
     ) {
-        var response = cargaService.obtenerRendimientoCargasPaginado(fechaInicio, fechaFin, pagina);
+        var response = cargaService.obtenerRendimientoCargasPaginado(
+                fechaInicio, fechaFin, pagina, busqueda);
         return ResponseEntity.ok(response);
     }
 }

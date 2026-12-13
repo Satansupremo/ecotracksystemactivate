@@ -26,17 +26,23 @@ public class VehiculoServiceImpl implements VehiculoService {
     private VehiculoRepository vehiculoRepository;
 
     @Override
-    public ApiResponse<Integer> obtenerTotalPaginas() {
-        long totalRegistros = vehiculoRepository.count();
-        int totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
+    public ApiResponse<Integer> obtenerTotalPaginas(String busqueda) {
+        int totalPaginas;
+        if (busqueda == null || busqueda.isBlank()) {
+            long totalRegistros = vehiculoRepository.count();
+            totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
+        } else {
+            Pageable pageable = PageRequest.of(0, Initialize.TAMANIO_PAGINA);
+            totalPaginas = obtenerPaginaVehiculos(busqueda, pageable).getTotalPages();
+        }
 
         return ApiResponse.success(totalPaginas, "Total de páginas obtenidas correctamente");
     }
 
     @Override
-    public ApiResponse<List<VehiculoResponse>> listarVehiculo(int pagina) {
+    public ApiResponse<List<VehiculoResponse>> listarVehiculo(int pagina, String busqueda) {
         Pageable pageable = PageRequest.of(pagina, Initialize.TAMANIO_PAGINA);
-        Page<VehiculoEntity> vehiculosPage = vehiculoRepository.findAll(pageable);
+        Page<VehiculoEntity> vehiculosPage = obtenerPaginaVehiculos(busqueda, pageable);
 
         List<VehiculoResponse> response = vehiculosPage.getContent()
                 .stream()
@@ -44,6 +50,27 @@ public class VehiculoServiceImpl implements VehiculoService {
                 .collect(Collectors.toList());
 
         return ApiResponse.success(response, "Lista obtenida correctamente");
+    }
+
+    private Page<VehiculoEntity> obtenerPaginaVehiculos(String busqueda, Pageable pageable) {
+        if (busqueda == null || busqueda.isBlank()) {
+            return vehiculoRepository.findAll(pageable);
+        }
+
+        String termino = busqueda.trim();
+        if (termino.matches("\\d+")) {
+            try {
+                int idVehiculo = Integer.parseInt(termino);
+                if (String.valueOf(idVehiculo).equals(termino) &&
+                        vehiculoRepository.existsById(idVehiculo)) {
+                    return vehiculoRepository.findByIdVehiculo(idVehiculo, pageable);
+                }
+            } catch (NumberFormatException ignored) {
+                // A long numeric search is treated as text, not as a vehicle ID.
+            }
+        }
+
+        return vehiculoRepository.buscarPorTexto(termino, pageable);
     }
 
     @Override

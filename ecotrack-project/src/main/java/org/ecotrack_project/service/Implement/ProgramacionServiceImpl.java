@@ -96,10 +96,10 @@ public class ProgramacionServiceImpl implements ProgramacionService {
             );
         }
 
-        LocalDate fechaMinima = LocalDate.now(ZoneId.of("America/Lima")).plusDays(1);
+        LocalDate fechaMinima = LocalDate.now(ZoneId.of("America/Lima"));
         if (fechaEjecucion.isBefore(fechaMinima)) {
             return ApiResponse.error(
-                    "La fecha de ejecución debe ser como mínimo el día siguiente a la fecha actual"
+                    "La fecha de ejecución no puede ser anterior a la fecha actual"
             );
         }
 
@@ -466,6 +466,12 @@ public class ProgramacionServiceImpl implements ProgramacionService {
     @Override
     @Transactional
     public ApiResponse<Integer> obtenerTotalProgramacionesEjecutadas() {
+        return obtenerTotalProgramacionesEjecutadas("");
+    }
+
+    @Override
+    @Transactional
+    public ApiResponse<Integer> obtenerTotalProgramacionesEjecutadas(String codigo) {
 
         Optional<UsuarioEntity> usuarioOptional = obtenerUsuarioAutenticado();
 
@@ -481,12 +487,9 @@ public class ProgramacionServiceImpl implements ProgramacionService {
             );
         }
 
-        List<EstadoProgramacion> estados = List.of(
-                EstadoProgramacion.EJECUTANDO,
-                EstadoProgramacion.POR_FINALIZAR
-        );
-
-        long total = programacionRepository.countByEstadoIn(estados);
+        long total = codigo == null || codigo.isBlank()
+                ? programacionRepository.countByEstadoIn(estadosEjecutadas())
+                : buscarProgramacionesEjecutadas(codigo, PageRequest.of(0, 1)).getTotalElements();
 
         return ApiResponse.success(
                 (int) total,
@@ -497,6 +500,12 @@ public class ProgramacionServiceImpl implements ProgramacionService {
     @Override
     @Transactional
     public ApiResponse<Integer> obtenerTotalPaginasProgramacionesEjecutadas() {
+        return obtenerTotalPaginasProgramacionesEjecutadas("");
+    }
+
+    @Override
+    @Transactional
+    public ApiResponse<Integer> obtenerTotalPaginasProgramacionesEjecutadas(String codigo) {
 
         Optional<UsuarioEntity> usuarioOptional = obtenerUsuarioAutenticado();
 
@@ -512,12 +521,9 @@ public class ProgramacionServiceImpl implements ProgramacionService {
             );
         }
 
-        List<EstadoProgramacion> estados = List.of(
-                EstadoProgramacion.EJECUTANDO,
-                EstadoProgramacion.POR_FINALIZAR
-        );
-
-        long total = programacionRepository.countByEstadoIn(estados);
+        long total = codigo == null || codigo.isBlank()
+                ? programacionRepository.countByEstadoIn(estadosEjecutadas())
+                : buscarProgramacionesEjecutadas(codigo, PageRequest.of(0, 1)).getTotalElements();
 
         int paginas = (int) Math.ceil(
                 (double) total / Initialize.TAMANIO_PAGINA
@@ -578,6 +584,13 @@ public class ProgramacionServiceImpl implements ProgramacionService {
     @Override
     @Transactional
     public ApiResponse<List<ProgramacionResponse>> listarProgramacionesEjecutadas(int pagina) {
+        return listarProgramacionesEjecutadas(pagina, "");
+    }
+
+    @Override
+    @Transactional
+    public ApiResponse<List<ProgramacionResponse>> listarProgramacionesEjecutadas(
+            int pagina, String codigo) {
 
         if (pagina < 0) {
             return ApiResponse.error("El número de página no es válido");
@@ -597,11 +610,6 @@ public class ProgramacionServiceImpl implements ProgramacionService {
             );
         }
 
-        List<EstadoProgramacion> estados = List.of(
-                EstadoProgramacion.EJECUTANDO,
-                EstadoProgramacion.POR_FINALIZAR
-        );
-
         Pageable pageable = PageRequest.of(
                 pagina,
                 Initialize.TAMANIO_PAGINA,
@@ -612,7 +620,7 @@ public class ProgramacionServiceImpl implements ProgramacionService {
         );
 
         Page<ProgramacionEntity> programaciones =
-                programacionRepository.findByEstadoIn(estados, pageable);
+                buscarProgramacionesEjecutadas(codigo, pageable);
 
         List<ProgramacionResponse> respuestas = programaciones
                 .getContent()
@@ -623,6 +631,29 @@ public class ProgramacionServiceImpl implements ProgramacionService {
         return ApiResponse.success(
                 respuestas,
                 "Programaciones ejecutadas obtenidas correctamente"
+        );
+    }
+
+    private List<EstadoProgramacion> estadosEjecutadas() {
+        return List.of(
+                EstadoProgramacion.EJECUTANDO,
+                EstadoProgramacion.POR_FINALIZAR
+        );
+    }
+
+    private Page<ProgramacionEntity> buscarProgramacionesEjecutadas(
+            String codigo,
+            Pageable pageable
+    ) {
+        List<EstadoProgramacion> estados = estadosEjecutadas();
+        if (codigo == null || codigo.isBlank()) {
+            return programacionRepository.findByEstadoIn(estados, pageable);
+        }
+
+        return programacionRepository.buscarEjecutadasPorCodigo(
+                estados,
+                codigo.trim(),
+                pageable
         );
     }
 

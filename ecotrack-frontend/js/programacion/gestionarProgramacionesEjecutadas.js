@@ -7,6 +7,8 @@ let paginaActual = Number(sessionStorage.getItem(CLAVE_PAGINA)) || 0;
 let totalProgramaciones = 0;
 let totalPaginas = 0;
 let programaciones = [];
+let temporizadorFiltro;
+let solicitudCargaActual = 0;
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -39,28 +41,41 @@ document.addEventListener("DOMContentLoaded", async () => {
     ocultarPantallaCarga();
 });
 
-async function cargarProgramaciones() {
-
-    mostrarMensaje("", "");
+async function cargarProgramaciones(conservarTabla = false, limpiarAviso = true) {
+    const idSolicitud = ++solicitudCargaActual;
+    if (limpiarAviso) {
+        mostrarMensaje("", "");
+    }
     const tabla = document.getElementById("tablaProgramaciones");
-    tabla.innerHTML = `
-        <tr>
-            <td colspan="8" class="text-center text-secondary py-4">
-                <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
-                Cargando programaciones...
-            </td>
-        </tr>
-    `;
+    tabla.classList.toggle("tabla-cargando", conservarTabla);
+    tabla.setAttribute("aria-busy", "true");
+
+    if (!conservarTabla) {
+        tabla.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center text-secondary py-4">
+                    <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
+                    Cargando programaciones...
+                </td>
+            </tr>
+        `;
+    }
 
     try {
+        const codigo = document.getElementById("buscarProgramacion").value.trim();
+        const parametros = new URLSearchParams({ codigo });
 
         const [respuestaTotal, respuestaPaginas] = await Promise.all([
-            fetchAutenticado(`${API_URL}/total`),
-            fetchAutenticado(`${API_URL}/paginas`)
+            fetchAutenticado(`${API_URL}/total?${parametros.toString()}`),
+            fetchAutenticado(`${API_URL}/paginas?${parametros.toString()}`)
         ]);
 
         const resultadoTotal = await respuestaTotal.json();
         const resultadoPaginas = await respuestaPaginas.json();
+
+        if (idSolicitud !== solicitudCargaActual) {
+            return true;
+        }
 
         if (!respuestaTotal.ok || !resultadoTotal.success) {
             throw new Error(resultadoTotal.message || "No se pudo obtener el total de programaciones.");
@@ -70,8 +85,8 @@ async function cargarProgramaciones() {
             throw new Error(resultadoPaginas.message || "No se pudo obtener la cantidad de páginas.");
         }
 
-        totalProgramaciones = resultadoTotal.data;
-        totalPaginas = resultadoPaginas.data;
+        totalProgramaciones = Number(resultadoTotal.data) || 0;
+        totalPaginas = Number(resultadoPaginas.data) || 0;
 
         document.getElementById("totalProgramaciones").textContent =
             `Total: ${totalProgramaciones}`;
@@ -80,7 +95,7 @@ async function cargarProgramaciones() {
             programaciones = [];
             renderizarProgramaciones();
             renderizarPaginacion();
-            return;
+            return true;
         }
 
         if (paginaActual >= totalPaginas) {
@@ -89,22 +104,31 @@ async function cargarProgramaciones() {
 
         sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
 
+        parametros.set("pagina", paginaActual);
         const respuestaLista = await fetchAutenticado(
-            `${API_URL}/listar?pagina=${paginaActual}`
+            `${API_URL}/listar?${parametros.toString()}`
         );
 
         const resultadoLista = await respuestaLista.json();
+
+        if (idSolicitud !== solicitudCargaActual) {
+            return true;
+        }
 
         if (!respuestaLista.ok || !resultadoLista.success) {
             throw new Error(resultadoLista.message || "No se pudieron obtener las programaciones.");
         }
 
-        programaciones = resultadoLista.data || [];
+        programaciones = Array.isArray(resultadoLista.data) ? resultadoLista.data : [];
 
         renderizarProgramaciones();
         renderizarPaginacion();
+        return true;
 
     } catch (error) {
+        if (idSolicitud !== solicitudCargaActual) {
+            return true;
+        }
 
         mostrarMensaje(error.message, "danger");
 
@@ -116,6 +140,12 @@ async function cargarProgramaciones() {
             </tr>
         `;
         renderizarPaginacion();
+        return false;
+    } finally {
+        if (idSolicitud === solicitudCargaActual) {
+            tabla.classList.remove("tabla-cargando");
+            tabla.setAttribute("aria-busy", "false");
+        }
     }
 }
 
@@ -124,13 +154,17 @@ function renderizarProgramaciones() {
     const tbody = document.getElementById("tablaProgramaciones");
 
     if (programaciones.length === 0) {
+        const tieneBusqueda = document.getElementById("buscarProgramacion").value.trim() !== "";
         tbody.innerHTML = `
             <tr>
                 <td colspan="8" class="text-center text-muted py-4">
-                    No hay programaciones registradas en esta página.
+                    ${tieneBusqueda
+                        ? "No se encontraron programaciones con ese código."
+                        : "No hay programaciones registradas en esta página."}
                 </td>
             </tr>
         `;
+        animarResultadoTabla(tbody);
         return;
     }
 
@@ -186,6 +220,7 @@ function renderizarProgramaciones() {
             </tr>
         `;
     }).join("");
+    animarResultadoTabla(tbody);
 }
 
 function renderizarPaginacion() {
@@ -211,57 +246,48 @@ async function cambiarPagina(pagina) {
         return;
     }
 
+    const paginaAnterior = paginaActual;
     paginaActual = pagina;
     sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
 
-    mostrarPantallaCarga();
-    await cargarProgramaciones();
-    ocultarPantallaCarga();
+    if (!await cargarProgramaciones(true)) {
+        paginaActual = paginaAnterior;
+        sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        renderizarPaginacion();
+    }
 }
 
 function filtrarProgramaciones() {
-
-    const codigo = document.getElementById("buscarProgramacion").value.trim();
-
-    const filtradas = codigo === ""
-        ? programaciones
-        : programaciones.filter(programacion =>
-            String(programacion.idProgramacion).includes(codigo)
-        );
-
-    const listaOriginal = programaciones;
-
-    programaciones = filtradas;
-    renderizarProgramaciones();
-    programaciones = listaOriginal;
-    animarResultadoFiltro();
+    clearTimeout(temporizadorFiltro);
+    temporizadorFiltro = setTimeout(() => {
+        paginaActual = 0;
+        sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        cargarProgramaciones(true);
+    }, 250);
 }
 
 function limpiarBusqueda() {
-
+    clearTimeout(temporizadorFiltro);
     document.getElementById("buscarProgramacion").value = "";
-
-    filtrarProgramaciones();
+    paginaActual = 0;
+    sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+    cargarProgramaciones(true);
 }
 
-function animarResultadoFiltro() {
-    const tabla = document.getElementById("tablaProgramaciones");
-
-    if (
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        typeof tabla.animate !== "function"
-    ) {
+function animarResultadoTabla(tabla) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof tabla.animate !== "function") {
         return;
     }
 
     tabla.animate(
         [
-            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 0.78, transform: "translateY(3px)" },
             { opacity: 1, transform: "translateY(0)" }
         ],
         {
-            duration: 180,
-            easing: "ease-out"
+            duration: 260,
+            easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
         }
     );
 }
@@ -270,24 +296,6 @@ function verSalidas(idProgramacion) {
 
     window.location.href =
         `gestionarSalidasProgramacion.html?idProgramacion=${idProgramacion}`;
-}
-
-function mostrarPantallaCarga() {
-    let pantalla = document.getElementById("pantalla-carga");
-
-    if (!pantalla) {
-        pantalla = document.createElement("div");
-        pantalla.id = "pantalla-carga";
-        pantalla.innerHTML = `
-            <div class="spinner-border text-danger" role="status">
-                <span class="visually-hidden">Cargando...</span>
-            </div>
-            <p class="mt-3 text-secondary fw-semibold">Cargando...</p>
-        `;
-        document.body.appendChild(pantalla);
-    }
-
-    pantalla.classList.remove("oculto");
 }
 
 function ocultarPantallaCarga() {

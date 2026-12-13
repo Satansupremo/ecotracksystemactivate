@@ -25,6 +25,8 @@ let idUsuarioEnEdicion = null;
 let modalUsuario;
 let modalConfirmarEstado;
 let usuarioPendienteEstado = null;
+let temporizadorFiltroUsuarios;
+let cargaUsuariosActual = 0;
 
 document.addEventListener("DOMContentLoaded", async () => {
     if (!verificarRolPermitido(["ADMINISTRADOR"])) {
@@ -56,6 +58,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function cargarUsuarios(limpiarMensaje = true, conservarTabla = false) {
+    const idCarga = ++cargaUsuariosActual;
     if (limpiarMensaje) {
         mostrarMensaje("", "");
     }
@@ -76,8 +79,16 @@ async function cargarUsuarios(limpiarMensaje = true, conservarTabla = false) {
     }
 
     try {
-        const respuestaPaginas = await fetchAutenticado(`${API_URL}/total-paginas`);
+        const busqueda = document.getElementById("buscarUsuario").value.trim();
+        const parametros = new URLSearchParams({ busqueda });
+        const respuestaPaginas = await fetchAutenticado(
+            `${API_URL}/total-paginas?${parametros.toString()}`
+        );
         const resultadoPaginas = await respuestaPaginas.json();
+
+        if (idCarga !== cargaUsuariosActual) {
+            return true;
+        }
 
         if (!respuestaPaginas.ok || !resultadoPaginas.success) {
             throw new Error(resultadoPaginas.message || "No se pudo obtener la cantidad de páginas.");
@@ -97,8 +108,14 @@ async function cargarUsuarios(limpiarMensaje = true, conservarTabla = false) {
         }
 
         sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
-        const respuestaLista = await fetchAutenticado(`${API_URL}/listar/${paginaActual}`);
+        const respuestaLista = await fetchAutenticado(
+            `${API_URL}/listar/${paginaActual}?${parametros.toString()}`
+        );
         const resultadoLista = await respuestaLista.json();
+
+        if (idCarga !== cargaUsuariosActual) {
+            return true;
+        }
 
         if (!respuestaLista.ok || !resultadoLista.success) {
             throw new Error(resultadoLista.message || "No se pudieron cargar los empleados.");
@@ -109,6 +126,10 @@ async function cargarUsuarios(limpiarMensaje = true, conservarTabla = false) {
         renderizarPaginacion();
         return true;
     } catch (error) {
+        if (idCarga !== cargaUsuariosActual) {
+            return true;
+        }
+
         mostrarMensaje(error.message || "Ocurrió un error al cargar los empleados.", "danger");
         tabla.innerHTML = `
             <tr>
@@ -120,30 +141,19 @@ async function cargarUsuarios(limpiarMensaje = true, conservarTabla = false) {
         document.getElementById("totalUsuarios").textContent = "Empleados en página: 0";
         return false;
     } finally {
-        tabla.classList.remove("tabla-cargando");
-        tabla.setAttribute("aria-busy", "false");
+        if (idCarga === cargaUsuariosActual) {
+            tabla.classList.remove("tabla-cargando");
+            tabla.setAttribute("aria-busy", "false");
+        }
     }
 }
 
 function renderizarUsuarios() {
     const tbody = document.getElementById("tablaUsuarios");
     const busqueda = document.getElementById("buscarUsuario").value.trim().toLowerCase();
-    const esBusquedaPorCodigo = /^\d+$/.test(busqueda);
-    const filtrados = usuarios.filter(usuario => {
-        if (esBusquedaPorCodigo) {
-            return String(usuario.idUsuario) === busqueda;
-        }
-
-        return [
-            usuario.nombre,
-            usuario.apellido,
-            usuario.username,
-            usuario.correo,
-            usuario.dni,
-            ROLES[usuario.rol] || usuario.rol,
-            SITUACIONES[usuario.situacion] || usuario.situacion
-        ].some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
-    });
+    const filtrados = usuarios.filter(usuario =>
+        coincideConBusqueda(usuario, busqueda)
+    );
 
     document.getElementById("totalUsuarios").textContent =
         `Empleados en página: ${filtrados.length}`;
@@ -238,12 +248,42 @@ async function cambiarPagina(pagina) {
 }
 
 function filtrarUsuarios() {
-    renderizarUsuarios();
+    clearTimeout(temporizadorFiltroUsuarios);
+    temporizadorFiltroUsuarios = setTimeout(() => {
+        paginaActual = 0;
+        sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        cargarUsuarios(true, true);
+    }, 250);
+}
+
+function coincideConBusqueda(usuario, busqueda) {
+    if (!busqueda) {
+        return true;
+    }
+
+    if (/^\d+$/.test(busqueda)) {
+        return String(usuario.idUsuario) === busqueda ||
+            String(usuario.dni ?? "").includes(busqueda);
+    }
+
+    return [
+        `${usuario.nombre ?? ""} ${usuario.apellido ?? ""}`,
+        usuario.nombre,
+        usuario.apellido,
+        usuario.username,
+        usuario.correo,
+        usuario.dni,
+        ROLES[usuario.rol] || usuario.rol,
+        SITUACIONES[usuario.situacion] || usuario.situacion
+    ].some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
 }
 
 function limpiarBusqueda() {
+    clearTimeout(temporizadorFiltroUsuarios);
     document.getElementById("buscarUsuario").value = "";
-    renderizarUsuarios();
+    paginaActual = 0;
+    sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+    cargarUsuarios(true, true);
 }
 
 function manejarAccionTabla(event) {
@@ -269,10 +309,10 @@ function abrirFormularioNuevo() {
     limpiarFormulario();
     idUsuarioEnEdicion = null;
     document.getElementById("password").required = true;
-    document.getElementById("tituloModalUsuario").textContent = "Crear empleado";
+    document.getElementById("tituloModalUsuario").textContent = "Añadir empleado";
     document.getElementById("ayudaPassword").textContent = "Debe tener al menos 8 caracteres.";
     document.getElementById("btnGuardarUsuario").innerHTML =
-        '<i class="bi bi-check-circle me-1"></i> Crear empleado';
+        '<i class="bi bi-check-circle me-1"></i> Añadir empleado';
     modalUsuario.show();
 }
 
@@ -367,17 +407,9 @@ function actualizarUsuarioEnListado(id, cambios) {
 
     Object.assign(usuario, cambios);
     const busqueda = document.getElementById("buscarUsuario").value.trim().toLowerCase();
-    const coincide = [
-        usuario.nombre,
-        usuario.apellido,
-        usuario.username,
-        usuario.correo,
-        usuario.dni,
-        ROLES[usuario.rol] || usuario.rol,
-        SITUACIONES[usuario.situacion] || usuario.situacion
-    ].some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
+    const coincide = coincideConBusqueda(usuario, busqueda);
 
-    if (busqueda && !/^\d+$/.test(busqueda) && !coincide) {
+    if (busqueda && !coincide) {
         renderizarUsuarios();
         return;
     }
@@ -544,10 +576,10 @@ function animarResultadoTabla(tabla) {
 
     tabla.animate(
         [
-            { opacity: 0.55, transform: "translateY(5px)" },
+            { opacity: 0.78, transform: "translateY(3px)" },
             { opacity: 1, transform: "translateY(0)" }
         ],
-        { duration: 180, easing: "ease-out" }
+        { duration: 260, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
     );
 }
 

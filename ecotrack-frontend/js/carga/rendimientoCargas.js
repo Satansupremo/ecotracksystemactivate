@@ -50,7 +50,8 @@ function leerFiltrosFormulario() {
 
     return {
         fechaInicio: `${fechaInicio}T00:00:00`,
-        fechaFin: `${fechaFin}T23:59:59.999999999`
+        fechaFin: `${fechaFin}T23:59:59.999999999`,
+        busqueda: document.getElementById("buscarTransportista").value.trim()
     };
 }
 
@@ -70,14 +71,6 @@ async function cargarRendimiento() {
     mostrarCargaTabla(true);
     mostrarMensaje("", "");
     tbody.setAttribute("aria-busy", "true");
-    /*tbody.innerHTML = `
-        <tr>
-            <td colspan="5" class="text-center text-secondary py-4">
-                <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
-                Consultando rendimiento...
-            </td>
-        </tr>
-    `;*/
 
     try {
         const parametros = new URLSearchParams(filtrosAplicados);
@@ -123,7 +116,8 @@ async function cargarRendimiento() {
                 </td>
             </tr>
         `;
-        document.getElementById("totalEmpleados").textContent = "Empleados: 0";
+        animarResultadoTabla(tbody);
+        document.getElementById("totalTransportistas").textContent = "Transportistas: 0";
         totalPaginas = 0;
         renderizarPaginacion();
     } finally {
@@ -135,12 +129,12 @@ async function cargarRendimiento() {
     }
 }
 
-function renderizarRendimiento(empleados) {
+function renderizarRendimiento(transportistas) {
     const tbody = document.getElementById("tablaRendimiento");
-    document.getElementById("totalEmpleados").textContent =
-        `Empleados en página: ${empleados.length}`;
+    document.getElementById("totalTransportistas").textContent =
+        `Transportistas en página: ${transportistas.length}`;
 
-    if (empleados.length === 0) {
+    if (transportistas.length === 0) {
         tbody.innerHTML = `
             <tr>
                 <td colspan="5" class="text-center text-muted py-5">
@@ -148,27 +142,34 @@ function renderizarRendimiento(empleados) {
                 </td>
             </tr>
         `;
+        animarResultadoTabla(tbody);
         return;
     }
 
-    tbody.innerHTML = empleados.map(empleado => `
+    tbody.innerHTML = transportistas.map(transportista => `
         <tr>
-            <td class="fw-semibold">${Number(empleado.idEmpleado)}</td>
-            <td>${escaparHTML(empleado.nombreCompleto)}</td>
-            <td>${escaparHTML(empleado.dni)}</td>
-            <td>${escaparHTML(formatearRol(empleado.rol))}</td>
-            <td class="text-end fw-semibold">${Number(empleado.totalCargas) || 0}</td>
+            <td class="fw-semibold">${Number(transportista.idEmpleado)}</td>
+            <td>${escaparHTML(transportista.nombreCompleto)}</td>
+            <td>${escaparHTML(transportista.dni)}</td>
+            <td>${escaparHTML(formatearRol(transportista.rol))}</td>
+            <td class="text-end fw-semibold">${Number(transportista.totalCargas) || 0}</td>
         </tr>
     `).join("");
+    animarResultadoTabla(tbody);
 }
 
 function renderizarPaginacion() {
     document.getElementById("informacionPagina").textContent =
         `Página ${totalPaginas === 0 ? 0 : paginaActual + 1} de ${totalPaginas}`;
-    document.getElementById("pagina-anterior").disabled =
+    const anteriorDeshabilitado =
         cargando || totalPaginas <= 1 || paginaActual === 0;
-    document.getElementById("pagina-siguiente").disabled =
+    const siguienteDeshabilitado =
         cargando || totalPaginas <= 1 || paginaActual >= totalPaginas - 1;
+
+    document.getElementById("pagina-anterior").disabled = anteriorDeshabilitado;
+    document.getElementById("pagina-siguiente").disabled = siguienteDeshabilitado;
+    document.getElementById("item-anterior").classList.toggle("disabled", anteriorDeshabilitado);
+    document.getElementById("item-siguiente").classList.toggle("disabled", siguienteDeshabilitado);
 }
 
 async function cambiarPagina(pagina) {
@@ -218,9 +219,24 @@ function mostrarCargaTabla(mostrar) {
     const contenedor = document.getElementById("contenedorTabla");
     const indicador = document.getElementById("cargaTabla");
 
-    contenedor.style.opacity = mostrar ? "0.65" : "1";
+    contenedor.style.opacity = mostrar ? "0.82" : "1";
     contenedor.style.transition = "opacity 0.25s ease";
 
     indicador.classList.toggle("d-none", !mostrar);
     indicador.classList.toggle("d-flex", mostrar);
+}
+
+function animarResultadoTabla(tabla) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof tabla.animate !== "function") {
+        return;
+    }
+
+    tabla.animate(
+        [
+            { opacity: 0.78, transform: "translateY(3px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ],
+        { duration: 260, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+    );
 }

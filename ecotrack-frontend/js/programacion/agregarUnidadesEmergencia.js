@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const API_URL = window.API_BASE_URL + "/reserva-unidad";
+    const API_PROGRAMACION = window.API_BASE_URL + "/programacion";
 
     const parametros = new URLSearchParams(window.location.search);
     const idProgramacion = parametros.get("id");
@@ -121,6 +122,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         modalLiberacion.show();
     });
 
+    await cargarDetalleProgramacion();
     await cargarReservas();
 
     async function reservarUnidad() {
@@ -220,6 +222,43 @@ document.addEventListener("DOMContentLoaded", async () => {
         } finally {
 
             btnActualizar.disabled = false;
+
+        }
+    }
+
+    async function cargarDetalleProgramacion() {
+
+        try {
+
+            const respuesta = await fetchAutenticado(
+                `${API_PROGRAMACION}/mis-programaciones/${idProgramacion}/detalle`
+            );
+
+            const resultado = await leerRespuesta(
+                respuesta,
+                "Detalle de programación"
+            );
+
+            if (!respuesta.ok || !resultado.success) {
+                throw new Error(
+                    resultado.message || "No se pudo cargar el detalle de la programación."
+                );
+            }
+
+            const programacion = resultado.data;
+
+            document.getElementById("id-solicitud").textContent =
+                programacion.idSolicitud ?? "-";
+
+            document.getElementById("fecha-ejecucion").textContent =
+                formatearFecha(programacion.fechaEjecucion);
+
+            document.getElementById("titulo-solicitud").textContent =
+                programacion.tituloSolicitud ?? "-";
+
+        } catch (error) {
+
+            mostrarMensaje(error.message, "danger");
 
         }
     }
@@ -561,6 +600,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         return Number(valor).toLocaleString("es-PE");
+    }
+
+    function formatearFecha(fecha) {
+
+        if (!fecha) {
+            return "-";
+        }
+
+        const partes = String(fecha).split("T")[0].split("-");
+
+        if (partes.length !== 3) {
+            return String(fecha);
+        }
+
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
     async function leerRespuesta(respuesta, nombre) {

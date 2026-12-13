@@ -23,6 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let solicitudCargada = false;
     let fechaConsultada = null;
 
+    const hoy = obtenerFechaLocalISO();
+    campoFecha.min = hoy;
+
     botonProgramar.disabled = true;
 
     // VALIDAR ID DE SOLICITUD
@@ -457,6 +460,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return fechaValidada.getFullYear() === anio &&
             fechaValidada.getMonth() === mes - 1 &&
             fechaValidada.getDate() === dia;
+
+    }
+
+    function obtenerFechaLocalISO() {
+
+        const ahora = new Date();
+        const anio = ahora.getFullYear();
+        const mes = String(ahora.getMonth() + 1).padStart(2, "0");
+        const dia = String(ahora.getDate()).padStart(2, "0");
+
+        return `${anio}-${mes}-${dia}`;
 
     }
 

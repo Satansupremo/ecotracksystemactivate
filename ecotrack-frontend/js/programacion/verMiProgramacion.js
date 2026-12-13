@@ -490,7 +490,7 @@ function renderizarUnidades(unidades) {
                     : esVolquete
                         ? `
                         <button type="button"
-                                class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                class="btn btn-sm btn-outline-danger d-inline-flex align-items-center text-nowrap px-3"
                                 data-registrar-salida="${Number(unidad.idDetalle)}">
                             <i class="bi bi-box-arrow-up-right me-1"></i>
                             Registrar salida

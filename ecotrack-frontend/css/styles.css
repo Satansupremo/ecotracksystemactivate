@@ -96,7 +96,7 @@
 }
 
 .pagina-gestion-catalogo .tabla-gestion-catalogo .columna-medio-descripcion {
-    width: 40%;
+    width: 35%;
 }
 
 .pagina-gestion-catalogo .tabla-gestion-catalogo .columna-cuenta {
@@ -111,16 +111,23 @@
     width: 20%;
 }
 
+.pagina-gestion-medios-pago .tabla-gestion-catalogo .columna-codigo {
+    width: 12%;
+    white-space: nowrap;
+}
+
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-codigo {
-    width: 6%;
+    width: 10%;
+    white-space: nowrap;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-placa {
     width: 11%;
+    white-space: nowrap;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-descripcion {
-    width: 19%;
+    width: 16%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-tipo {
@@ -140,7 +147,7 @@
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .columna-acciones {
-    width: 13%;
+    width: 12%;
 }
 
 .pagina-gestion-vehiculos .tabla-gestion-catalogo .catalogo-capacidad-libras {
@@ -152,11 +159,12 @@
 }
 
 .pagina-gestion-usuarios .tabla-gestion-catalogo .columna-usuario-codigo {
-    width: 6%;
+    width: 8%;
+    white-space: nowrap;
 }
 
 .pagina-gestion-usuarios .tabla-gestion-catalogo .columna-usuario-nombre {
-    width: 18%;
+    width: 16%;
 }
 
 .pagina-gestion-usuarios .tabla-gestion-catalogo .columna-usuario-contacto {
@@ -196,7 +204,18 @@
 }
 
 .pagina-gestion-catalogo .tabla-gestion-catalogo-body.tabla-cargando {
-    opacity: 0.45;
+    opacity: 0.78;
+    pointer-events: none;
+}
+
+#tablaProgramaciones,
+#tablaSalidas {
+    transition: opacity 0.2s ease;
+}
+
+#tablaProgramaciones.tabla-cargando,
+#tablaSalidas.tabla-cargando {
+    opacity: 0.78;
     pointer-events: none;
 }
 

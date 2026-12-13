@@ -7,6 +7,7 @@ import org.ecotrack_project.dto.response.ApiResponse;
 import org.ecotrack_project.entity.UsuarioEntity;
 import org.ecotrack_project.enums.Rol;
 import org.ecotrack_project.enums.SituacionUsuario;
+import org.ecotrack_project.initialize.Initialize;
 import org.ecotrack_project.repository.UsuarioRepository;
 import org.ecotrack_project.security.JwtService;
 import org.ecotrack_project.security.UsuarioDetails;
@@ -16,6 +17,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
@@ -23,6 +26,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -50,6 +54,20 @@ class UsuarioServiceImplTest {
 
     @InjectMocks
     private UsuarioServiceImpl usuarioService;
+
+    @Test
+    void obtenerTotalPaginasCuentaCoincidenciasDeTodaLaBusquedaDeEmpleados() {
+        Initialize.TAMANIO_PAGINA = 7;
+        var pageable = PageRequest.of(0, Initialize.TAMANIO_PAGINA);
+        when(usuarioRepository.buscarEmpleados("712", Rol.USUARIO, pageable))
+                .thenReturn(new PageImpl<>(List.of(), pageable, 1));
+
+        var response = usuarioService.obtenerTotalPaginas("712");
+
+        assertTrue(response.isSuccess());
+        assertEquals(1, response.getData());
+        verify(usuarioRepository).buscarEmpleados("712", Rol.USUARIO, pageable);
+    }
 
     @Test
     void registrarCuentaGuardaUsuarioConPasswordEncriptadaYRolDeUsuario() {

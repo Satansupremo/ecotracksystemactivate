@@ -9,6 +9,8 @@ let idVehiculoEnEdicion = null;
 let modalVehiculo;
 let modalConfirmarEstado;
 let vehiculoPendienteEstado = null;
+let temporizadorFiltroVehiculos;
+let cargaVehiculosActual = 0;
 
 document.addEventListener("DOMContentLoaded", async () => {
     if (!verificarRolPermitido(["ADMINISTRADOR"])) {
@@ -40,6 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
+    const idCarga = ++cargaVehiculosActual;
     if (limpiarMensaje) {
         mostrarMensaje("", "");
     }
@@ -59,8 +62,16 @@ async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
     }
 
     try {
-        const respuestaPaginas = await fetchAutenticado(`${API_URL}/paginas`);
+        const busqueda = document.getElementById("buscarVehiculo").value.trim();
+        const parametros = new URLSearchParams({ busqueda });
+        const respuestaPaginas = await fetchAutenticado(
+            `${API_URL}/paginas?${parametros.toString()}`
+        );
         const resultadoPaginas = await respuestaPaginas.json();
+
+        if (idCarga !== cargaVehiculosActual) {
+            return true;
+        }
 
         if (!respuestaPaginas.ok || !resultadoPaginas.success) {
             throw new Error(resultadoPaginas.message || "No se pudo obtener la cantidad de páginas.");
@@ -80,10 +91,15 @@ async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
         }
 
         sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        parametros.set("pagina", paginaActual);
         const respuestaLista = await fetchAutenticado(
-            `${API_URL}/listar?pagina=${paginaActual}`
+            `${API_URL}/listar?${parametros.toString()}`
         );
         const resultadoLista = await respuestaLista.json();
+
+        if (idCarga !== cargaVehiculosActual) {
+            return true;
+        }
 
         if (!respuestaLista.ok || !resultadoLista.success) {
             throw new Error(resultadoLista.message || "No se pudieron cargar los vehículos.");
@@ -94,6 +110,10 @@ async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
         renderizarPaginacion();
         return true;
     } catch (error) {
+        if (idCarga !== cargaVehiculosActual) {
+            return true;
+        }
+
         mostrarMensaje(error.message || "Ocurrió un error al cargar los vehículos.", "danger");
         tabla.innerHTML = `
             <tr>
@@ -105,23 +125,21 @@ async function cargarVehiculos(limpiarMensaje = true, conservarTabla = false) {
         document.getElementById("totalVehiculos").textContent = "Vehículos en página: 0";
         return false;
     } finally {
-        tabla.classList.remove("tabla-cargando");
-        tabla.setAttribute("aria-busy", "false");
+        if (idCarga === cargaVehiculosActual) {
+            tabla.classList.remove("tabla-cargando");
+            tabla.setAttribute("aria-busy", "false");
+        }
     }
 }
 
 function renderizarVehiculos() {
     const tbody = document.getElementById("tablaVehiculos");
     const busqueda = document.getElementById("buscarVehiculo").value.trim().toLowerCase();
-    const esBusquedaPorCodigo = /^\d+$/.test(busqueda);
-    const filtrados = vehiculos.filter(vehiculo => {
-        if (esBusquedaPorCodigo) {
-            return String(vehiculo.idVehiculo) === busqueda;
-        }
-
-        return [vehiculo.placa, vehiculo.marca, vehiculo.modelo, vehiculo.tipo]
-            .some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
-    });
+    const codigoExiste = /^\d+$/.test(busqueda) &&
+        vehiculos.some(vehiculo => String(vehiculo.idVehiculo) === busqueda);
+    const filtrados = vehiculos.filter(vehiculo =>
+        coincideConBusquedaVehiculo(vehiculo, busqueda, codigoExiste)
+    );
 
     document.getElementById("totalVehiculos").textContent =
         `Vehículos en página: ${filtrados.length}`;
@@ -212,12 +230,33 @@ async function cambiarPagina(pagina) {
 }
 
 function filtrarVehiculos() {
-    renderizarVehiculos();
+    clearTimeout(temporizadorFiltroVehiculos);
+    temporizadorFiltroVehiculos = setTimeout(() => {
+        paginaActual = 0;
+        sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        cargarVehiculos(true, true);
+    }, 250);
+}
+
+function coincideConBusquedaVehiculo(vehiculo, busqueda, codigoPrioritario = false) {
+    if (!busqueda) {
+        return true;
+    }
+
+    if (codigoPrioritario) {
+        return String(vehiculo.idVehiculo) === busqueda;
+    }
+
+    return [vehiculo.placa, vehiculo.marca, vehiculo.modelo, vehiculo.tipo]
+        .some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
 }
 
 function limpiarBusqueda() {
+    clearTimeout(temporizadorFiltroVehiculos);
     document.getElementById("buscarVehiculo").value = "";
-    renderizarVehiculos();
+    paginaActual = 0;
+    sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+    cargarVehiculos(true, true);
 }
 
 function manejarAccionTabla(event) {
@@ -320,10 +359,11 @@ function actualizarVehiculoEnListado(id, cambios) {
 
     Object.assign(vehiculo, cambios);
     const busqueda = document.getElementById("buscarVehiculo").value.trim().toLowerCase();
-    const coincide = [vehiculo.placa, vehiculo.marca, vehiculo.modelo, vehiculo.tipo]
-        .some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
+    const codigoExiste = /^\d+$/.test(busqueda) &&
+        vehiculos.some(item => String(item.idVehiculo) === busqueda);
+    const coincide = coincideConBusquedaVehiculo(vehiculo, busqueda, codigoExiste);
 
-    if (busqueda && !/^\d+$/.test(busqueda) && !coincide) {
+    if (busqueda && !coincide) {
         renderizarVehiculos();
         return;
     }
@@ -525,12 +565,12 @@ function animarResultadoTabla(tabla) {
 
     tabla.animate(
         [
-            { opacity: 0.55, transform: "translateY(5px)" },
+            { opacity: 0.78, transform: "translateY(3px)" },
             { opacity: 1, transform: "translateY(0)" }
         ],
         {
-            duration: 180,
-            easing: "ease-out"
+            duration: 260,
+            easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
         }
     );
 }

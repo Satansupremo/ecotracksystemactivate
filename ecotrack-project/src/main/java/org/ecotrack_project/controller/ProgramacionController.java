@@ -232,10 +232,11 @@ public class ProgramacionController {
     }
 
     @GetMapping("/ejecutadas/total")
-    public ResponseEntity<ApiResponse<Integer>> obtenerTotalProgramacionesEjecutadas() {
+    public ResponseEntity<ApiResponse<Integer>> obtenerTotalProgramacionesEjecutadas(
+            @RequestParam(defaultValue = "") String codigo) {
 
         ApiResponse<Integer> response =
-                programacionService.obtenerTotalProgramacionesEjecutadas();
+                programacionService.obtenerTotalProgramacionesEjecutadas(codigo);
 
         return ResponseEntity
                 .status(response.isSuccess() ? HttpStatus.OK : HttpStatus.BAD_REQUEST)
@@ -243,10 +244,11 @@ public class ProgramacionController {
     }
 
     @GetMapping("/ejecutadas/paginas")
-    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginasProgramacionesEjecutadas() {
+    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginasProgramacionesEjecutadas(
+            @RequestParam(defaultValue = "") String codigo) {
 
         ApiResponse<Integer> response =
-                programacionService.obtenerTotalPaginasProgramacionesEjecutadas();
+                programacionService.obtenerTotalPaginasProgramacionesEjecutadas(codigo);
 
         return ResponseEntity
                 .status(response.isSuccess() ? HttpStatus.OK : HttpStatus.BAD_REQUEST)
@@ -255,10 +257,11 @@ public class ProgramacionController {
 
     @GetMapping("/ejecutadas/listar")
     public ResponseEntity<ApiResponse<List<ProgramacionResponse>>> listarProgramacionesEjecutadas(
-            @RequestParam(defaultValue = "0") int pagina) {
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "") String codigo) {
 
         ApiResponse<List<ProgramacionResponse>> response =
-                programacionService.listarProgramacionesEjecutadas(pagina);
+                programacionService.listarProgramacionesEjecutadas(pagina, codigo);
 
         return ResponseEntity
                 .status(response.isSuccess() ? HttpStatus.OK : HttpStatus.BAD_REQUEST)

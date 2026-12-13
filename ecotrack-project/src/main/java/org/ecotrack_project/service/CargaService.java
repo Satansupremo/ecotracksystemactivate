@@ -22,5 +22,9 @@ public interface CargaService {
     ApiResponse<List<CargaResponse>> listarCargasPorProgramacion(int idProgramacion);
 
     ApiResponse<Integer> obtenerTotalPaginasRendimiento(LocalDateTime fechaInicio, LocalDateTime fechaFin);
+    ApiResponse<Integer> obtenerTotalPaginasRendimiento(
+            LocalDateTime fechaInicio, LocalDateTime fechaFin, String busqueda);
     ApiResponse<List<CantidadCargasResponse>> obtenerRendimientoCargasPaginado(LocalDateTime fechaInicio, LocalDateTime fechaFin, int pagina);
+    ApiResponse<List<CantidadCargasResponse>> obtenerRendimientoCargasPaginado(
+            LocalDateTime fechaInicio, LocalDateTime fechaFin, int pagina, String busqueda);
 }

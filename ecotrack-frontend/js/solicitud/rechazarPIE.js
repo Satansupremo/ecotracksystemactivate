@@ -30,14 +30,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const descripcion = descripcionRechazo.value.trim();
 
         if (!descripcion) {
-            mostrarMensaje("Debes ingresar el motivo del rechazo.", "warning");
-            descripcionRechazo.focus();
+            mostrarMensaje("Debes ingresar el motivo del rechazo.", "danger");
             return;
         }
 
         if (descripcion.length > 1000) {
-            mostrarMensaje("El motivo no puede superar los 1000 caracteres.", "warning");
-            descripcionRechazo.focus();
+            mostrarMensaje("El motivo no puede superar los 1000 caracteres.", "danger");
             return;
         }
 
@@ -190,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const alerta = document.createElement("div");
         alerta.className = `alert alert-${tipo} alert-dismissible fade show`;
         alerta.setAttribute("role", "alert");
+        alerta.tabIndex = -1;
         alerta.textContent = mensaje;
 
         const botonCerrar = document.createElement("button");
@@ -200,5 +199,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         alerta.appendChild(botonCerrar);
         contenedor.appendChild(alerta);
+        alerta.focus();
     }
 });

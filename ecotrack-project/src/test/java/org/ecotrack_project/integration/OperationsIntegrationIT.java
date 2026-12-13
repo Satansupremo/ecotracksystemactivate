@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
@@ -19,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -47,6 +49,8 @@ class OperationsIntegrationIT {
     @Autowired
     private UsuarioRepository usuarioRepository;
     @Autowired
+    private MedioPagoRepository medioPagoRepository;
+    @Autowired
     private SolicitudRepository solicitudRepository;
     @Autowired
     private ProgramacionRepository programacionRepository;
@@ -64,6 +68,125 @@ class OperationsIntegrationIT {
     private ArticuloRecuperadoRepository articuloRecuperadoRepository;
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Test
+    void rendimientoPorTransportistaSoloCuentaCargasRegistradas() {
+        UsuarioEntity administrador = guardarUsuario(Rol.ADMINISTRADOR);
+        UsuarioEntity operario = guardarUsuario(Rol.OPERARIO);
+        UsuarioEntity transportistaRegistrado = guardarUsuario(Rol.TRANSPORTISTA);
+        UsuarioEntity transportistaEnProceso = guardarUsuario(Rol.TRANSPORTISTA);
+        ProgramacionEntity programacion =
+                guardarProgramacion(administrador, EstadoProgramacion.EJECUTANDO);
+        LocalDateTime fecha = LocalDateTime.now();
+
+        guardarCargaParaRendimiento(
+                programacion, operario, transportistaRegistrado, fecha, EstadoCarga.REGISTRADA
+        );
+        guardarCargaParaRendimiento(
+                programacion, operario, transportistaRegistrado, fecha, EstadoCarga.EN_PROCESO
+        );
+        guardarCargaParaRendimiento(
+                programacion, operario, transportistaEnProceso, fecha, EstadoCarga.EN_PROCESO
+        );
+
+        var rendimiento = cargaRepository.obtenerRendimientoGeneralCargasPaginado(
+                fecha.minusMinutes(1),
+                fecha.plusMinutes(1),
+                String.valueOf(transportistaRegistrado.getIdUsuario()),
+                true,
+                transportistaRegistrado.getIdUsuario(),
+                PageRequest.of(0, 1)
+        );
+
+        assertEquals(1, rendimiento.getTotalElements());
+        assertEquals(1, rendimiento.getContent().size());
+        assertEquals(
+                transportistaRegistrado.getIdUsuario(),
+                rendimiento.getContent().get(0).getIdEmpleado()
+        );
+        assertEquals(1, rendimiento.getContent().get(0).getTotalCargas());
+
+        var rendimientoPorDni = cargaRepository.obtenerRendimientoGeneralCargasPaginado(
+                fecha.minusMinutes(1),
+                fecha.plusMinutes(1),
+                transportistaRegistrado.getDni(),
+                false,
+                0,
+                PageRequest.of(0, 1)
+        );
+        assertEquals(1, rendimientoPorDni.getTotalElements());
+        assertEquals(transportistaRegistrado.getIdUsuario(),
+                rendimientoPorDni.getContent().get(0).getIdEmpleado());
+    }
+
+    @Test
+    void buscarEmpleadoEncuentraRegistrosDeOtrasPaginas() {
+        for (int i = 0; i < 8; i++) {
+            guardarUsuario(Rol.OPERARIO);
+        }
+        UsuarioEntity empleado = guardarUsuario(Rol.OPERARIO);
+        empleado.setNombre("Empleado");
+        empleado.setApellido("CoincidenciaGlobal");
+        usuarioRepository.saveAndFlush(empleado);
+
+        var resultados = usuarioRepository.buscarEmpleados(
+                "empleado coincidenciaglobal",
+                Rol.USUARIO,
+                PageRequest.of(0, 7)
+        );
+
+        assertEquals(1, resultados.getTotalElements());
+        assertEquals(empleado.getIdUsuario(), resultados.getContent().get(0).getIdUsuario());
+    }
+
+    @Test
+    void buscarMedioPagoEncuentraCuentasDeOtrasPaginas() {
+        for (int i = 0; i < 8; i++) {
+            medioPagoRepository.save(MedioPagoEntity.builder()
+                    .nombre("Cuenta de prueba " + i)
+                    .numeroCuenta("000000")
+                    .estado(true)
+                    .build());
+        }
+        MedioPagoEntity medioPago = medioPagoRepository.saveAndFlush(MedioPagoEntity.builder()
+                .nombre("Cuenta objetivo")
+                .descripcion("Cuenta con número buscable")
+                .numeroCuenta("12-34-56")
+                .estado(true)
+                .build());
+
+        var resultados = medioPagoRepository.buscarPorTexto(
+                "3456",
+                true,
+                PageRequest.of(0, 7)
+        );
+
+        assertEquals(1, resultados.getTotalElements());
+        assertEquals(medioPago.getIdMedioPago(), resultados.getContent().get(0).getIdMedioPago());
+    }
+
+    @Test
+    void buscarProgramacionEjecutadaPorCodigoFiltraAntesDePaginar() {
+        UsuarioEntity administrador = guardarUsuario(Rol.ADMINISTRADOR);
+        for (int i = 0; i < 8; i++) {
+            guardarProgramacion(administrador, EstadoProgramacion.EJECUTANDO);
+        }
+        ProgramacionEntity programacion = guardarProgramacion(
+                administrador, EstadoProgramacion.POR_FINALIZAR
+        );
+
+        var resultados = programacionRepository.buscarEjecutadasPorCodigo(
+                List.of(EstadoProgramacion.EJECUTANDO, EstadoProgramacion.POR_FINALIZAR),
+                String.valueOf(programacion.getIdProgramacion()),
+                PageRequest.of(0, 7)
+        );
+
+        assertEquals(1, resultados.getTotalElements());
+        assertEquals(
+                programacion.getIdProgramacion(),
+                resultados.getContent().get(0).getIdProgramacion()
+        );
+    }
 
     @Test
     void reservarUnidadDeEmergenciaPersisteLaReservaYActualizaRecursos() throws Exception {
@@ -720,6 +843,38 @@ class OperationsIntegrationIT {
                 .estado(true)
                 .situacion(situacion)
                 .build();
+    }
+
+    private void guardarCargaParaRendimiento(
+            ProgramacionEntity programacion,
+            UsuarioEntity operario,
+            UsuarioEntity transportista,
+            LocalDateTime fecha,
+            EstadoCarga estado
+    ) {
+        VehiculoEntity vehiculo = vehiculoRepository.save(
+                guardarVehiculo(SituacionVehiculo.ASIGNADO)
+        );
+        DetalleEntity detalle = detalleRepository.save(DetalleEntity.builder()
+                .programacion(programacion)
+                .transportista(transportista)
+                .vehiculo(vehiculo)
+                .estado(true)
+                .build());
+        ColaEntity cola = colaRepository.save(ColaEntity.builder()
+                .fechaRegistro(fecha)
+                .estado(false)
+                .detalle(detalle)
+                .build());
+        cargaRepository.saveAndFlush(CargaEntity.builder()
+                .fechaRegistro(fecha)
+                .pesoToneladas(new BigDecimal("0.100000"))
+                .programacion(programacion)
+                .operario(operario)
+                .transportista(transportista)
+                .cola(cola)
+                .estado(estado)
+                .build());
     }
 
     private String iniciarSesion(UsuarioEntity usuario) throws Exception {

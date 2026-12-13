@@ -10,8 +10,8 @@ import java.util.List;
 @Service
 public interface VehiculoService {
 
-    ApiResponse<Integer> obtenerTotalPaginas();
-    ApiResponse<List<VehiculoResponse>> listarVehiculo(int pagina);
+    ApiResponse<Integer> obtenerTotalPaginas(String busqueda);
+    ApiResponse<List<VehiculoResponse>> listarVehiculo(int pagina, String busqueda);
     ApiResponse<Integer> registrarVehiculo(VehiculoRequest vehiculoRequest);
     ApiResponse<Integer> actualizarVehiculo(int idVehiculo, VehiculoRequest vehiculoRequest);
     ApiResponse<VehiculoResponse> obtenerVehiculoById(int idVehiculo);

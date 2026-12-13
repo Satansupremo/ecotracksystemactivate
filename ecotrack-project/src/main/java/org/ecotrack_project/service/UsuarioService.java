@@ -14,7 +14,9 @@ public interface UsuarioService {
     ApiResponse<UsuarioEntity> obtenerUsuarioLogueado();
 
     ApiResponse<Integer> obtenerTotalPaginas();
+    ApiResponse<Integer> obtenerTotalPaginas(String busqueda);
     ApiResponse<List<SuperUsuarioResponse>> listarUsuarios(int pagina);
+    ApiResponse<List<SuperUsuarioResponse>> listarUsuarios(int pagina, String busqueda);
     ApiResponse<SuperUsuarioResponse> obtenerUsuarioPorId(int id);
     ApiResponse<Integer> crearSuperUsuario(SuperUsuarioRequest request);
     ApiResponse<Integer> actualizarSuperUsuario(int id, SuperUsuarioRequest request);

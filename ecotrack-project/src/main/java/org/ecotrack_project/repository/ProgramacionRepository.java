@@ -83,6 +83,25 @@ public interface ProgramacionRepository extends JpaRepository<ProgramacionEntity
 
     long countByEstadoIn(List<EstadoProgramacion> estados);
     Page<ProgramacionEntity> findByEstadoIn(List<EstadoProgramacion> estados, Pageable pageable);
+    @Query(
+            value = """
+        SELECT p
+        FROM ProgramacionEntity p
+        WHERE p.estado IN :estados
+        AND CAST(p.idProgramacion AS string) LIKE CONCAT('%', :codigo, '%')
+        """,
+            countQuery = """
+        SELECT COUNT(p)
+        FROM ProgramacionEntity p
+        WHERE p.estado IN :estados
+        AND CAST(p.idProgramacion AS string) LIKE CONCAT('%', :codigo, '%')
+        """
+    )
+    Page<ProgramacionEntity> buscarEjecutadasPorCodigo(
+            @Param("estados") List<EstadoProgramacion> estados,
+            @Param("codigo") String codigo,
+            Pageable pageable
+    );
     long countByJefeUnidad_IdUsuarioAndEstado(
             int idJefeUnidad,
             EstadoProgramacion estado

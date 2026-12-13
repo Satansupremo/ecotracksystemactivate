@@ -8,6 +8,8 @@ let idMedioPagoEnEdicion = null;
 let modalMedioPago;
 let modalConfirmarEstado;
 let medioPagoPendienteEstado = null;
+let temporizadorFiltroMediosPago;
+let cargaMediosPagoActual = 0;
 
 document.addEventListener("DOMContentLoaded", async () => {
     if (!verificarRolPermitido(["ADMINISTRADOR"])) {
@@ -39,6 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function cargarMediosPago(limpiarMensaje = true, conservarTabla = false) {
+    const idCarga = ++cargaMediosPagoActual;
     if (limpiarMensaje) {
         mostrarMensaje("", "");
     }
@@ -59,8 +62,16 @@ async function cargarMediosPago(limpiarMensaje = true, conservarTabla = false) {
     }
 
     try {
-        const respuestaPaginas = await fetchAutenticado(`${API_URL}/paginas`);
+        const busqueda = document.getElementById("buscarMedioPago").value.trim();
+        const parametros = new URLSearchParams({ busqueda });
+        const respuestaPaginas = await fetchAutenticado(
+            `${API_URL}/paginas?${parametros.toString()}`
+        );
         const resultadoPaginas = await respuestaPaginas.json();
+
+        if (idCarga !== cargaMediosPagoActual) {
+            return true;
+        }
 
         if (!respuestaPaginas.ok || !resultadoPaginas.success) {
             throw new Error(resultadoPaginas.message || "No se pudo obtener la cantidad de páginas.");
@@ -80,10 +91,15 @@ async function cargarMediosPago(limpiarMensaje = true, conservarTabla = false) {
         }
 
         sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        parametros.set("pagina", paginaActual);
         const respuestaLista = await fetchAutenticado(
-            `${API_URL}/listar-paginado?pagina=${paginaActual}`
+            `${API_URL}/listar-paginado?${parametros.toString()}`
         );
         const resultadoLista = await respuestaLista.json();
+
+        if (idCarga !== cargaMediosPagoActual) {
+            return true;
+        }
 
         if (!respuestaLista.ok || !resultadoLista.success) {
             throw new Error(resultadoLista.message || "No se pudieron cargar los medios de pago.");
@@ -94,6 +110,10 @@ async function cargarMediosPago(limpiarMensaje = true, conservarTabla = false) {
         renderizarPaginacion();
         return true;
     } catch (error) {
+        if (idCarga !== cargaMediosPagoActual) {
+            return true;
+        }
+
         mostrarMensaje(error.message || "Ocurrió un error al cargar los medios de pago.", "danger");
         tabla.innerHTML = `
             <tr>
@@ -105,23 +125,21 @@ async function cargarMediosPago(limpiarMensaje = true, conservarTabla = false) {
         document.getElementById("totalMediosPago").textContent = "Medios de pago en página: 0";
         return false;
     } finally {
-        tabla.classList.remove("tabla-cargando");
-        tabla.setAttribute("aria-busy", "false");
+        if (idCarga === cargaMediosPagoActual) {
+            tabla.classList.remove("tabla-cargando");
+            tabla.setAttribute("aria-busy", "false");
+        }
     }
 }
 
 function renderizarMediosPago() {
     const tbody = document.getElementById("tablaMediosPago");
     const busqueda = document.getElementById("buscarMedioPago").value.trim().toLowerCase();
-    const esBusquedaPorCodigo = /^\d+$/.test(busqueda);
-    const filtrados = mediosPago.filter(medio => {
-        if (esBusquedaPorCodigo) {
-            return String(medio.idMedioPago) === busqueda;
-        }
-
-        return [medio.nombre, medio.descripcion, medio.numeroCuenta]
-            .some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
-    });
+    const codigoExiste = /^\d+$/.test(busqueda) &&
+        mediosPago.some(medio => String(medio.idMedioPago) === busqueda);
+    const filtrados = mediosPago.filter(medio =>
+        coincideConBusquedaMedioPago(medio, busqueda, codigoExiste)
+    );
 
     document.getElementById("totalMediosPago").textContent =
         `Medios de pago en página: ${filtrados.length}`;
@@ -208,12 +226,38 @@ async function cambiarPagina(pagina) {
 }
 
 function filtrarMediosPago() {
-    renderizarMediosPago();
+    clearTimeout(temporizadorFiltroMediosPago);
+    temporizadorFiltroMediosPago = setTimeout(() => {
+        paginaActual = 0;
+        sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+        cargarMediosPago(true, true);
+    }, 250);
+}
+
+function coincideConBusquedaMedioPago(medio, busqueda, codigoPrioritario = false) {
+    if (!busqueda) {
+        return true;
+    }
+
+    if (codigoPrioritario) {
+        return String(medio.idMedioPago) === busqueda;
+    }
+
+    const numeroCuenta = String(medio.numeroCuenta ?? "");
+    const coincideNumeroNormalizado = /^\d+$/.test(busqueda) &&
+        numeroCuenta.replace(/\D/g, "").includes(busqueda);
+
+    return [medio.nombre, medio.descripcion, numeroCuenta]
+            .some(valor => String(valor ?? "").toLowerCase().includes(busqueda)) ||
+        coincideNumeroNormalizado;
 }
 
 function limpiarBusqueda() {
+    clearTimeout(temporizadorFiltroMediosPago);
     document.getElementById("buscarMedioPago").value = "";
-    renderizarMediosPago();
+    paginaActual = 0;
+    sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
+    cargarMediosPago(true, true);
 }
 
 function manejarAccionTabla(event) {
@@ -315,10 +359,11 @@ function actualizarMedioPagoEnListado(id, cambios) {
 
     Object.assign(medio, cambios);
     const busqueda = document.getElementById("buscarMedioPago").value.trim().toLowerCase();
-    const coincide = [medio.nombre, medio.descripcion, medio.numeroCuenta]
-        .some(valor => String(valor ?? "").toLowerCase().includes(busqueda));
+    const codigoExiste = /^\d+$/.test(busqueda) &&
+        mediosPago.some(item => String(item.idMedioPago) === busqueda);
+    const coincide = coincideConBusquedaMedioPago(medio, busqueda, codigoExiste);
 
-    if (busqueda && !/^\d+$/.test(busqueda) && !coincide) {
+    if (busqueda && !coincide) {
         renderizarMediosPago();
         return;
     }
@@ -476,10 +521,10 @@ function animarResultadoTabla(tabla) {
 
     tabla.animate(
         [
-            { opacity: 0.55, transform: "translateY(5px)" },
+            { opacity: 0.78, transform: "translateY(3px)" },
             { opacity: 1, transform: "translateY(0)" }
         ],
-        { duration: 180, easing: "ease-out" }
+        { duration: 260, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
     );
 }
 

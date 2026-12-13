@@ -142,12 +142,8 @@ class ProgramacionServiceImplTest {
     }
 
     @Test
-    void registrarProgramacionRechazaFechaAnteriorAMananaSinConsultarRepositorios() {
+    void registrarProgramacionRechazaFechaAnteriorAHoySinConsultarRepositorios() {
         LocalDate fechaAnterior = LocalDate.now(ZoneId.of("America/Lima")).minusDays(1);
-        while (fechaAnterior.getDayOfWeek() == DayOfWeek.SATURDAY
-                || fechaAnterior.getDayOfWeek() == DayOfWeek.SUNDAY) {
-            fechaAnterior = fechaAnterior.minusDays(1);
-        }
         ProgramacionRequest request = ProgramacionRequest.builder()
                 .idSolicitud(4)
                 .fechaEjecucion(fechaAnterior)
@@ -157,7 +153,7 @@ class ProgramacionServiceImplTest {
 
         assertFalse(response.isSuccess());
         assertEquals(
-                "La fecha de ejecución debe ser como mínimo el día siguiente a la fecha actual",
+                "La fecha de ejecución no puede ser anterior a la fecha actual",
                 response.getMessage()
         );
         verify(solicitudRepository, never()).findByIdForUpdate(anyInt());

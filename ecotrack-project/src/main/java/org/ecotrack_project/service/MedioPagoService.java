@@ -10,7 +10,9 @@ public interface MedioPagoService {
 
     ApiResponse<List<MedioPagoResponse>> listarMediosPago();
     ApiResponse<Integer> obtenerTotalPaginas();
+    ApiResponse<Integer> obtenerTotalPaginas(String busqueda);
     ApiResponse<List<MedioPagoResponse>> listarMediosPago(int pagina);
+    ApiResponse<List<MedioPagoResponse>> listarMediosPago(int pagina, String busqueda);
     ApiResponse<MedioPagoResponse> obtenerMedioPagoPorId(int id);
     ApiResponse<Integer> registrarMedioPago(MedioPagoRequest request);
     ApiResponse<Integer> actualizarMedioPago(int id, MedioPagoRequest request);

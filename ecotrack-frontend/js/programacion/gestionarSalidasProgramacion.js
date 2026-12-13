@@ -69,16 +69,24 @@ function obtenerPaginaInicial() {
 async function cargarSalidas() {
 
     const tabla = document.getElementById("tablaSalidas");
-    mostrarPantallaCarga();
+    const conservarTabla = salidas.length > 0 || cargas.length > 0;
+    if (!conservarTabla) {
+        mostrarPantallaCarga();
+    } else {
+        tabla.classList.add("tabla-cargando");
+    }
     mostrarMensaje("", "");
-    tabla.innerHTML = `
-        <tr>
-            <td colspan="6" class="text-center py-4 text-secondary">
-                <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
-                Cargando salidas...
-            </td>
-        </tr>
-    `;
+    tabla.setAttribute("aria-busy", "true");
+    if (!conservarTabla) {
+        tabla.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-4 text-secondary">
+                    <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
+                    Cargando salidas...
+                </td>
+            </tr>
+        `;
+    }
 
     try {
         const [responseSalidas, responseCargas] = await Promise.all([
@@ -116,7 +124,11 @@ async function cargarSalidas() {
         document.getElementById("totalSalidasFiltradas").textContent = "0";
         actualizarPaginacion(0);
     } finally {
-        ocultarPantallaCarga();
+        tabla.classList.remove("tabla-cargando");
+        tabla.setAttribute("aria-busy", "false");
+        if (!conservarTabla) {
+            ocultarPantallaCarga();
+        }
     }
 }
 
@@ -247,12 +259,12 @@ function animarSalidas(tabla, animar) {
 
     tabla.animate(
         [
-            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 0.78, transform: "translateY(3px)" },
             { opacity: 1, transform: "translateY(0)" }
         ],
         {
-            duration: 180,
-            easing: "ease-out"
+            duration: 260,
+            easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
         }
     );
 }
@@ -278,11 +290,8 @@ async function cambiarPagina(pagina) {
 
     paginaActual = pagina;
     sessionStorage.setItem(CLAVE_PAGINA, paginaActual);
-    mostrarPantallaCarga();
-    await new Promise(resolve => requestAnimationFrame(resolve));
     renderizarSalidas();
     actualizarPaginacion(totalPaginas);
-    ocultarPantallaCarga();
 }
 
 function manejarAccionSalida(event) {

@@ -44,16 +44,32 @@ public class MedioPagoServiceImpl implements MedioPagoService {
 
     @Override
     public ApiResponse<Integer> obtenerTotalPaginas() {
-        long totalRegistros = medioPagoRepository.count();
-        int totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
+        return obtenerTotalPaginas("");
+    }
+
+    @Override
+    public ApiResponse<Integer> obtenerTotalPaginas(String busqueda) {
+        int totalPaginas;
+        if (busqueda == null || busqueda.isBlank()) {
+            long totalRegistros = medioPagoRepository.count();
+            totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
+        } else {
+            Pageable pageable = PageRequest.of(0, Initialize.TAMANIO_PAGINA);
+            totalPaginas = obtenerPaginaMediosPago(busqueda, pageable).getTotalPages();
+        }
 
         return ApiResponse.success(totalPaginas, "Total de páginas obtenidas correctamente");
     }
 
     @Override
     public ApiResponse<List<MedioPagoResponse>> listarMediosPago(int pagina) {
+        return listarMediosPago(pagina, "");
+    }
+
+    @Override
+    public ApiResponse<List<MedioPagoResponse>> listarMediosPago(int pagina, String busqueda) {
         Pageable pageable = PageRequest.of(pagina, Initialize.TAMANIO_PAGINA);
-        Page<MedioPagoEntity> mediosPagoPage = medioPagoRepository.findAll(pageable);
+        Page<MedioPagoEntity> mediosPagoPage = obtenerPaginaMediosPago(busqueda, pageable);
 
         List<MedioPagoResponse> response = mediosPagoPage.getContent()
                 .stream()
@@ -67,6 +83,31 @@ public class MedioPagoServiceImpl implements MedioPagoService {
                 .collect(Collectors.toList());
 
         return ApiResponse.success(response, "Lista de medios de pago paginada obtenida correctamente");
+    }
+
+    private Page<MedioPagoEntity> obtenerPaginaMediosPago(String busqueda, Pageable pageable) {
+        if (busqueda == null || busqueda.isBlank()) {
+            return medioPagoRepository.findAll(pageable);
+        }
+
+        String termino = busqueda.trim();
+        if (termino.matches("\\d+")) {
+            try {
+                int idMedioPago = Integer.parseInt(termino);
+                if (String.valueOf(idMedioPago).equals(termino) &&
+                        medioPagoRepository.existsById(idMedioPago)) {
+                    return medioPagoRepository.findByIdMedioPago(idMedioPago, pageable);
+                }
+            } catch (NumberFormatException ignored) {
+                // A long numeric search is treated as text, not as a payment method ID.
+            }
+        }
+
+        return medioPagoRepository.buscarPorTexto(
+                termino,
+                termino.matches("\\d+"),
+                pageable
+        );
     }
 
     @Override

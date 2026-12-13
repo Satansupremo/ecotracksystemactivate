@@ -21,8 +21,10 @@ public class VehiculoController {
     private final VehiculoService vehiculoService;
 
     @GetMapping("/paginas")
-    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas() {
-        var response = vehiculoService.obtenerTotalPaginas();
+    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas(
+            @RequestParam(defaultValue = "") String busqueda) {
+
+        var response = vehiculoService.obtenerTotalPaginas(busqueda);
 
         if (response.isSuccess())
             return ResponseEntity.status(HttpStatus.OK).body(response);
@@ -32,9 +34,10 @@ public class VehiculoController {
 
     @GetMapping("/listar")
     public ResponseEntity<ApiResponse<List<VehiculoResponse>>> listarVehiculo(
-            @RequestParam(defaultValue = "0") int pagina) {
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "") String busqueda) {
 
-        var response = vehiculoService.listarVehiculo(pagina);
+        var response = vehiculoService.listarVehiculo(pagina, busqueda);
 
         if (response.isSuccess())
             return ResponseEntity.status(HttpStatus.OK).body(response);

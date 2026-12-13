@@ -33,7 +33,10 @@ public interface ProgramacionService {
     ApiResponse<Integer> finalizarProgramacion(int idProgramacion);
 
     ApiResponse<Integer> obtenerTotalProgramacionesEjecutadas();
+    ApiResponse<Integer> obtenerTotalProgramacionesEjecutadas(String codigo);
     ApiResponse<Integer> obtenerTotalPaginasProgramacionesEjecutadas();
+    ApiResponse<Integer> obtenerTotalPaginasProgramacionesEjecutadas(String codigo);
     ApiResponse<Integer> obtenerTotalMisProgramacionesAsignadas();
     ApiResponse<List<ProgramacionResponse>> listarProgramacionesEjecutadas(int pagina);
+    ApiResponse<List<ProgramacionResponse>> listarProgramacionesEjecutadas(int pagina, String codigo);
 }

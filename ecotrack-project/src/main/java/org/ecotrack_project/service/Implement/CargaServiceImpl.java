@@ -7,6 +7,7 @@ import org.ecotrack_project.dto.response.CantidadCargasResponse;
 import org.ecotrack_project.dto.response.CargaProcesoResponse;
 import org.ecotrack_project.entity.*;
 import org.ecotrack_project.enums.EstadoCarga;
+import org.ecotrack_project.enums.Rol;
 import org.ecotrack_project.initialize.Initialize;
 import org.ecotrack_project.repository.*;
 import org.springframework.data.domain.Page;
@@ -36,6 +37,7 @@ public class CargaServiceImpl implements CargaService {
     private final ArticuloRecuperadoRepository articuloRecuperadoRepository;
     private final FinalizacionProgramacionService finalizacionProgramacionService;
     private final NotificacionRepository notificacionRepository;
+    private final UsuarioRepository usuarioRepository;
 
     public CargaServiceImpl(
             CargaRepository cargaRepository,
@@ -44,7 +46,8 @@ public class CargaServiceImpl implements CargaService {
             LiberacionRecursosService liberacionRecursosService,
             ArticuloRecuperadoRepository articuloRecuperadoRepository,
             FinalizacionProgramacionService finalizacionProgramacionService,
-            NotificacionRepository notificacionRepository
+            NotificacionRepository notificacionRepository,
+            UsuarioRepository usuarioRepository
     ) {
         this.cargaRepository = cargaRepository;
         this.colaRepository = colaRepository;
@@ -53,6 +56,7 @@ public class CargaServiceImpl implements CargaService {
         this.articuloRecuperadoRepository = articuloRecuperadoRepository;
         this.finalizacionProgramacionService = finalizacionProgramacionService;
         this.notificacionRepository = notificacionRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     @Override
@@ -437,8 +441,15 @@ public class CargaServiceImpl implements CargaService {
 
     @Override
     public ApiResponse<Integer> obtenerTotalPaginasRendimiento(LocalDateTime fechaInicio, LocalDateTime fechaFin) {
+        return obtenerTotalPaginasRendimiento(fechaInicio, fechaFin, "");
+    }
+
+    @Override
+    public ApiResponse<Integer> obtenerTotalPaginasRendimiento(
+            LocalDateTime fechaInicio, LocalDateTime fechaFin, String busqueda) {
         Pageable pageable = PageRequest.of(0, 1);
-        Page<CantidadCargasResponse> rendimientoPage = cargaRepository.obtenerRendimientoGeneralCargasPaginado(fechaInicio, fechaFin, pageable);
+        Page<CantidadCargasResponse> rendimientoPage =
+                obtenerPaginaRendimiento(fechaInicio, fechaFin, busqueda, pageable);
 
         long totalRegistros = rendimientoPage.getTotalElements();
         int totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
@@ -449,11 +460,47 @@ public class CargaServiceImpl implements CargaService {
     @Override
     public ApiResponse<List<CantidadCargasResponse>> obtenerRendimientoCargasPaginado(
             LocalDateTime fechaInicio, LocalDateTime fechaFin, int pagina) {
+        return obtenerRendimientoCargasPaginado(fechaInicio, fechaFin, pagina, "");
+    }
 
+    @Override
+    public ApiResponse<List<CantidadCargasResponse>> obtenerRendimientoCargasPaginado(
+            LocalDateTime fechaInicio, LocalDateTime fechaFin, int pagina, String busqueda) {
         Pageable pageable = PageRequest.of(pagina, Initialize.TAMANIO_PAGINA);
-        Page<CantidadCargasResponse> rendimientoPage = cargaRepository.obtenerRendimientoGeneralCargasPaginado(fechaInicio, fechaFin, pageable);
+        Page<CantidadCargasResponse> rendimientoPage =
+                obtenerPaginaRendimiento(fechaInicio, fechaFin, busqueda, pageable);
 
         return ApiResponse.success(rendimientoPage.getContent(), "Reporte de rendimiento paginado obtenido con éxito");
+    }
+
+    private Page<CantidadCargasResponse> obtenerPaginaRendimiento(
+            LocalDateTime fechaInicio,
+            LocalDateTime fechaFin,
+            String busqueda,
+            Pageable pageable
+    ) {
+        String termino = busqueda == null ? "" : busqueda.trim();
+        boolean buscarPorCodigo = false;
+        int idTransportista = 0;
+        if (termino.matches("\\d+")) {
+            try {
+                idTransportista = Integer.parseInt(termino);
+                buscarPorCodigo = String.valueOf(idTransportista).equals(termino) &&
+                        usuarioRepository.existsByIdUsuarioAndRol(
+                                idTransportista, Rol.TRANSPORTISTA);
+            } catch (NumberFormatException ignored) {
+                // A long numeric search is treated as text, not as a transportista ID.
+            }
+        }
+
+        return cargaRepository.obtenerRendimientoGeneralCargasPaginado(
+                fechaInicio,
+                fechaFin,
+                termino,
+                buscarPorCodigo,
+                idTransportista,
+                pageable
+        );
     }
 
     private UsuarioEntity obtenerUsuarioAutenticado() {

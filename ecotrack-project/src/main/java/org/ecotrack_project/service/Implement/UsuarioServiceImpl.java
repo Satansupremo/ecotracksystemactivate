@@ -117,17 +117,33 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public ApiResponse<Integer> obtenerTotalPaginas() {
-        long totalRegistros = usuarioRepository.countByRolNot(Rol.USUARIO);
-        int totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
+        return obtenerTotalPaginas("");
+    }
+
+    @Override
+    public ApiResponse<Integer> obtenerTotalPaginas(String busqueda) {
+        int totalPaginas;
+        if (busqueda == null || busqueda.isBlank()) {
+            long totalRegistros = usuarioRepository.countByRolNot(Rol.USUARIO);
+            totalPaginas = (int) Math.ceil((double) totalRegistros / Initialize.TAMANIO_PAGINA);
+        } else {
+            Pageable pageable = PageRequest.of(0, Initialize.TAMANIO_PAGINA);
+            totalPaginas = obtenerPaginaUsuarios(busqueda, pageable).getTotalPages();
+        }
 
         return ApiResponse.success(totalPaginas, "Total de páginas de empleados obtenidas correctamente");
     }
 
     @Override
     public ApiResponse<List<SuperUsuarioResponse>> listarUsuarios(int pagina) {
+        return listarUsuarios(pagina, "");
+    }
+
+    @Override
+    public ApiResponse<List<SuperUsuarioResponse>> listarUsuarios(int pagina, String busqueda) {
         Pageable pageable = PageRequest.of(pagina, Initialize.TAMANIO_PAGINA);
 
-        Page<UsuarioEntity> usuariosPage = usuarioRepository.findByRolNot(Rol.USUARIO, pageable);
+        Page<UsuarioEntity> usuariosPage = obtenerPaginaUsuarios(busqueda, pageable);
 
         List<SuperUsuarioResponse> responseList = usuariosPage.getContent()
                 .stream()
@@ -135,6 +151,27 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .collect(Collectors.toList());
 
         return ApiResponse.success(responseList, "Lista de empleados obtenida con éxito");
+    }
+
+    private Page<UsuarioEntity> obtenerPaginaUsuarios(String busqueda, Pageable pageable) {
+        if (busqueda == null || busqueda.isBlank()) {
+            return usuarioRepository.findByRolNot(Rol.USUARIO, pageable);
+        }
+
+        String termino = busqueda.trim();
+        if (termino.matches("\\d+")) {
+            try {
+                int idUsuario = Integer.parseInt(termino);
+                if (String.valueOf(idUsuario).equals(termino) &&
+                        usuarioRepository.existsByIdUsuarioAndRolNot(idUsuario, Rol.USUARIO)) {
+                    return usuarioRepository.findByIdUsuarioAndRolNot(idUsuario, Rol.USUARIO, pageable);
+                }
+            } catch (NumberFormatException ignored) {
+                // A long numeric search is treated as text, not as an employee ID.
+            }
+        }
+
+        return usuarioRepository.buscarEmpleados(termino, Rol.USUARIO, pageable);
     }
 
     @Override

@@ -50,16 +50,19 @@ public class UsuarioController {
     }
 
     @GetMapping("/total-paginas")
-    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas() {
-        var response = usuarioService.obtenerTotalPaginas();
+    public ResponseEntity<ApiResponse<Integer>> obtenerTotalPaginas(
+            @RequestParam(defaultValue = "") String busqueda) {
+
+        var response = usuarioService.obtenerTotalPaginas(busqueda);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @GetMapping("/listar/{pagina}")
     public ResponseEntity<ApiResponse<List<SuperUsuarioResponse>>> listarUsuarios(
-            @PathVariable int pagina) {
+            @PathVariable int pagina,
+            @RequestParam(defaultValue = "") String busqueda) {
 
-        var response = usuarioService.listarUsuarios(pagina);
+        var response = usuarioService.listarUsuarios(pagina, busqueda);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 

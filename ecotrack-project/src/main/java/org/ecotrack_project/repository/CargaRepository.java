@@ -30,6 +30,7 @@ public interface CargaRepository extends JpaRepository<CargaEntity, Integer> {
         JOIN UsuarioEntity u ON (u.idUsuario = o.idUsuario OR u.idUsuario = t.idUsuario)
         WHERE u.idUsuario = :idEmpleado
         AND c.fechaRegistro BETWEEN :fechaInicio AND :fechaFin
+        AND c.estado = org.ecotrack_project.enums.EstadoCarga.REGISTRADA
         GROUP BY u.idUsuario, u.nombre, u.apellido, u.dni, u.rol
     """)
     Optional<CantidadCargasResponse> contarCargasPorEmpleadoYFechas(
@@ -53,7 +54,21 @@ public interface CargaRepository extends JpaRepository<CargaEntity, Integer> {
     JOIN UsuarioEntity u ON (u.idUsuario = o.idUsuario OR u.idUsuario = t.idUsuario)
     WHERE u.rol = org.ecotrack_project.enums.Rol.TRANSPORTISTA
     AND c.fechaRegistro BETWEEN :fechaInicio AND :fechaFin
+    AND c.estado = org.ecotrack_project.enums.EstadoCarga.REGISTRADA
+    AND (
+        (:buscarPorCodigo = true AND u.idUsuario = :idTransportista)
+        OR (
+            :buscarPorCodigo = false
+            AND (
+                :busqueda = ''
+                OR LOWER(CONCAT(u.nombre, ' ', u.apellido)) LIKE LOWER(CONCAT('%', :busqueda, '%'))
+                OR LOWER(u.dni) LIKE LOWER(CONCAT('%', :busqueda, '%'))
+                OR LOWER(u.username) LIKE LOWER(CONCAT('%', :busqueda, '%'))
+            )
+        )
+    )
     GROUP BY u.idUsuario, u.nombre, u.apellido, u.dni, u.rol
+    ORDER BY u.idUsuario ASC
 """,
             countQuery = """
     SELECT COUNT(DISTINCT u.idUsuario)
@@ -63,10 +78,26 @@ public interface CargaRepository extends JpaRepository<CargaEntity, Integer> {
     JOIN UsuarioEntity u ON (u.idUsuario = o.idUsuario OR u.idUsuario = t.idUsuario)
     WHERE u.rol = org.ecotrack_project.enums.Rol.TRANSPORTISTA
     AND c.fechaRegistro BETWEEN :fechaInicio AND :fechaFin
+    AND c.estado = org.ecotrack_project.enums.EstadoCarga.REGISTRADA
+    AND (
+        (:buscarPorCodigo = true AND u.idUsuario = :idTransportista)
+        OR (
+            :buscarPorCodigo = false
+            AND (
+                :busqueda = ''
+                OR LOWER(CONCAT(u.nombre, ' ', u.apellido)) LIKE LOWER(CONCAT('%', :busqueda, '%'))
+                OR LOWER(u.dni) LIKE LOWER(CONCAT('%', :busqueda, '%'))
+                OR LOWER(u.username) LIKE LOWER(CONCAT('%', :busqueda, '%'))
+            )
+        )
+    )
 """)
     Page<CantidadCargasResponse> obtenerRendimientoGeneralCargasPaginado(
             @Param("fechaInicio") LocalDateTime fechaInicio,
             @Param("fechaFin") LocalDateTime fechaFin,
+            @Param("busqueda") String busqueda,
+            @Param("buscarPorCodigo") boolean buscarPorCodigo,
+            @Param("idTransportista") int idTransportista,
             Pageable pageable
     );
 
