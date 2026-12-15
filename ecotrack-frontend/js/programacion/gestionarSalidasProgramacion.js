@@ -241,6 +241,9 @@ function renderizarSalidas() {
                 <td>
                     <span class="fw-semibold">${escaparHTML(salida.placaVehiculo || "-")}</span>
                     <span class="text-secondary small d-block">${escaparHTML(salida.tipoVehiculo || "-")}</span>
+                    ${salida.capacidadToneladas != null
+                        ? `<span class="text-secondary small d-block">Capacidad: ${Number(salida.capacidadToneladas).toFixed(3)} t</span>`
+                        : ""}
                 </td>
                 <td>${formatearFecha(salida.fechaRegistro)}</td>
                 <td>${estado}</td>
@@ -312,6 +315,11 @@ function manejarAccionSalida(event) {
         pagina: String(paginaActual),
         buscar: document.getElementById("buscarSalida").value.trim()
     });
+
+    const salida = salidas.find(item => Number(item.idCola) === idCola);
+    if (salida?.capacidadToneladas != null) {
+        parametrosCarga.set("capacidadToneladas", String(salida.capacidadToneladas));
+    }
 
     if (boton.dataset.accionSalida === "continuar") {
         const carga = obtenerCargaPorSalida(idCola);

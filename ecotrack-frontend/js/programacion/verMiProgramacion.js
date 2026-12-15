@@ -460,6 +460,12 @@ function renderizarRecomendaciones(programacion) {
 function renderizarUnidades(unidades) {
     const tbody = document.getElementById("tabla-unidades");
     const total = document.getElementById("total-unidades");
+    const encabezadoAcciones = document.getElementById("encabezado-acciones");
+    const ocultarAcciones = rolActual === "TRANSPORTISTA";
+
+    if (encabezadoAcciones) {
+        encabezadoAcciones.classList.toggle("d-none", ocultarAcciones);
+    }
 
     total.textContent = unidades.length;
 
@@ -470,7 +476,7 @@ function renderizarUnidades(unidades) {
     if (unidades.length === 0) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="10" class="text-center py-4">
+                <td colspan="${ocultarAcciones ? 9 : 10}" class="text-center py-4">
                     No hay unidades asignadas a esta programación.
                 </td>
             </tr>
@@ -520,7 +526,7 @@ function renderizarUnidades(unidades) {
                         `${unidad.nombreTransportista || ""} ${unidad.apellidoTransportista || ""}`.trim() || "No disponible"
                     )}</td>
                     <td>${escaparHTML(unidad.celular || "No disponible")}</td>
-                    <td>${accion}</td>
+                    ${ocultarAcciones ? "" : `<td>${accion}</td>`}
                 </tr>
             `;
         }).join("");

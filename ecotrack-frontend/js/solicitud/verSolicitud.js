@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         class="btn btn-danger"
                         ${contratoDisponible ? "" : "disabled"}>
                     <i class="bi bi-file-earmark-pdf me-2"></i>
-                    Descargar contrato
+                    Descargar constancia
                 </button>
                 <a href="/pages/solicitud/gestionarMisSolicitudes.html"
                    class="btn btn-outline-secondary btn-accion-cancelar">
@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function descargarContrato(id, boton) {
         boton.disabled = true;
-        boton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Generando contrato...';
+        boton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Generando constancia...';
 
         try {
             const response = await fetchAutenticado(
@@ -189,15 +189,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             enlace.click();
             enlace.remove();
             window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-            mostrarMensaje("El contrato se descargó correctamente.", "success");
+            mostrarMensaje("La constancia se descargó correctamente.", "success");
         } catch (error) {
             mostrarMensaje(
-                error.message || "No se pudo descargar el contrato.",
+                error.message || "No se pudo descargar la constancia.",
                 "danger"
             );
         } finally {
             boton.disabled = false;
-            boton.innerHTML = '<i class="bi bi-file-earmark-pdf me-2"></i>Descargar contrato';
+            boton.innerHTML = '<i class="bi bi-file-earmark-pdf me-2"></i>Descargar constancia';
         }
     }
 

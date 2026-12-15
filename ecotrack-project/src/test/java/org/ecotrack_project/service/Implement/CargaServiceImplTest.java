@@ -102,4 +102,40 @@ class CargaServiceImplTest {
         assertFalse(cola.isEstado());
         verify(colaRepository).save(cola);
     }
+
+    @Test
+    void iniciarCargaRechazaPesoQueSuperaCapacidadDelVehiculo() {
+        UsuarioEntity operario = UsuarioEntity.builder()
+                .idUsuario(3)
+                .rol(Rol.OPERARIO)
+                .build();
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(new UsuarioDetails(operario), null, List.of())
+        );
+
+        VehiculoEntity vehiculo = VehiculoEntity.builder()
+                .capacidadToneladas(new BigDecimal("35.000000"))
+                .build();
+        DetalleEntity detalle = DetalleEntity.builder()
+                .programacion(ProgramacionEntity.builder()
+                        .idProgramacion(11)
+                        .estado(EstadoProgramacion.EJECUTANDO)
+                        .build())
+                .vehiculo(vehiculo)
+                .build();
+        ColaEntity cola = ColaEntity.builder()
+                .idCola(21)
+                .detalle(detalle)
+                .build();
+
+        when(colaRepository.findById(21)).thenReturn(Optional.of(cola));
+
+        var response = service.iniciarCarga(IniciarCargaRequest.builder()
+                .idCola(21)
+                .pesoToneladas(new BigDecimal("100.000000"))
+                .build());
+
+        assertFalse(response.isSuccess());
+        assertTrue(response.getMessage().contains("capacidad del vehículo"));
+    }
 }

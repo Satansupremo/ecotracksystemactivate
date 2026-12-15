@@ -167,6 +167,7 @@ public class ColaServiceImpl implements ColaService {
                         .idVehiculo(cola.getDetalle().getVehiculo().getIdVehiculo())
                         .placaVehiculo(cola.getDetalle().getVehiculo().getPlaca())
                         .tipoVehiculo(cola.getDetalle().getVehiculo().getTipo().name())
+                        .capacidadToneladas(cola.getDetalle().getVehiculo().getCapacidadToneladas())
                         .build())
                 .toList();
 

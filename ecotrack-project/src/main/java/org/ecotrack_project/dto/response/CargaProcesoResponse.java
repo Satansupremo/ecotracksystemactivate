@@ -16,5 +16,6 @@ public class CargaProcesoResponse {
     private Integer idCola;
     private Integer idProgramacion;
     private BigDecimal pesoToneladas;
+    private BigDecimal capacidadToneladas;
     private LocalDateTime fechaRegistro;
 }

@@ -2,6 +2,7 @@ package org.ecotrack_project.dto.response;
 
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -25,4 +26,5 @@ public class ColaResponse {
     private Integer idVehiculo;
     private String placaVehiculo;
     private String tipoVehiculo;
+    private BigDecimal capacidadToneladas;
 }

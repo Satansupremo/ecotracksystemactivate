@@ -9,6 +9,7 @@ const idProgramacion = parametros.get("idProgramacion");
 const idCargaParametro = parametros.get("idCarga");
 
 let cargaActual = null;
+let capacidadToneladas = parsearCapacidad(parametros.get("capacidadToneladas"));
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -20,6 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const modalFinalizacion = bootstrap.Modal.getOrCreateInstance(modalFinalizacionElemento);
     document.getElementById("pesoToneladas")
         .addEventListener("input", actualizarConversionPesoLibras);
+    configurarLimitePeso();
     document.getElementById("btn-confirmar-finalizacion")
         .addEventListener("click", async () => {
             modalFinalizacion.hide();
@@ -74,6 +76,11 @@ async function recuperarCargaExistente() {
         }
 
         cargaActual = resultado.data;
+
+        if (cargaActual?.capacidadToneladas != null) {
+            capacidadToneladas = parsearCapacidad(cargaActual.capacidadToneladas);
+            configurarLimitePeso();
+        }
 
         if (idCargaParametro
             && Number(idCargaParametro) !== Number(cargaActual.idCarga)) {
@@ -144,10 +151,24 @@ async function guardarPeso() {
     const boton = document.getElementById("btnGuardarPeso");
 
     const peso = document.getElementById("pesoToneladas").value;
+    const pesoNumerico = peso === "" ? null : Number(peso);
+
+    if (pesoNumerico == null || !Number.isFinite(pesoNumerico) || pesoNumerico <= 0) {
+        mostrarMensaje("Ingresa un peso válido mayor que cero.", "danger");
+        return;
+    }
+
+    if (capacidadToneladas != null && pesoNumerico > capacidadToneladas) {
+        mostrarMensaje(
+            `El peso no puede superar la capacidad del vehículo (${capacidadToneladas.toFixed(3)} toneladas).`,
+            "danger"
+        );
+        return;
+    }
 
     const request = {
         idCola: Number(idCola),
-        pesoToneladas: peso === "" ? null : Number(peso)
+        pesoToneladas: pesoNumerico
     };
 
     try {
@@ -353,13 +374,47 @@ function editarPeso() {
 function actualizarConversionPesoLibras() {
     const peso = document.getElementById("pesoToneladas").value;
     const resultado = document.getElementById("pesoLibrasEquivalente");
+    const input = document.getElementById("pesoToneladas");
 
     if (peso === "" || !Number.isFinite(Number(peso))) {
         resultado.textContent = "—";
+        input.classList.remove("is-invalid");
         return;
     }
 
-    resultado.textContent = formatearLibras(Number(peso));
+    const pesoNumerico = Number(peso);
+    resultado.textContent = formatearLibras(pesoNumerico);
+
+    if (capacidadToneladas != null && pesoNumerico > capacidadToneladas) {
+        input.classList.add("is-invalid");
+        input.setCustomValidity(
+            `El peso no puede superar ${capacidadToneladas.toFixed(3)} toneladas.`
+        );
+    } else {
+        input.classList.remove("is-invalid");
+        input.setCustomValidity("");
+    }
+}
+
+function configurarLimitePeso() {
+    const input = document.getElementById("pesoToneladas");
+
+    if (capacidadToneladas == null) {
+        input.removeAttribute("max");
+        document.getElementById("capacidadVehiculoTexto").textContent =
+            "Capacidad máxima del vehículo: no disponible";
+        return;
+    }
+
+    input.max = String(capacidadToneladas);
+    document.getElementById("capacidadVehiculoTexto").textContent =
+        `Capacidad máxima del vehículo: ${capacidadToneladas.toFixed(3)} toneladas`;
+    actualizarConversionPesoLibras();
+}
+
+function parsearCapacidad(valor) {
+    const capacidad = Number(valor);
+    return Number.isFinite(capacidad) && capacidad >= 0 ? capacidad : null;
 }
 
 function formatearLibras(pesoToneladas) {

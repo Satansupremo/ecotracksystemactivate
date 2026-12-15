@@ -24,6 +24,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -80,6 +81,17 @@ public class CargaServiceImpl implements CargaService {
 
         if (cola == null) {
             return ApiResponse.error("La salida seleccionada no existe.");
+        }
+
+        BigDecimal capacidadToneladas = obtenerCapacidadCola(cola);
+
+        if (capacidadToneladas != null
+                && request.getPesoToneladas().compareTo(capacidadToneladas) > 0) {
+            return ApiResponse.error(
+                    "El peso de la carga no puede superar la capacidad del vehículo "
+                            + capacidadToneladas.toPlainString()
+                            + " toneladas."
+            );
         }
 
         int idProgramacion = cola.getDetalle()
@@ -313,6 +325,17 @@ public class CargaServiceImpl implements CargaService {
             return ApiResponse.error("La salida seleccionada no existe.");
         }
 
+        BigDecimal capacidadToneladas = obtenerCapacidadCola(cola);
+
+        if (capacidadToneladas != null
+                && request.getPesoToneladas().compareTo(capacidadToneladas) > 0) {
+            return ApiResponse.error(
+                    "El peso de la carga no puede superar la capacidad del vehículo "
+                            + capacidadToneladas.toPlainString()
+                            + " toneladas."
+            );
+        }
+
         int idProgramacion = cola.getDetalle()
                 .getProgramacion()
                 .getIdProgramacion();
@@ -544,7 +567,17 @@ public class CargaServiceImpl implements CargaService {
                 .idCola(carga.getCola().getIdCola())
                 .idProgramacion(carga.getProgramacion().getIdProgramacion())
                 .pesoToneladas(carga.getPesoToneladas())
+                .capacidadToneladas(obtenerCapacidadCola(carga.getCola()))
                 .fechaRegistro(carga.getFechaRegistro())
                 .build();
+    }
+
+    private BigDecimal obtenerCapacidadCola(ColaEntity cola) {
+        if (cola == null || cola.getDetalle() == null
+                || cola.getDetalle().getVehiculo() == null) {
+            return null;
+        }
+
+        return cola.getDetalle().getVehiculo().getCapacidadToneladas();
     }
 }
